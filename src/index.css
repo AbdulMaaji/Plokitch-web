@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import "leaflet/dist/leaflet.css";
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 207 45% 8%;
+    --foreground: 30 30% 85%;
+
+    --card: 207 40% 11%;
+    --card-foreground: 30 30% 85%;
+
+    --popover: 207 40% 11%;
+    --popover-foreground: 30 30% 85%;
+
+    --primary: 30 52% 72%;
+    --primary-foreground: 207 45% 8%;
+
+    --secondary: 207 30% 15%;
+    --secondary-foreground: 30 30% 85%;
+
+    --muted: 207 25% 18%;
+    --muted-foreground: 210 15% 55%;
+
+    --accent: 30 52% 72%;
+    --accent-foreground: 207 45% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 207 25% 20%;
+    --input: 207 25% 20%;
+    --ring: 30 52% 72%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 207 40% 6%;
+    --sidebar-foreground: 30 30% 85%;
+    --sidebar-primary: 30 52% 72%;
+    --sidebar-primary-foreground: 207 45% 8%;
+    --sidebar-accent: 207 30% 15%;
+    --sidebar-accent-foreground: 30 30% 85%;
+    --sidebar-border: 207 25% 20%;
+    --sidebar-ring: 30 52% 72%;
+
+    --gold: 30 52% 72%;
+    --gold-light: 30 40% 82%;
+    --dark-deep: 207 45% 6%;
+    --dark-surface: 207 40% 11%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  .bg-dark-deep {
+    background-color: hsl(var(--dark-deep));
+  }
+  .bg-dark-surface {
+    background-color: hsl(var(--dark-surface));
+  }
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+  .section-label {
+    @apply text-[10px] md:text-sm uppercase tracking-[0.3em] text-gold font-body font-medium;
+  }
+  .mobile-safe-bottom {
+    @apply pb-24 md:pb-8;
+  }
+  .glass-card {
+    @apply bg-dark-surface/80 backdrop-blur-xl border border-white/5;
+  }
+}
+
+/* Scrolling marquee for Instagram */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Organic and high-contrast shadows */
+.shadow-soft {
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.4);
+}
+
+.shadow-elevated {
+  box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.6);
+}
+
+.shadow-card {
+  box-shadow: 0 2px 16px -2px rgba(0, 0, 0, 0.3);
+}
+
+.glass {
+  background: rgba(14, 23, 30, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Leaflet custom dark theme overlays */
+.leaflet-container {
+  background: hsl(var(--background));
+  font-family: inherit;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(229, 195, 140, 0.2) !important;
+  box-shadow: var(--shadow-soft) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--gold)) !important;
+  border: none !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: hsl(var(--secondary)) !important;
+  color: #fff !important;
+}
+
+/* Custom Div Icon Markers */
+.custom-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Custom Elegant Scrollbar Across Web and Dashboard Apps */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.25);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 195, 140, 0.55);
+}
+
+/* Firefox standard scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.25) transparent;
+}
+
