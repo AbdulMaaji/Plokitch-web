@@ -88,20 +88,20 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
 
   const menuItems = {
     chef: [
-      { icon: LayoutDashboard, label: "Overview", href: "/dashboard" },
-      { icon: ShoppingBag, label: "Orders", href: "/dashboard/orders" },
-      { icon: Utensils, label: "My Menu", href: "/dashboard/menu" },
-      { icon: PieChart, label: "Analytics", href: "/dashboard/analytics" },
-      { icon: Settings, label: "Settings", href: "/dashboard/settings" },
+      { icon: LayoutDashboard, label: "Overview", href: "/chef" },
+      { icon: ShoppingBag, label: "Orders", href: "/chef/orders" },
+      { icon: Utensils, label: "My Menu", href: "/chef/menu" },
+      { icon: PieChart, label: "Analytics", href: "/chef/analytics" },
+      { icon: Settings, label: "Settings", href: "/chef/settings" },
     ],
     rider: [
-      { icon: LayoutDashboard, label: "Available Deliveries", href: "/dashboard" },
-      { icon: Bike, label: "My Deliveries", href: "/dashboard/orders" },
-      { icon: PieChart, label: "Earnings", href: "/dashboard/analytics" },
-      { icon: Settings, label: "Settings", href: "/dashboard/settings" },
+      { icon: LayoutDashboard, label: "Available Deliveries", href: "/rider" },
+      { icon: Bike, label: "My Deliveries", href: "/rider/orders" },
+      { icon: PieChart, label: "Earnings", href: "/rider/analytics" },
+      { icon: Settings, label: "Settings", href: "/rider/settings" },
     ],
     admin: [
-      { icon: LayoutDashboard, label: "System Status", href: "/dashboard" },
+      { icon: LayoutDashboard, label: "System Status", href: "/admin" },
     ],
     customer: [
       { icon: Sparkles, label: "Discover", href: "/customer/discover" },
@@ -118,9 +118,9 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
     setRole(newRole);
     // In a real app we'd navigate, for demo we just switch UI
     const paths = {
-      chef: "/dashboard",
-      rider: "/dashboard",
-      admin: "/dashboard",
+      chef: "/chef",
+      rider: "/rider",
+      admin: "/admin",
       customer: "/customer/discover"
     };
     navigate(paths[newRole]);
@@ -267,10 +267,10 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
                 <DropdownMenuContent className="bg-dark-surface border-gold/10 text-white w-56">
                   <DropdownMenuLabel>My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator className="bg-gold/10" />
-                  <DropdownMenuItem onClick={() => navigate(role === "customer" ? "/customer/profile" : role === "admin" ? "/admin/settings" : `/dashboard/${role}/settings`)} className="hover:bg-gold/10 cursor-pointer flex gap-2">
+                  <DropdownMenuItem onClick={() => navigate(role === "customer" ? "/customer/profile" : role === "admin" ? "/admin/settings" : `/${role}/settings`)} className="hover:bg-gold/10 cursor-pointer flex gap-2">
                     <User size={16} className="text-gold" /> Profile
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => navigate(role === "admin" ? "/admin/settings" : `/dashboard/${role}/settings`)} className="hover:bg-gold/10 cursor-pointer flex gap-2">
+                  <DropdownMenuItem onClick={() => navigate(role === "admin" ? "/admin/settings" : `/${role}/settings`)} className="hover:bg-gold/10 cursor-pointer flex gap-2">
                     <Settings size={16} className="text-gold" /> Settings
                   </DropdownMenuItem>
                   <DropdownMenuSeparator className="bg-gold/10" />

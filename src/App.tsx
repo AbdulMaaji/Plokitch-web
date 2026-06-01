@@ -58,32 +58,29 @@ const App = () => (
           <Route path="/dishes" element={<Dishes />} />
           <Route path="/restaurants" element={<Restaurants />} />
           
-          {/* Unified Dashboard Routes (auth-protected) */}
-          <Route path="/dashboard" element={<ProtectedRoute><DashboardHome /></ProtectedRoute>} />
-          <Route path="/dashboard/chef" element={<ProtectedRoute><DashboardHome /></ProtectedRoute>} />
-          <Route path="/dashboard/rider" element={<ProtectedRoute><DashboardHome /></ProtectedRoute>} />
+          {/* Chef/Vendor Routes */}
+          <Route path="/chef" element={<ProtectedRoute><DashboardHome /></ProtectedRoute>} />
+          <Route path="/chef/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
+          <Route path="/chef/menu" element={<ProtectedRoute><DashboardMenu /></ProtectedRoute>} />
+          <Route path="/chef/analytics" element={<ProtectedRoute><DashboardAnalytics /></ProtectedRoute>} />
+          <Route path="/chef/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
+
+          {/* Rider Routes */}
+          <Route path="/rider" element={<ProtectedRoute><DashboardHome /></ProtectedRoute>} />
+          <Route path="/rider/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
+          <Route path="/rider/analytics" element={<ProtectedRoute><DashboardAnalytics /></ProtectedRoute>} />
+          <Route path="/rider/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
+
+          {/* Admin Routes */}
           <Route path="/admin" element={<ProtectedRoute><DashboardHome /></ProtectedRoute>} />
-          
-          <Route path="/dashboard/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
-          <Route path="/dashboard/chef/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
-          <Route path="/dashboard/rider/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
-
-          <Route path="/dashboard/menu" element={<ProtectedRoute><DashboardMenu /></ProtectedRoute>} />
-          <Route path="/dashboard/chef/menu" element={<ProtectedRoute><DashboardMenu /></ProtectedRoute>} />
-
-          <Route path="/dashboard/analytics" element={<ProtectedRoute><DashboardAnalytics /></ProtectedRoute>} />
-          <Route path="/dashboard/chef/analytics" element={<ProtectedRoute><DashboardAnalytics /></ProtectedRoute>} />
-          <Route path="/dashboard/rider/analytics" element={<ProtectedRoute><DashboardAnalytics /></ProtectedRoute>} />
-
-          <Route path="/dashboard/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
-          <Route path="/dashboard/chef/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
-          <Route path="/dashboard/rider/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
-
-          <Route path="/dashboard/users" element={<ProtectedRoute><DashboardUsers /></ProtectedRoute>} />
           <Route path="/admin/users" element={<ProtectedRoute><DashboardUsers /></ProtectedRoute>} />
           <Route path="/admin/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
           <Route path="/admin/analytics" element={<ProtectedRoute><DashboardAnalytics /></ProtectedRoute>} />
           <Route path="/admin/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
+
+          {/* Fallback Legacy Redirects */}
+          <Route path="/dashboard" element={<Navigate to="/" replace />} />
+          <Route path="/dashboard/*" element={<Navigate to="/" replace />} />
           
           {/* Customer Routes (auth-protected Operating Environment) */}
           <Route path="/customer" element={<Navigate to="/customer/discover" replace />} />
