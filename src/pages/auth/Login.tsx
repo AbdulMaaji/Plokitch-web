@@ -118,7 +118,8 @@ const Login = () => {
       const role = (data.user as any)?.role || "customer";
       
       if (role === "admin") {
-        navigate("/admin");
+        const adminUrl = import.meta.env.VITE_ADMIN_URL || "http://localhost:3001";
+        window.location.href = adminUrl;
       } else if (role === "chef") {
         navigate("/chef");
       } else if (role === "rider") {
