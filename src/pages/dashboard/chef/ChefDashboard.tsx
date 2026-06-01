@@ -23,6 +23,17 @@ import { toast } from "sonner";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
+const AVAILABLE_CATEGORIES = [
+  "Gourmet",
+  "Local",
+  "Fast Food",
+  "Bakery",
+  "Desserts",
+  "Healthy",
+  "Traditional",
+  "Continental"
+];
+
 const ChefDashboard = () => {
   const { myVendor, activeOrders, loading, refreshData, session } = useChefData();
   
@@ -30,7 +41,20 @@ const ChefDashboard = () => {
   const { getLocation } = useGeolocation({ autoStart: false });
   const [address, setAddress] = useState("");
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [submittingLocation, setSubmittingLocation] = useState(false);
+
+  const handleToggleCategory = (category: string) => {
+    if (selectedCategories.includes(category)) {
+      setSelectedCategories(selectedCategories.filter(c => c !== category));
+    } else {
+      if (selectedCategories.length >= 3) {
+        toast.warning("You can select a maximum of 3 cuisine categories.");
+        return;
+      }
+      setSelectedCategories([...selectedCategories, category]);
+    }
+  };
 
   const handleDetectLocation = async () => {
     toast.info("Accessing browser GPS...");
@@ -49,6 +73,10 @@ const ChefDashboard = () => {
       toast.error("Please provide both address and map coordinates.");
       return;
     }
+    if (selectedCategories.length === 0) {
+      toast.error("Please select at least 1 cuisine category.");
+      return;
+    }
     setSubmittingLocation(true);
     try {
       const res = await fetch(`${API_URL}/api/vendors/${myVendor.id}`, {
@@ -59,6 +87,7 @@ const ChefDashboard = () => {
         },
         body: JSON.stringify({
           ...myVendor,
+          cuisineType: selectedCategories.join(", "),
           location: {
             address,
             city: myVendor.location?.city || "Gombe",
@@ -72,7 +101,7 @@ const ChefDashboard = () => {
       const data = await res.json();
       if (data.success) {
         toast.success("Onboarding Completed!", {
-          description: "Your kitchen location is active and discoverable!"
+          description: "Your kitchen location and cuisines are active!"
         });
         refreshData();
       } else {
@@ -210,6 +239,29 @@ const ChefDashboard = () => {
                   </button>
                 </div>
 
+                 <div className="space-y-2">
+                  <label className="text-[10px] font-black uppercase tracking-widest text-gold/60">Cuisine Specialities (Select 1 to 3)</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {AVAILABLE_CATEGORIES.map(cat => {
+                      const isSelected = selectedCategories.includes(cat);
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() => handleToggleCategory(cat)}
+                          className={`h-10 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all ${
+                            isSelected 
+                              ? 'bg-gold border-gold text-background shadow-lg shadow-gold/20' 
+                              : 'bg-dark-deep border-gold/10 text-gold/80 hover:border-gold/30'
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {coords && (
                   <div className="p-4 rounded-xl bg-gold/5 border border-gold/10 grid grid-cols-2 gap-4 text-center">
                     <div>
@@ -225,7 +277,7 @@ const ChefDashboard = () => {
 
                 <button
                   type="submit"
-                  disabled={submittingLocation || !coords || !address}
+                  disabled={submittingLocation || !coords || !address || selectedCategories.length === 0}
                   className="w-full h-12 bg-gold hover:bg-gold-light text-background font-black tracking-widest uppercase rounded-xl mt-4 active:scale-95 transition-all flex items-center justify-center disabled:opacity-50 disabled:scale-100"
                 >
                   {submittingLocation ? (

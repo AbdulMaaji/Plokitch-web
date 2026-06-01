@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound.tsx";
 import Login from "./pages/auth/Login.tsx";
 import Register from "./pages/auth/Register.tsx";
 import ForgotPassword from "./pages/auth/ForgotPassword.tsx";
+import AcceptInvite from "./pages/auth/AcceptInvite.tsx";
 import {
   DashboardHome,
   DashboardOrders,
@@ -53,6 +54,7 @@ const App = () => (
           <Route path="/auth/login" element={<Login />} />
           <Route path="/auth/register" element={<Register />} />
           <Route path="/auth/forgot-password" element={<ForgotPassword />} />
+          <Route path="/accept-invite" element={<AcceptInvite />} />
           <Route path="/dishes" element={<Dishes />} />
           <Route path="/restaurants" element={<Restaurants />} />
           
