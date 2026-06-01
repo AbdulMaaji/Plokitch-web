@@ -8,11 +8,14 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChevronLeft, Mail, User, ChefHat, Bike, ShieldCheck } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { signUp } from "@/lib/auth-client";
+import { authClient, useSession } from "@/lib/auth-client";
 import { toast } from "sonner";
+import { AlertTriangle } from "lucide-react";
 
 const Register = () => {
   const navigate = useNavigate();
+  const { data: session } = useSession();
+  const [isSigningOut, setIsSigningOut] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [step, setStep] = useState<1 | 2>(1);
   const [role, setRole] = useState("customer");
@@ -28,6 +31,81 @@ const Register = () => {
     location: "",
     vehicleType: "",
   });
+
+  const handleSignOutAndContinue = async () => {
+    setIsSigningOut(true);
+    try {
+      await authClient.signOut();
+      toast.success("Successfully signed out.");
+      window.location.reload();
+    } catch (err) {
+      toast.error("Failed to sign out. Please try again.");
+    } finally {
+      setIsSigningOut(false);
+    }
+  };
+
+  if (session) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-dark-deep relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="w-full max-w-md px-6 z-10"
+        >
+          <Card className="border-amber-500/20 bg-dark-surface/50 backdrop-blur-xl shadow-2xl">
+            <CardHeader className="space-y-1 text-center">
+              <div className="flex justify-center mb-4">
+                <div className="w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center border border-amber-500/20 text-amber-500">
+                  <AlertTriangle size={24} />
+                </div>
+              </div>
+              <CardTitle className="text-2xl font-heading font-bold tracking-tight text-white">Active Session Detected</CardTitle>
+              <CardDescription className="text-muted-foreground font-body">
+                You are currently signed in.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4 pt-4 text-center">
+              <div className="bg-dark-deep/40 rounded-xl p-4 border border-gold/5 space-y-2">
+                <p className="text-sm text-foreground/80 font-medium">Logged in as:</p>
+                <p className="text-base text-white font-semibold">{session.user.name}</p>
+                <p className="text-xs text-muted-foreground">{session.user.email}</p>
+                <span className="inline-block px-3 py-1 mt-2 text-xs font-semibold uppercase tracking-wider rounded-full bg-gold/10 text-gold border border-gold/10">
+                  {session.user.role}
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                To sign up for a new customer profile, please sign out first.
+              </p>
+            </CardContent>
+            <CardFooter className="flex flex-col space-y-3 pt-6 border-t border-gold/5">
+              <Button 
+                onClick={handleSignOutAndContinue} 
+                className="w-full bg-gold hover:bg-gold-light text-background font-semibold py-6 transition-all duration-300"
+                disabled={isSigningOut}
+              >
+                {isSigningOut ? "Signing out..." : "Sign Out & Register Profile"}
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={() => window.location.href = "/"}
+                className="w-full border-gold/20 hover:bg-gold/10 hover:text-white text-gold font-medium py-6 transition-all duration-300"
+              >
+                Go to Active Dashboard
+              </Button>
+            </CardFooter>
+          </Card>
+        </motion.div>
+      </div>
+    );
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
