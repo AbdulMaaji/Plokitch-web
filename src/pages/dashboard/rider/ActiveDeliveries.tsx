@@ -123,7 +123,7 @@ const ActiveDeliveries = () => {
 
                         <div className="flex flex-row lg:flex-col gap-3">
                           <Button 
-                            onClick={() => navigate("/dashboard/rider")}
+                            onClick={() => navigate("/rider")}
                             className="h-14 lg:w-48 bg-gold hover:bg-gold-light text-background font-black uppercase tracking-widest flex gap-2"
                           >
                             <Navigation size={18} />

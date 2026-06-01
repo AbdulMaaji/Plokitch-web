@@ -20,8 +20,8 @@ const Navbar = () => {
     if (!session?.user) return "/auth/login";
     const role = session.user.role || "customer";
     if (role === "admin") return "/admin";
-    if (role === "chef") return "/dashboard/chef";
-    if (role === "rider") return "/dashboard/rider";
+    if (role === "chef") return "/chef";
+    if (role === "rider") return "/rider";
     return "/customer/discover";
   };
 
@@ -29,8 +29,8 @@ const Navbar = () => {
     if (!session?.user) return "/auth/login";
     const role = session.user.role || "customer";
     if (role === "admin") return "/admin/settings";
-    if (role === "chef") return "/dashboard/chef/settings";
-    if (role === "rider") return "/dashboard/rider/settings";
+    if (role === "chef") return "/chef/settings";
+    if (role === "rider") return "/rider/settings";
     return "/customer/discover/profile";
   };
 

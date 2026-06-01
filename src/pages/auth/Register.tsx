@@ -61,8 +61,8 @@ const Register = () => {
 
     if (data) {
       toast.success(`Welcome to Plokitch! Your ${role} account is ready.`);
-      if (role === "chef") navigate("/dashboard/chef");
-      else if (role === "rider") navigate("/dashboard/rider");
+      if (role === "chef") navigate("/chef");
+      else if (role === "rider") navigate("/rider");
       else navigate("/customer");
     }
   };

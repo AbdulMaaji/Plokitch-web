@@ -42,9 +42,9 @@ const Login = () => {
       if (role === "admin") {
         navigate("/admin");
       } else if (role === "chef") {
-        navigate("/dashboard/chef");
+        navigate("/chef");
       } else if (role === "rider") {
-        navigate("/dashboard/rider");
+        navigate("/rider");
       } else {
         navigate("/customer");
       }

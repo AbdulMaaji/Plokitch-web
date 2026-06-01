@@ -93,7 +93,7 @@ export const DashboardMenu = () => {
   
   if (role === 'chef') return <ChefMenu />;
   if (role === 'admin') return <AdminRedirect />; 
-  return <Navigate to="/dashboard" replace />;
+  return <Navigate to="/" replace />;
 };
 
 export const DashboardUsers = () => {
@@ -101,5 +101,5 @@ export const DashboardUsers = () => {
   const role = (session?.user as any)?.role;
   
   if (role === 'admin') return <AdminRedirect />;
-  return <Navigate to="/dashboard" replace />;
+  return <Navigate to="/" replace />;
 };

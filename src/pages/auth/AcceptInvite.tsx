@@ -60,7 +60,7 @@ const AcceptInvite = () => {
       
       // Auto-login redirection. Hard redirect is cleaner for re-authenticating the Vite context.
       setTimeout(() => {
-        window.location.href = result.redirectTo || "/dashboard";
+        window.location.href = result.redirectTo || "/";
       }, 800);
 
     } catch (err: any) {
