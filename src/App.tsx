@@ -59,24 +59,24 @@ const App = () => (
           <Route path="/restaurants" element={<Restaurants />} />
           
           {/* Chef/Vendor Routes */}
-          <Route path="/chef" element={<ProtectedRoute><DashboardHome /></ProtectedRoute>} />
-          <Route path="/chef/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
-          <Route path="/chef/menu" element={<ProtectedRoute><DashboardMenu /></ProtectedRoute>} />
-          <Route path="/chef/analytics" element={<ProtectedRoute><DashboardAnalytics /></ProtectedRoute>} />
-          <Route path="/chef/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
+          <Route path="/chef" element={<ProtectedRoute requiredRole="chef"><DashboardHome /></ProtectedRoute>} />
+          <Route path="/chef/orders" element={<ProtectedRoute requiredRole="chef"><DashboardOrders /></ProtectedRoute>} />
+          <Route path="/chef/menu" element={<ProtectedRoute requiredRole="chef"><DashboardMenu /></ProtectedRoute>} />
+          <Route path="/chef/analytics" element={<ProtectedRoute requiredRole="chef"><DashboardAnalytics /></ProtectedRoute>} />
+          <Route path="/chef/settings" element={<ProtectedRoute requiredRole="chef"><DashboardSettings /></ProtectedRoute>} />
 
           {/* Rider Routes */}
-          <Route path="/rider" element={<ProtectedRoute><DashboardHome /></ProtectedRoute>} />
-          <Route path="/rider/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
-          <Route path="/rider/analytics" element={<ProtectedRoute><DashboardAnalytics /></ProtectedRoute>} />
-          <Route path="/rider/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
+          <Route path="/rider" element={<ProtectedRoute requiredRole="rider"><DashboardHome /></ProtectedRoute>} />
+          <Route path="/rider/orders" element={<ProtectedRoute requiredRole="rider"><DashboardOrders /></ProtectedRoute>} />
+          <Route path="/rider/analytics" element={<ProtectedRoute requiredRole="rider"><DashboardAnalytics /></ProtectedRoute>} />
+          <Route path="/rider/settings" element={<ProtectedRoute requiredRole="rider"><DashboardSettings /></ProtectedRoute>} />
 
           {/* Admin Routes */}
-          <Route path="/admin" element={<ProtectedRoute><DashboardHome /></ProtectedRoute>} />
-          <Route path="/admin/users" element={<ProtectedRoute><DashboardUsers /></ProtectedRoute>} />
-          <Route path="/admin/settings" element={<ProtectedRoute><DashboardSettings /></ProtectedRoute>} />
-          <Route path="/admin/analytics" element={<ProtectedRoute><DashboardAnalytics /></ProtectedRoute>} />
-          <Route path="/admin/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
+          <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><DashboardHome /></ProtectedRoute>} />
+          <Route path="/admin/users" element={<ProtectedRoute requiredRole="admin"><DashboardUsers /></ProtectedRoute>} />
+          <Route path="/admin/settings" element={<ProtectedRoute requiredRole="admin"><DashboardSettings /></ProtectedRoute>} />
+          <Route path="/admin/analytics" element={<ProtectedRoute requiredRole="admin"><DashboardAnalytics /></ProtectedRoute>} />
+          <Route path="/admin/orders" element={<ProtectedRoute requiredRole="admin"><DashboardOrders /></ProtectedRoute>} />
 
           {/* Fallback Legacy Redirects */}
           <Route path="/dashboard" element={<Navigate to="/" replace />} />
