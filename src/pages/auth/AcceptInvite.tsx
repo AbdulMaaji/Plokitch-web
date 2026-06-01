@@ -43,6 +43,7 @@ const AcceptInvite = () => {
     try {
       const res = await fetch(`${baseURL}/api/auth/accept-invite`, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, name, password }),
       });
