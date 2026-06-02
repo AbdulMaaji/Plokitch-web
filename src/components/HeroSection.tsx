@@ -26,12 +26,12 @@ const HeroSection = () => {
           </motion.span>
 
           <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-heading leading-[1.05] tracking-tight">
-            Home-Cooked Food,{" "}
+            Discover.{" "}
             <br className="hidden lg:block"/>
-            <span className="italic text-gold">Delivered</span> to Your Door.
+            Order. <span className="italic text-gold">Enjoy.</span>
           </h1>
           <p className="mt-6 text-muted-foreground font-body text-lg max-w-md leading-relaxed">
-            Plokitch connects you with the best home chefs in Gombe. Real kitchens, real recipes, real flavour — delivered fast and reliably every time.
+            Experience authentic home kitchens in Gombe — crafted by real chefs, delivered with care, enjoyed like home.
           </p>
           <div className="flex flex-wrap gap-4 mt-8">
             <Link
@@ -44,12 +44,12 @@ const HeroSection = () => {
               to="/explore"
               className="px-8 py-3.5 border border-gold text-gold text-sm font-body font-black tracking-widest uppercase hover:bg-gold/5 transition-all duration-300"
             >
-              Browse Dishes
+              Discover Kitchens
             </Link>
           </div>
           <div className="mt-6">
             <Link to="/auth/register" className="text-muted-foreground hover:text-gold text-xs font-bold uppercase tracking-[0.2em] transition-colors">
-              ARE YOU A CHEF? <span className="text-gold underline ml-2">JOIN THE COLLECTIVE</span>
+              ARE YOU AN ARTISAN? <span className="text-gold underline ml-2">JOIN AS AN ARTISAN</span>
             </Link>
           </div>
 

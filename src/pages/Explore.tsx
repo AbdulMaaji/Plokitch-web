@@ -95,7 +95,7 @@ const Explore = () => {
                 className="flex items-center justify-center gap-2 text-gold font-black uppercase tracking-[0.4em] text-[10px]"
               >
                 <Sparkles size={14} className="fill-gold" />
-                Artisan Marketplace
+                Discover Kitchens
               </motion.div>
               
               <motion.h1 
@@ -104,8 +104,8 @@ const Explore = () => {
                 transition={{ delay: 0.1 }}
                 className="text-5xl md:text-7xl lg:text-8xl font-heading font-black text-white leading-[1.1] lowercase tracking-tighter"
               >
-                discover <span className="italic text-gold italic-custom">elite</span> <br />
-                home <span className="text-white/40">kitchens</span>
+                discover <span className="italic text-gold italic-custom">artisan</span> <br />
+                home <span className="text-white/40">ateliers</span>
               </motion.h1>
               
               <motion.p 
@@ -114,8 +114,7 @@ const Explore = () => {
                 transition={{ delay: 0.2 }}
                 className="text-muted-foreground text-lg md:text-xl font-body max-w-2xl mx-auto leading-relaxed"
               >
-                Explore the finest artisan recipes and hidden culinary gems, 
-                crafted with passion by Gombe's most verified home chefs.
+                A curated selection of Gombe’s finest culinary artisans. Explore custom collections crafted with passion and traditional skill.
               </motion.p>
 
               <motion.div 
@@ -127,7 +126,7 @@ const Explore = () => {
                 <div className="relative group">
                   <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-gold transition-colors" size={20} />
                   <Input 
-                    placeholder="Search by kitchen name, cuisine, or flavor..." 
+                    placeholder="Search by kitchen name, tradition, or cuisine..." 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="h-16 pl-14 pr-12 bg-white/5 border-gold/20 focus:border-gold rounded-full shadow-2xl text-lg backdrop-blur-xl transition-all" 
@@ -139,7 +138,7 @@ const Explore = () => {
                   )}
                 </div>
                 <div className="flex flex-wrap justify-center gap-3 mt-6">
-                  {["#Traditional", "#Gourmet", "#Artisan", "#Healthy"].map(tag => (
+                  {["#Taste", "#Tradition", "#Healthy", "#Seasonal"].map(tag => (
                     <button 
                       key={tag}
                       onClick={() => setSearchQuery(tag.substring(1))}
@@ -159,19 +158,19 @@ const Explore = () => {
           <div className="container mx-auto px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
               <div className="space-y-4">
-                <SectionDivider label="Master Chefs" />
+                <SectionDivider label="Culinary Artisans" />
                 <h2 className="text-4xl md:text-5xl font-heading font-black text-white lowercase">
                   featured <span className="italic text-gold italic-custom">ateliers</span>
                 </h2>
                 <p className="text-muted-foreground font-body max-w-md">
-                  Discover the most celebrated kitchens in your neighbourhood.
+                  Discover Gombe's most celebrated home ateliers in your neighbourhood.
                 </p>
               </div>
               <Link 
                 to="/customer/kitchens" 
                 className="group flex items-center gap-3 text-gold text-xs font-black uppercase tracking-[0.2em] hover:opacity-80 transition-all border-b border-gold/20 pb-2"
               >
-                explore all ateliers <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                discover all ateliers <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
 
@@ -222,7 +221,7 @@ const Explore = () => {
                           </div>
                           <div className="flex items-center gap-1.5">
                             <Clock size={14} />
-                            <span>{k.deliveryTime || "25-35 min"}</span>
+                            <span>{k.prepTime || "30-45 mins"} Prep & Delivery</span>
                           </div>
                           <div className="flex items-center gap-1.5">
                             <MapPin size={14} />
@@ -252,11 +251,11 @@ const Explore = () => {
                 <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
                   <div className="space-y-4 max-w-2xl">
                     <h2 className="text-4xl md:text-5xl font-heading font-black text-white leading-tight uppercase">
-                      The Culinary <br />
-                      <span className="italic text-gold italic-custom">Collection</span>
+                      Curated Kitchen <br />
+                      <span className="italic text-gold italic-custom">Collections</span>
                     </h2>
                     <p className="text-white/60 text-lg font-body italic border-l-2 border-gold/20 pl-6 max-w-lg">
-                      Explore our full catalog of thousands of unique dishes from Gombe's most talented home chefs.
+                      Explore Gombe's finest culinary creations crafted by local home artisans.
                     </p>
                   </div>
                   <div className="shrink-0">
@@ -275,19 +274,19 @@ const Explore = () => {
           <div className="container mx-auto px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
               <div className="space-y-4">
-                <SectionDivider label="Daily Fresh" />
+                <SectionDivider label="Artisan Recipes" />
                 <h2 className="text-4xl md:text-5xl font-heading font-black text-white lowercase">
-                  signature <span className="italic text-gold italic-custom">recipes</span>
+                  kitchen <span className="italic text-gold italic-custom">collections</span>
                 </h2>
                 <p className="text-muted-foreground font-body max-w-md">
-                  Handpicked favorites that represent the heart of our artisan collection.
+                  Handpicked specialty recipes representing Gombe's finest traditional taste.
                 </p>
               </div>
               <Link 
                 to="/dishes" 
                 className="group flex items-center gap-3 text-gold text-xs font-black uppercase tracking-[0.2em] hover:opacity-80 transition-all border-b border-gold/20 pb-2"
               >
-                browse all flavors <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                discover all collections <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
 

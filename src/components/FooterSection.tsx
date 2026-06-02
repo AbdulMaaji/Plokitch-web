@@ -24,7 +24,7 @@ const FooterSection = () => {
           <div className="text-center">
             <h4 className="font-heading text-lg italic mb-3">About Plokitch</h4>
             <p className="text-sm text-muted-foreground font-body leading-relaxed max-w-sm mx-auto">
-              Connecting Gombe's finest home chefs with food lovers. Real home cooking, delivered fast and securely.
+              Plokitch is a culinary discovery platform connecting people to real home kitchens in Gombe. Discover. Order. Enjoy.
             </p>
           </div>
 
@@ -36,7 +36,7 @@ const FooterSection = () => {
                 { label: "Home", href: "#hero" },
                 { label: "How It Works", href: "#how-it-works" },
                 { label: "Why Plokitch", href: "#why-us" },
-                { label: "For Chefs", href: "#for-chefs" },
+                { label: "For Artisans", href: "#for-chefs" },
               ].map((link) => (
                 <a key={link.label} href={link.href} className="hover:text-gold transition-colors">
                   {link.label}

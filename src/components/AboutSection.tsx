@@ -19,18 +19,18 @@ const AboutSection = () => {
               <span className="italic text-gold">Home Culinary Culture</span>
             </h2>
             <p className="mt-6 text-muted-foreground font-body leading-relaxed">
-              Plokitch was born from a simple observation: some of the best food in Gombe doesn't come from a restaurant. It comes from the kitchens of passionate home chefs who cook with generational recipes and unparalleled care. 
+              Plokitch was born from a simple observation: some of the best culinary creations in Gombe do not come from a commercial restaurant. They come from the kitchens of passionate culinary artisans who cook with generational recipes and unparalleled care. 
             </p>
             <p className="mt-4 text-muted-foreground font-body leading-relaxed">
-              But finding these chefs, placing an order, and getting it delivered has always been complicated. We aim to fix that.
+              But discovering these home kitchens, placing a request, and enjoying the experience has always been complicated. We aim to fix that.
             </p>
             <p className="mt-4 text-muted-foreground font-body leading-relaxed">
-              We are building a platform that empowers home vendors to turn their passion into a thriving business, while giving you effortless access to authentic, home-cooked meals. No more asking around for a chef's number — the best of Gombe is now just a tap away.
+              We are building a culinary discovery platform that empowers artisans to turn their passion into a thriving culinary income, while giving guests effortless access to authentic, handcrafted home dining experiences. The best of Gombe is now just a discovery away.
             </p>
 
             <blockquote className="mt-8 border-l-2 border-gold pl-5">
               <p className="text-lg font-heading italic text-foreground/90">
-                "Real kitchens. Real recipes. Real flavour."
+                "Discover. Order. Enjoy."
               </p>
               <p className="mt-2 text-sm text-muted-foreground font-body">The Plokitch Promise</p>
             </blockquote>
@@ -54,7 +54,7 @@ const AboutSection = () => {
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-emerald-400 mb-1">
                           <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                         </svg>
-                        <span className="text-[10px] font-body uppercase text-muted-foreground tracking-wider">Chef</span>
+                        <span className="text-[10px] font-body uppercase text-muted-foreground tracking-wider">Artisan</span>
                     </div>
                     <div className="w-16 h-16 rounded-full border border-border/50 bg-background/50 flex flex-col items-center justify-center relative">
                         <span className="absolute w-28 h-px bg-border/50 -left-14 top-1/2 -z-10" />
@@ -65,11 +65,11 @@ const AboutSection = () => {
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-pink-400 mb-1">
                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                         </svg>
-                        <span className="text-[10px] font-body uppercase text-muted-foreground tracking-wider">You</span>
+                        <span className="text-[10px] font-body uppercase text-muted-foreground tracking-wider">Guest</span>
                     </div>
                  </div>
                  
-                 <p className="mt-8 text-sm text-center font-body text-muted-foreground max-w-xs">Connecting the community through the love of great food.</p>
+                 <p className="mt-8 text-sm text-center font-body text-muted-foreground max-w-xs">Connecting our community through the love of authentic culinary art.</p>
                </div>
             </div>
             <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gold/10 rounded-full blur-2xl -z-10" />

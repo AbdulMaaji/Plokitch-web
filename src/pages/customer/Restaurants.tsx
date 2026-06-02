@@ -75,7 +75,7 @@ const Restaurants = () => {
               </motion.div>
               
               <h1 className="text-5xl md:text-7xl font-heading font-black text-white leading-tight lowercase tracking-tighter">
-                explore internal <br />
+                discover Gombe's <br />
                 <span className="italic text-gold italic-custom">culinary</span> ateliers
               </h1>
               
@@ -104,7 +104,7 @@ const Restaurants = () => {
           <div className="container mx-auto px-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-16">
                <div className="space-y-2">
-                 <SectionDivider label="Verified Kitchens" />
+                 <SectionDivider label="Verified Ateliers" />
                  <h2 className="text-3xl md:text-4xl font-heading font-black text-white">active <span className="text-gold italic italic-custom">ateliers</span></h2>
                </div>
                <div className="flex items-center gap-4">
@@ -172,7 +172,7 @@ const Restaurants = () => {
                           </div>
                         </div>
                         <p className="text-muted-foreground font-body leading-relaxed line-clamp-3">
-                          {k.description || "Discover the essence of artisan home cooking with this verified master chef."}
+                          {k.description || "Discover the essence of artisan home cooking with this verified culinary artisan."}
                         </p>
                         <div className="pt-6 border-t border-white/5">
                            <Button 
@@ -193,7 +193,7 @@ const Restaurants = () => {
               <div className="py-24 text-center space-y-6">
                 <ChefHat size={64} className="mx-auto text-gold/20" />
                 <h3 className="text-2xl font-bold text-white">No Kitchens Found</h3>
-                <p className="text-muted-foreground">Try adjusting your search terms to find our artisan chefs.</p>
+                <p className="text-muted-foreground">Try adjusting your search terms to find our culinary artisans.</p>
                 <Button onClick={() => setSearchQuery("")} className="bg-gold text-background font-bold tracking-widest">CLEAR SEARCH</Button>
               </div>
             )}
@@ -206,7 +206,7 @@ const Restaurants = () => {
               <Sparkles size={48} className="mx-auto text-gold animate-pulse" />
               <h2 className="text-4xl md:text-5xl font-heading font-black text-white lowercase">ready to <span className="italic text-gold italic-custom">indulge?</span></h2>
               <p className="text-muted-foreground max-w-xl mx-auto font-body text-lg">
-                Join our exclusive community of food lovers and gain first access to new kitchens and seasonal menus.
+                Join our exclusive community of guests and gain first access to new culinary ateliers and seasonal collections.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                  <Link to="/auth/register" className="h-14 px-10 bg-gold text-background flex items-center justify-center font-black rounded-full shadow-gold/20 shadow-xl hover:scale-105 transition-transform uppercase tracking-widest">BECOME AN ARTISAN</Link>

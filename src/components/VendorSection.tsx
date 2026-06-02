@@ -6,18 +6,18 @@ import SectionDivider from "./SectionDivider";
 const perks = [
   {
     icon: <Store size={22} className="text-gold" />,
-    title: "Your Own Storefront",
-    description: "Get a dedicated profile page on Plokitch where customers discover, browse, and order from you directly.",
+    title: "Your Kitchen Identity",
+    description: "Get a dedicated profile page on Plokitch where guests discover, browse, and select from you directly.",
   },
   {
     icon: <Users size={22} className="text-gold" />,
-    title: "More Customers, Consistently",
-    description: "We actively promote your food to hungry customers in Gombe — so you get steady orders, not just word-of-mouth.",
+    title: "More Guests, Consistently",
+    description: "We actively promote your culinary creations to guests in Gombe — so you get steady selections, not just word-of-mouth.",
   },
   {
     icon: <Wallet size={22} className="text-gold" />,
-    title: "Get Paid Instantly",
-    description: "Earnings land in your Plokitch wallet the moment an order is confirmed. Withdraw whenever you want.",
+    title: "Build Culinary Income",
+    description: "Earnings land in your Plokitch wallet the moment an experience is confirmed. Withdraw whenever you want.",
   },
   {
     icon: <TrendingUp size={22} className="text-gold" />,
@@ -30,14 +30,14 @@ const VendorSection = () => {
   return (
     <section id="for-chefs" className="py-24">
       <div className="container mx-auto px-6">
-        <SectionDivider label="For Home Chefs" />
+        <SectionDivider label="For Culinary Artisans" />
         <h2 className="text-4xl md:text-5xl font-heading text-center mt-4 mb-4">
-          Turn Your Kitchen Into{" "}
-          <span className="italic text-gold">A Business</span>
+          Become a{" "}
+          <span className="italic text-gold">Culinary Artisan</span>
         </h2>
         <p className="text-center text-muted-foreground font-body max-w-2xl mx-auto mb-16">
-          Plokitch gives home chefs in Gombe everything they need to reach more customers,
-          manage orders, and earn reliably — without the stress.
+          Transform your kitchen into a discoverable atelier on Plokitch. Get everything you need to reach guests,
+          manage requests, and build culinary income.
         </p>
 
         <div className="grid lg:grid-cols-2 gap-16 items-center max-w-5xl mx-auto">
@@ -136,9 +136,9 @@ const VendorSection = () => {
             to="/auth/register"
             className="inline-block px-10 py-4 bg-gold text-background font-body font-semibold text-sm tracking-wider uppercase hover:bg-gold-light transition-all duration-300"
           >
-            Join as a Chef →
+            Become an Artisan →
           </Link>
-          <p className="mt-3 text-xs text-muted-foreground font-body">No setup fees. Start accepting orders right away.</p>
+          <p className="mt-3 text-xs text-muted-foreground font-body">No setup fees. Start accepting requests right away.</p>
         </motion.div>
       </div>
     </section>

@@ -19,12 +19,11 @@ const WhyUsSection = () => {
         <div className="flex flex-col items-center">
           <SectionDivider label="Why Plokitch" />
           <h2 className="text-4xl md:text-5xl font-heading text-center mt-4 mb-4 text-white">
-            Food Delivery That Actually{" "}
-            <span className="italic text-gold">Cares</span>
+            Built around real kitchens, not{" "}
+            <span className="italic text-gold">restaurants</span>
           </h2>
           <p className="text-center text-zinc-400 font-body max-w-2xl mx-auto mb-16">
-            We built Plokitch for Gombe — not imported from somewhere else and dropped here.
-            Every feature is designed for how you eat and how our chefs cook.
+            Plokitch exists to connect you to real culinary artisans — people cooking from their homes with passion, tradition, and skill.
           </p>
         </div>
 
@@ -45,9 +44,9 @@ const WhyUsSection = () => {
               <div className="w-14 h-14 rounded-2xl bg-black border border-white/5 flex items-center justify-center mb-6">
                 <ShieldCheck size={28} className="text-emerald-400" />
               </div>
-              <h3 className="font-heading font-semibold text-2xl mb-3 text-white tracking-wide">Payment Protected</h3>
+              <h3 className="font-heading font-semibold text-2xl mb-3 text-white tracking-wide">Secure Transactions</h3>
               <p className="text-base text-zinc-400 font-body leading-relaxed max-w-md">
-                Your money stays secure until you confirm delivery. No surprises, no lost payments — ever. Every transaction is held safely in escrow.
+                Your transactions stay fully secure. Every request is transparent and protected until your experience is successfully enjoyed.
               </p>
             </div>
 
@@ -80,9 +79,9 @@ const WhyUsSection = () => {
             <div className="w-12 h-12 rounded-xl bg-black border border-white/5 flex items-center justify-center mb-4 z-10">
               <Zap size={24} className="text-amber-400" />
             </div>
-            <h3 className="font-heading font-semibold text-lg mb-2 text-white z-10">Fast Delivery</h3>
+            <h3 className="font-heading font-semibold text-lg mb-2 text-white z-10">Careful, Timed Delivery</h3>
             <p className="text-sm text-zinc-400 font-body leading-relaxed z-10">
-              Dedicated riders pick up your food. Hot meals delivered fast.
+              Dedicated Plokitch riders handle your experience with care, delivering fresh at the best moment.
             </p>
 
             {/* Unique graphic */}
@@ -106,9 +105,9 @@ const WhyUsSection = () => {
             <div className="w-12 h-12 rounded-xl bg-black border border-white/5 flex items-center justify-center mb-6 z-10">
               <Heart size={24} className="text-rose-400" />
             </div>
-            <h3 className="font-heading font-semibold text-xl mb-3 text-white z-10">Real Home Cooking</h3>
+            <h3 className="font-heading font-semibold text-xl mb-3 text-white z-10">Authentic Home Kitchens</h3>
             <p className="text-sm text-zinc-400 font-body leading-relaxed z-10">
-              Every chef cooks with care. Not a restaurant chain — genuine handcrafted meals from family kitchens.
+              Every artisan cooks with passion. Not a commercial restaurant chain — genuine handcrafted meals from verified ateliers.
             </p>
             
             <div className="mt-8 flex-grow flex flex-col gap-3 justify-end z-10 pb-4 relative">
@@ -116,14 +115,14 @@ const WhyUsSection = () => {
                  <div className="w-8 h-8 rounded-full border border-rose-500/30 overflow-hidden bg-rose-500/10" />
                  <div className="flex flex-col">
                     <span className="text-xs text-white">Mama's Kitchen</span>
-                    <span className="text-[10px] text-zinc-500">Preparing order...</span>
+                    <span className="text-[10px] text-zinc-500">Preparing collection...</span>
                  </div>
               </div>
               <div className="bg-black/50 p-3 rounded-lg border border-white/5 flex items-center gap-3 transform translate-x-4 group-hover:translate-x-6 transition-transform duration-300 delay-75">
                  <div className="w-8 h-8 rounded-full border border-rose-500/30 overflow-hidden bg-rose-500/10" />
                  <div className="flex flex-col">
                     <span className="text-xs text-white">Chef Amina</span>
-                    <span className="text-[10px] text-zinc-500">Cooking fresh...</span>
+                    <span className="text-[10px] text-zinc-500">Crafting fresh...</span>
                  </div>
               </div>
               
@@ -145,9 +144,9 @@ const WhyUsSection = () => {
               <div className="w-12 h-12 rounded-xl bg-black border border-white/5 flex items-center justify-center mb-4">
                 <Star size={24} className="text-gold" />
               </div>
-              <h3 className="font-heading font-semibold text-xl mb-2 text-white">Quality-Verified Chefs</h3>
+              <h3 className="font-heading font-semibold text-xl mb-2 text-white">Verified Culinary Artisans</h3>
               <p className="text-sm text-zinc-400 font-body leading-relaxed max-w-[280px]">
-                Only the best home chefs make it onto Plokitch. Each one is strictly reviewed and rated.
+                Only Gombe's finest home artisans make it onto Plokitch. Each atelier is strictly reviewed and verified.
               </p>
             </div>
             
@@ -178,9 +177,9 @@ const WhyUsSection = () => {
             <div className="w-12 h-12 rounded-xl bg-black border border-white/5 flex items-center justify-center mb-4 z-10">
               <Users size={24} className="text-blue-400" />
             </div>
-            <h3 className="font-heading font-semibold text-lg mb-2 text-white z-10">Your Community</h3>
+            <h3 className="font-heading font-semibold text-lg mb-2 text-white z-10">Culinary Community</h3>
             <p className="text-sm text-zinc-400 font-body leading-relaxed z-10">
-              Support local home chefs. Help a family-run kitchen grow.
+              Support Gombe's culinary artisans. Help local home ateliers thrive and share their passion.
             </p>
             
             <Globe className="absolute -bottom-8 -right-8 text-blue-500/10 group-hover:rotate-[30deg] transition-transform duration-1000" size={140} />

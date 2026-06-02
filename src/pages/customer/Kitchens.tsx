@@ -125,10 +125,10 @@ const Kitchens = () => {
         )}
 
         <header>
-          <Badge className="bg-gold text-background border-none mb-2 font-black uppercase tracking-widest text-[8px] md:text-[10px]">Chef Discovery</Badge>
+          <Badge className="bg-gold text-background border-none mb-2 font-black uppercase tracking-widest text-[8px] md:text-[10px]">Verified Ateliers</Badge>
           <h1 className="text-3xl md:text-4xl font-heading font-black text-white">The Kitchen Collective</h1>
           <p className="text-muted-foreground max-w-xl text-base md:text-lg mt-2 font-body">
-            Explore private culinary ateliers and order directly from elite local chefs.
+            A living collection of verified culinary artisans in Gombe.
           </p>
         </header>
 
@@ -153,7 +153,7 @@ const Kitchens = () => {
                     </div>
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent opacity-80" />
-                  <Badge className="absolute top-6 left-6 bg-dark-deep/60 backdrop-blur-md border border-white/10 text-gold font-bold">{chef.tag || "Verified Kitchen"}</Badge>
+                  <Badge className="absolute top-6 left-6 bg-dark-deep/60 backdrop-blur-md border border-white/10 text-gold font-bold">{chef.tag || "Verified Atelier"}</Badge>
                   
                   <Button 
                     size="icon" 

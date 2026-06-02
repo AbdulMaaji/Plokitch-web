@@ -6,23 +6,23 @@ const steps = [
   {
     icon: <Search size={28} className="text-gold" />,
     step: "01",
-    title: "Browse Local Chefs",
+    title: "Discover",
     description:
-      "Explore verified home chefs near you in Gombe. Filter by cuisine, dish type, or rating — every chef on Plokitch is quality-checked.",
+      "Explore verified home kitchens across Gombe. Filter by taste, cuisine, or artisan style.",
   },
   {
     icon: <ShoppingBag size={28} className="text-gold" />,
     step: "02",
-    title: "Place Your Order",
+    title: "Order",
     description:
-      "Pick your favourites, place your order securely. Your payment stays protected until delivery is confirmed — no risk, ever.",
+      "Select your preferred dishes from curated kitchen collections. Every request is secure and transparent.",
   },
   {
     icon: <Bike size={28} className="text-gold" />,
     step: "03",
-    title: "Fresh to Your Door",
+    title: "Enjoy",
     description:
-      "A dedicated Plokitch rider picks up your food and delivers it fast. Track your order in real time and rate your experience.",
+      "Your meal is delivered fresh by a Plokitch rider — ready to be enjoyed at its best moment.",
   },
 ];
 
@@ -32,11 +32,10 @@ const HowItWorksSection = () => {
       <div className="container mx-auto px-6">
         <SectionDivider label="How It Works" />
         <h2 className="text-4xl md:text-5xl font-heading text-center mt-4 mb-4">
-          Ordering Is{" "}
-          <span className="italic text-gold">Effortless</span>
+          Discover. Order. <span className="italic text-gold">Enjoy.</span>
         </h2>
         <p className="text-center text-muted-foreground font-body max-w-xl mx-auto mb-16">
-          Three simple steps between you and the best home-cooked food in Gombe.
+          Our three-step experience maps to your culinary journey.
         </p>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
