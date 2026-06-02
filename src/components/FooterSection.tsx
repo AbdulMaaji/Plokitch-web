@@ -50,10 +50,10 @@ const FooterSection = () => {
             <h4 className="font-heading text-lg italic mb-3">Contact</h4>
             <div className="flex flex-col items-center gap-3 text-sm text-muted-foreground font-body">
               <a
-                href="mailto:hello@plokitch.com"
+                href="mailto:support@plokitch.app"
                 className="flex items-center gap-2 hover:text-gold transition-colors"
               >
-                <Mail size={14} /> hello@plokitch.com
+                <Mail size={14} /> support@plokitch.app
               </a>
               <div className="flex items-center gap-4 mt-2">
                 <a href="#" className="text-muted-foreground hover:text-gold transition-colors text-xs uppercase tracking-widest">Twitter</a>
