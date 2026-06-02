@@ -266,10 +266,11 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="bg-dark-surface border-gold/10 text-white w-56">
                   <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                  <DropdownMenuSeparator className="bg-gold/10" />
-                  <DropdownMenuItem onClick={() => navigate(role === "customer" ? "/customer/profile" : role === "admin" ? "/admin/settings" : `/${role}/settings`)} className="hover:bg-gold/10 cursor-pointer flex gap-2">
-                    <User size={16} className="text-gold" /> Profile
-                  </DropdownMenuItem>
+                  {role === "customer" && (
+                    <DropdownMenuItem onClick={() => navigate("/customer/profile")} className="hover:bg-gold/10 cursor-pointer flex gap-2">
+                      <User size={16} className="text-gold" /> Profile
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem onClick={() => navigate(role === "admin" ? "/admin/settings" : `/${role}/settings`)} className="hover:bg-gold/10 cursor-pointer flex gap-2">
                     <Settings size={16} className="text-gold" /> Settings
                   </DropdownMenuItem>

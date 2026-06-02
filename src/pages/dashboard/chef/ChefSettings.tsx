@@ -32,7 +32,7 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 const ChefSettings = () => {
   const { myVendor, session, refreshData, loading } = useChefData();
   const { location: geo, getLocation } = useGeolocation();
-  const [activeTab, setActiveTab] = useState("Kitchen Identity");
+  const [activeTab, setActiveTab] = useState("Kitchen Profile");
   const [isUploading, setIsUploading] = useState(false);
 
   // Refs for file inputs
@@ -181,8 +181,7 @@ const ChefSettings = () => {
   };
 
   const navItems = [
-    { icon: User, label: "Personal Profile" },
-    { icon: Store, label: "Kitchen Identity" },
+    { icon: Store, label: "Kitchen Profile" },
     { icon: MapPin, label: "Operational Area" },
     { icon: Bell, label: "Notifications" },
     { icon: CreditCard, label: "Payout Methods" },
@@ -229,11 +228,11 @@ const ChefSettings = () => {
 
           {/* Form Content */}
           <div className="md:col-span-2 space-y-8">
-            {activeTab === "Kitchen Identity" ? (
+            {activeTab === "Kitchen Profile" ? (
               <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <Card className="bg-dark-surface border-gold/10">
                   <CardHeader>
-                    <CardTitle className="text-xl font-heading font-black text-white uppercase tracking-wider">Kitchen Identity</CardTitle>
+                    <CardTitle className="text-xl font-heading font-black text-white uppercase tracking-wider">Kitchen Profile</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <div className="flex items-center gap-6 pb-6 border-b border-gold/5">
