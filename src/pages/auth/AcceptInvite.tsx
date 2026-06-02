@@ -55,6 +55,14 @@ const AcceptInvite = () => {
     verifyToken();
   }, [token]);
 
+  // Auto-redirect if active session email matches the invite target email
+  useEffect(() => {
+    if (session && inviteEmail && session.user.email === inviteEmail) {
+      const target = session.user.role === "chef" ? "/chef" : "/rider";
+      window.location.href = target;
+    }
+  }, [session, inviteEmail]);
+
   const handleSignOutAndContinue = async () => {
     setIsSigningOut(true);
     try {
@@ -126,16 +134,10 @@ const AcceptInvite = () => {
     );
   }
 
-  // 2. Active Session Warning Page
-  if (session && inviteEmail) {
-    if (session.user.email === inviteEmail) {
-      window.location.href = session.user.role === "chef" ? "/chef" : "/rider";
-      return null;
-    }
-
-    if (session.user.email !== inviteEmail) {
-      return (
-        <div className="min-h-screen flex items-center justify-center bg-dark-deep relative overflow-hidden">
+  // 2. Active Session Warning Page (Mismatch Gating)
+  if (session && inviteEmail && session.user.email !== inviteEmail) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-dark-deep relative overflow-hidden">
           {/* Background decoration */}
           <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
             <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
@@ -194,7 +196,6 @@ const AcceptInvite = () => {
         </div>
       );
     }
-  }
 
   // 3. Warning Error State Page (Revoked / Expired / Used / Invalid)
   if (tokenError || !token) {
