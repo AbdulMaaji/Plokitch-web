@@ -173,11 +173,7 @@ const ChefSettings = () => {
   };
 
   const handleSave = () => {
-    if (activeTab === "Personal Profile") {
-      handlePersonalSave();
-    } else {
-      handleVendorSave();
-    }
+    handleVendorSave();
   };
 
   const navItems = [
@@ -193,7 +189,7 @@ const ChefSettings = () => {
       <div className="space-y-8 max-w-5xl mx-auto">
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-gold/10 pb-6">
           <div>
-            <h1 className="text-4xl font-heading font-black text-white">Settings</h1>
+            <h1 className="text-4xl font-heading font-black text-white">Kitchen Settings</h1>
             <p className="text-muted-foreground mt-1">Manage your kitchen presence and preferences</p>
           </div>
           <Button 
