@@ -7,7 +7,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChevronLeft, Lock, Mail } from "lucide-react";
-import { authClient, useSession } from "@/lib/auth-client";
+import { authClient, useSession, signIn } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { AlertTriangle } from "lucide-react";
 

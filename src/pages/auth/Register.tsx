@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChevronLeft, Mail, User, ChefHat, Bike, ShieldCheck } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { authClient, useSession } from "@/lib/auth-client";
+import { authClient, useSession, signUp } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { AlertTriangle } from "lucide-react";
 
