@@ -153,13 +153,23 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
     mapInstanceRef.current.setView([userLocation.lat, userLocation.lng], 14, { animate: true });
   }, [userLocation]);
 
-  // Update Kitchen Pin Markers
+  // Update Kitchen Pin Markers — incremental reconciliation to preserve open popups
   useEffect(() => {
     if (!mapInstanceRef.current) return;
 
-    // Remove existing markers
-    markersRef.current.forEach((marker) => marker.remove());
-    markersRef.current = [];
+    // Build a set of current chef IDs for fast lookup
+    const currentChefIds = new Set(restaurants.map((c: any) => c.id));
+
+    // Remove only markers whose chef is no longer in the list
+    const surviving: L.Marker[] = [];
+    markersRef.current.forEach((m) => {
+      if (!currentChefIds.has((m as any)._chefId)) {
+        m.remove();
+      } else {
+        surviving.push(m);
+      }
+    });
+    markersRef.current = surviving;
 
     if (restaurants.length === 0) return;
 
@@ -244,7 +254,13 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
     };
 
     // Inject active kitchen markers onto the Leaflet map instance
+    // Track which chef IDs already have a marker on the map
+    const existingIds = new Set(markersRef.current.map((m) => (m as any)._chefId));
+
     restaurants.forEach((chef) => {
+      // Skip if this chef already has a marker (preserves its open popup)
+      if (existingIds.has(chef.id)) return;
+
       const lat = chef.location?.lat;
       const lng = chef.location?.lng;
       if (!lat || !lng) return;
@@ -363,11 +379,8 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
       })
         .bindPopup(popupHtml);
 
-      marker.on("click", (e) => {
-        if (mapInstanceRef.current) {
-          mapInstanceRef.current.setView(e.latlng, 16, { animate: true });
-        }
-      });
+      // Tag marker for incremental reconciliation
+      (marker as any)._chefId = chef.id;
 
       marker.addTo(mapInstanceRef.current!);
       markersRef.current.push(marker);
