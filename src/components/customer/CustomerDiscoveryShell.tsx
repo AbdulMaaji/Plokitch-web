@@ -34,9 +34,9 @@ const SpatialShellContainer = () => {
     if (!sessionLoading && session) {
       const role = (session.user as any)?.role;
       if (role === "chef") {
-        navigate("/dashboard/chef", { replace: true });
+        navigate("/chef", { replace: true });
       } else if (role === "rider") {
-        navigate("/dashboard/rider", { replace: true });
+        navigate("/rider", { replace: true });
       }
     }
   }, [session, sessionLoading, navigate]);
