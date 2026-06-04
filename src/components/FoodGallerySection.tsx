@@ -9,13 +9,13 @@ import img6 from "@/assets/images/DSC_1478.webp";
 import img7 from "@/assets/images/DSC_1482.webp";
 
 const defaultGalleryItems = [
-  { img: img1, title: "Spicy Beef Suya" },
-  { img: img2, title: "Gombe Masa & Soup" },
-  { img: img3, title: "Smoky Jollof Rice" },
-  { img: img4, title: "Tuwo Shinkafa & Taushe" },
-  { img: img5, title: "Crispy Fried Fish" },
-  { img: img6, title: "Fresh Fura da Nono" },
-  { img: img7, title: "Masa & Miyan Taushe" }
+  { img: img1, title: "Milky Donuts" },
+  { img: img2, title: "Shawarma Rolls" },
+  { img: img3, title: "Shawarma" },
+  { img: img4, title: "Meat Pie" },
+  { img: img5, title: "Meat Pie" },
+  { img: img6, title: "Snacks" },
+  { img: img7, title: "Snacks" }
 ];
 
 const FoodGallerySection = () => {
@@ -171,7 +171,7 @@ const FoodGallerySection = () => {
             </div>
           ))}
         </div>
-        
+
         {/* Second duplicate marquee track for seamless looping */}
         <div className="animate-marquee flex gap-4 whitespace-nowrap absolute top-4 left-0">
           {marqueeItems.map((item, i) => (
