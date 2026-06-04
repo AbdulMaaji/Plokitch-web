@@ -24,6 +24,7 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
   const markersRef = useRef<L.Marker[]>([]);
   const userMarkerRef = useRef<L.Marker | null>(null);
   const navigate = useNavigate();
+  const hasFittedRef = useRef(false);
 
   // Access the unified spatial context
   const { setMapBounds, setMapCenter, setMapZoom, mapCenter, mapZoom, breakpoint } = useDiscover();
@@ -32,7 +33,7 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
   useEffect(() => {
     window.handleNavigateRestaurant = (id: string) => {
       // Lock navigation under the unified Discover tree
-      navigate(`/customer/discover/chef/${id}`);
+      navigate(`/discover/chef/${id}`);
     };
 
     return () => {
@@ -263,70 +264,104 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
         }
       }
 
+      const descriptionExcerpt = chef.description 
+        ? (chef.description.length > 80 ? chef.description.substring(0, 77) + "..." : chef.description)
+        : "Experience authentic homemade culinary creations.";
+
+      const minOrderVal = Number(chef.minOrder || 0);
+      const minOrderStr = minOrderVal > 0 ? `₦${minOrderVal.toLocaleString()}` : "Free delivery";
+
+      const popupHtml = `
+        <div style="
+          padding: 12px;
+          text-align: left;
+          width: 220px;
+          font-family: 'DM Sans', sans-serif;
+          background: #0E171E;
+          color: #fff;
+          border-radius: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        " class="dark-popup">
+          <h3 style="
+            font-weight: 900;
+            font-size: 15px;
+            margin: 0;
+            color: #fff;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+          ">${chef.businessName}</h3>
+          
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 11px;">
+            <span style="color: #E5C38C; font-weight: 700;">★ ${rating.toFixed(1)}</span>
+            <span style="color: #a1a1aa;">(${chef.totalReviews || 0} reviews)</span>
+          </div>
+
+          <div style="
+            font-size: 11px;
+            color: #d4af37;
+            font-weight: 700;
+            margin: 2px 0;
+          ">
+            🍳 ${chef.specialty || chef.cuisineType || "Artisan Kitchen"}
+          </div>
+
+          <p style="
+            font-size: 11px;
+            color: #a1a1aa;
+            margin: 0;
+            line-height: 1.4;
+            font-style: italic;
+          ">"${descriptionExcerpt}"</p>
+
+          <div style="
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin: 4px 0;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 10px;
+            color: #a1a1aa;
+          ">
+            <span>📍 ${distanceStr ? `${distanceStr} away` : "Location disabled"}</span>
+            <span>🚚 Delivery: ${chef.deliveryTime || "30-45 min"}</span>
+            <span>💳 Min. Order: ${minOrderStr}</span>
+          </div>
+
+          <button 
+            onclick="window.handleNavigateRestaurant('${chef.slug || chef.id}')"
+            style="
+              width: 100%;
+              height: 34px;
+              border: none;
+              background: #E5C38C;
+              color: #0E171E;
+              font-size: 11px;
+              font-weight: 900;
+              letter-spacing: 0.05em;
+              text-transform: uppercase;
+              border-radius: 8px;
+              cursor: pointer;
+              transition: all 0.2s;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin-top: 4px;
+            "
+            onmouseover="this.style.background='#d4af37'"
+            onmouseout="this.style.background='#E5C38C'"
+          >
+            View Atelier
+          </button>
+        </div>
+      `;
+
       const marker = L.marker([lat, lng], {
         icon: createCustomIcon(chef, isTopRated),
       })
-        .bindPopup(`
-          <div style="
-            padding: 8px;
-            text-align: center;
-            min-w-[160px];
-            font-family: 'DM Sans', sans-serif;
-            background: #0E171E;
-            color: #fff;
-            border-radius: 12px;
-          " class="dark-popup">
-            <h3 style="
-              font-weight: 800;
-              font-size: 14px;
-              margin: 0 0 2px 0;
-              color: #fff;
-              line-height: 1.2;
-            ">${chef.businessName}</h3>
-            ${distanceStr ? `
-              <span style="
-                font-size: 11px;
-                color: #a1a1aa;
-                font-weight: 600;
-                display: block;
-                margin-bottom: 4px;
-              ">📍 ${distanceStr} away</span>
-            ` : ""}
-            <span style="
-              font-size: 10px;
-              text-transform: uppercase;
-              letter-spacing: 0.1em;
-              color: #E5C38C;
-              font-weight: 700;
-              display: block;
-              margin-bottom: 8px;
-            ">${chef.cuisineType || "Artisan Kitchen"}</span>
-            <button 
-              onclick="window.handleNavigateRestaurant('${chef.slug || chef.id}')"
-              style="
-                width: 100%;
-                height: 32px;
-                border: none;
-                background: #E5C38C;
-                color: #0E171E;
-                font-size: 11px;
-                font-weight: 900;
-                letter-spacing: 0.05em;
-                text-transform: uppercase;
-                border-radius: 8px;
-                cursor: pointer;
-                transition: all 0.2s;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-              "
-              onmouseover="this.style.background='#d4af37'"
-              onmouseout="this.style.background='#E5C38C'"
-            >
-              View Atelier
-            </button>
-          </div>
-        `);
+        .bindPopup(popupHtml);
 
       marker.on("click", (e) => {
         if (mapInstanceRef.current) {
@@ -338,22 +373,25 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
       markersRef.current.push(marker);
     });
 
-    // Auto-fit map viewport boundaries to encompass all kitchens (and user location if present)
-    const points = restaurants
-      .map((chef) => {
-        const lat = chef.location?.lat;
-        const lng = chef.location?.lng;
-        if (lat && lng) return L.latLng(lat, lng);
-        return null;
-      })
-      .filter(Boolean) as L.LatLng[];
+    // Auto-fit map viewport boundaries to encompass all kitchens (and user location if present) on initial load
+    if (!hasFittedRef.current) {
+      const points = restaurants
+        .map((chef) => {
+          const lat = chef.location?.lat;
+          const lng = chef.location?.lng;
+          if (lat && lng) return L.latLng(lat, lng);
+          return null;
+        })
+        .filter(Boolean) as L.LatLng[];
 
-    if (points.length > 0) {
-      if (userLocation) {
-        points.push(L.latLng(userLocation.lat, userLocation.lng));
+      if (points.length > 0) {
+        if (userLocation) {
+          points.push(L.latLng(userLocation.lat, userLocation.lng));
+        }
+        const bounds = L.latLngBounds(points);
+        mapInstanceRef.current.fitBounds(bounds, { padding: [50, 50] });
+        hasFittedRef.current = true;
       }
-      const bounds = L.latLngBounds(points);
-      mapInstanceRef.current.fitBounds(bounds, { padding: [50, 50] });
     }
 
   }, [restaurants, userLocation]);

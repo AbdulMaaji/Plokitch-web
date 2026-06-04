@@ -106,11 +106,11 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
       { icon: LayoutDashboard, label: "System Status", href: "/admin" },
     ],
     customer: [
-      { icon: Sparkles, label: "Discover", href: "/customer/discover" },
+      { icon: Sparkles, label: "Discover", href: "/discover" },
       { icon: Store, label: "Kitchens", href: "/customer/kitchens" },
       { icon: Utensils, label: "Dishes", href: "/dishes" },
       { icon: MapPin, label: "Track Order", href: "/customer/track" },
-      { icon: Settings, label: "Profile", href: "/customer/profile" },
+      { icon: Settings, label: "Profile", href: "/discover/profile" },
     ]
   };
 
@@ -123,7 +123,7 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
       chef: "/chef",
       rider: "/rider",
       admin: "/admin",
-      customer: "/customer/discover"
+      customer: "/discover"
     };
     navigate(paths[newRole]);
   };
@@ -239,7 +239,7 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
           <div className="flex items-center gap-3 md:gap-6">
             {role === "customer" && (
               <button 
-                onClick={() => navigate("/customer/discover")}
+                onClick={() => navigate("/discover")}
                 className="relative text-muted-foreground hover:text-gold transition-colors p-2"
               >
                 <ShoppingBag size={20} />
@@ -320,7 +320,7 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
                 <DropdownMenuContent className="bg-dark-surface border-gold/10 text-white w-56">
                   <DropdownMenuLabel>My Account</DropdownMenuLabel>
                   {role === "customer" && (
-                    <DropdownMenuItem onClick={() => navigate("/customer/profile")} className="hover:bg-gold/10 cursor-pointer flex gap-2">
+                    <DropdownMenuItem onClick={() => navigate("/discover/profile")} className="hover:bg-gold/10 cursor-pointer flex gap-2">
                       <User size={16} className="text-gold" /> Profile
                     </DropdownMenuItem>
                   )}

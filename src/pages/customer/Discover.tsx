@@ -65,7 +65,7 @@ const Discover = () => {
 
             {/* Profile Avatar */}
             <button
-              onClick={() => navigate("/customer/discover/profile")}
+              onClick={() => navigate("/discover/profile")}
               className="p-3.5 rounded-full glass border border-gold/10 hover:border-gold/30 text-gold shadow-soft active:scale-95 transition-all bg-dark-deep/60 backdrop-blur-md"
             >
               <User className="w-4 h-4" />

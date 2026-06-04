@@ -103,7 +103,7 @@ const ChefProfile = () => {
     return (
       <div className="h-screen w-full bg-dark-deep/80 backdrop-blur-sm flex flex-col items-center justify-center">
         <h2 className="text-2xl font-black text-white uppercase tracking-widest">Atelier Not Found</h2>
-        <Button onClick={() => navigate('/customer/discover')} variant="link" className="text-gold mt-4 font-black">Return to Discovery</Button>
+        <Button onClick={() => navigate('/discover')} variant="link" className="text-gold mt-4 font-black">Return to Discovery</Button>
       </div>
     );
   }
@@ -129,7 +129,7 @@ const ChefProfile = () => {
             <Button 
               variant="ghost" 
               className="text-white hover:text-gold hover:bg-black/40 gap-2 font-black uppercase tracking-widest bg-black/30 backdrop-blur-sm px-5 rounded-full border border-gold/10"
-              onClick={() => navigate("/customer/discover")}
+              onClick={() => navigate("/discover")}
             >
               <ChevronLeft size={20} />
               BACK TO BAZAAR
@@ -387,7 +387,7 @@ const ChefProfile = () => {
                     <span className="text-lg font-heading font-black text-gold">₦{totalAmount.toLocaleString()}</span>
                   </div>
                   <Button
-                    onClick={() => navigate('/customer/discover/checkout')}
+                    onClick={() => navigate('/discover/checkout')}
                     className="w-full h-12 bg-gradient-to-r from-gold to-gold-light text-background font-black rounded-xl shadow-lg shadow-gold/20 tracking-wider text-[10px] uppercase hover:scale-[1.02] active:scale-95 transition-all"
                   >
                     PROCEED TO CHECKOUT
@@ -490,7 +490,7 @@ const ChefProfile = () => {
                 <Button
                   onClick={() => {
                     setIsCartOpen(false);
-                    navigate("/customer/discover/checkout");
+                    navigate("/discover/checkout");
                   }}
                   className="w-full h-14 bg-gradient-to-r from-gold to-gold-light text-background font-black rounded-xl shadow-lg shadow-gold/20 tracking-wider text-xs uppercase"
                 >

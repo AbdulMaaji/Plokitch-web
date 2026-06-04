@@ -30,7 +30,7 @@ const SpatialShellContainer = () => {
     loading
   } = useDiscover();
 
-  const isRoot = location.pathname === "/customer/discover" || location.pathname === "/customer/discover/";
+  const isRoot = location.pathname === "/discover" || location.pathname === "/discover/";
 
   // Redirect chef or rider to their appropriate workspaces, but let customers in
   useEffect(() => {
@@ -213,16 +213,7 @@ const SpatialShellContainer = () => {
 };
 
 export default function CustomerDiscoveryShell() {
-  const navigate = useNavigate();
   const { data: session, isPending: sessionLoading } = authClient.useSession();
-
-  // Unified Route Guard Check
-  useEffect(() => {
-    if (!sessionLoading && !session) {
-      toast.error("Please sign in to access Discover");
-      navigate("/auth/login", { replace: true });
-    }
-  }, [session, sessionLoading, navigate]);
 
   if (sessionLoading) {
     return (
@@ -234,8 +225,6 @@ export default function CustomerDiscoveryShell() {
       </div>
     );
   }
-
-  if (!session) return null;
 
   return (
     <DiscoverProvider>
