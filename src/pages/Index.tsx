@@ -6,6 +6,7 @@ import FoodGallerySection from "@/components/FoodGallerySection";
 import VendorSection from "@/components/VendorSection";
 import AboutSection from "@/components/AboutSection";
 import CTASection from "@/components/CTASection";
+import JoinSection from "@/components/JoinSection";
 import FooterSection from "@/components/FooterSection";
 
 const Index = () => {
@@ -18,6 +19,7 @@ const Index = () => {
       <FoodGallerySection />
       <VendorSection />
       <AboutSection />
+      <JoinSection />
       <CTASection />
       <FooterSection />
     </div>

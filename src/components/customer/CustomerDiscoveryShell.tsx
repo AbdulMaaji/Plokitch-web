@@ -6,7 +6,7 @@ import { authClient } from "@/lib/auth-client";
 import { DiscoverProvider, useDiscover } from "@/context/DiscoverContext";
 import DiscoverMap from "./DiscoverMap";
 import DiscoverBottomSheet from "./DiscoverBottomSheet";
-import { Loader2 } from "lucide-react";
+import { Loader2, Navigation2 } from "lucide-react";
 
 // Spatial shell container linking all elements together
 const SpatialShellContainer = () => {
@@ -21,22 +21,25 @@ const SpatialShellContainer = () => {
     filters, 
     setFilters, 
     userLocation,
+    locationLoading,
+    handleGetCurrentLocation,
+    handleSelectManualLocation,
     isListFullScreen,
     isMapFullScreen,
     setIsMapFullScreen,
     loading
   } = useDiscover();
 
-  const isRoot = location.pathname === "/customer/discover" || location.pathname === "/customer/discover/";
+  const isRoot = location.pathname === "/discover" || location.pathname === "/discover/";
 
   // Redirect chef or rider to their appropriate workspaces, but let customers in
   useEffect(() => {
     if (!sessionLoading && session) {
       const role = (session.user as any)?.role;
       if (role === "chef") {
-        navigate("/dashboard/chef", { replace: true });
+        navigate("/chef", { replace: true });
       } else if (role === "rider") {
-        navigate("/dashboard/rider", { replace: true });
+        navigate("/rider", { replace: true });
       }
     }
   }, [session, sessionLoading, navigate]);
@@ -121,21 +124,96 @@ const SpatialShellContainer = () => {
           )}
         </AnimatePresence>
       </div>
+
+      {/* Premium Geolocation and Manual Input Prompt Overlay */}
+      <AnimatePresence>
+        {!userLocation && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 z-[2000] flex items-center justify-center p-6 bg-dark-deep/90 backdrop-blur-md pointer-events-auto"
+          >
+            <motion.div
+              initial={{ scale: 0.95, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 20 }}
+              className="w-full max-w-md p-8 rounded-3xl border border-gold/15 bg-[#0A0F14] text-white shadow-2xl flex flex-col gap-6"
+            >
+              <div className="text-center flex flex-col gap-2">
+                <h2 className="text-xl font-heading font-black text-gold tracking-widest uppercase">
+                  Discover Ateliers
+                </h2>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Enable location services or select your neighborhood in Gombe to view the closest home kitchens.
+                </p>
+              </div>
+
+              {/* Action: Share GPS */}
+              <button
+                onClick={handleGetCurrentLocation}
+                disabled={locationLoading}
+                className="w-full py-4 rounded-xl bg-gold text-background font-black text-xs uppercase tracking-widest hover:bg-gold-light transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-gold/10"
+              >
+                {locationLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-background" />
+                    Requesting Access...
+                  </>
+                ) : (
+                  <>
+                    <Navigation2 className="w-4 h-4" />
+                    Share GPS Location
+                  </>
+                )}
+              </button>
+
+              <div className="flex items-center gap-4 my-2">
+                <div className="h-px bg-white/10 flex-1" />
+                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">or select manually</span>
+                <div className="h-px bg-white/10 flex-1" />
+              </div>
+
+              {/* Neighborhood list */}
+              <div className="flex flex-col gap-2 max-h-[180px] overflow-y-auto pr-1">
+                {[
+                  { name: "Gombe GRA", lat: 10.3012, lng: 11.1543 },
+                  { name: "Tumfure", lat: 10.2680, lng: 11.1250 },
+                  { name: "Bolari", lat: 10.2920, lng: 11.1650 },
+                  { name: "Jekadafari", lat: 10.2950, lng: 11.1710 },
+                  { name: "Federal Lowcost", lat: 10.2790, lng: 11.1480 },
+                  { name: "Pantami", lat: 10.2760, lng: 11.1780 },
+                  { name: "Herwagana", lat: 10.2880, lng: 11.1730 },
+                  { name: "New GRA", lat: 10.3120, lng: 11.1340 },
+                ].map((n) => (
+                  <button
+                    key={n.name}
+                    onClick={() => handleSelectManualLocation(n.name, n.lat, n.lng)}
+                    className="w-full py-3 px-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.06] hover:border-gold/25 hover:text-gold text-xs font-semibold text-left transition-all duration-200"
+                  >
+                    📍 {n.name}
+                  </button>
+                ))}
+              </div>
+
+              <div className="h-px bg-white/5 my-1" />
+
+              <button
+                onClick={() => handleSelectManualLocation("Gombe, Nigeria", 10.2897, 11.1673)}
+                className="text-[10px] font-black text-muted-foreground hover:text-gold uppercase tracking-widest text-center transition-colors"
+              >
+                Just Explore All Kitchens
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
 
 export default function CustomerDiscoveryShell() {
-  const navigate = useNavigate();
   const { data: session, isPending: sessionLoading } = authClient.useSession();
-
-  // Unified Route Guard Check
-  useEffect(() => {
-    if (!sessionLoading && !session) {
-      toast.error("Please sign in to access Discover");
-      navigate("/auth/login", { replace: true });
-    }
-  }, [session, sessionLoading, navigate]);
 
   if (sessionLoading) {
     return (
@@ -147,8 +225,6 @@ export default function CustomerDiscoveryShell() {
       </div>
     );
   }
-
-  if (!session) return null;
 
   return (
     <DiscoverProvider>

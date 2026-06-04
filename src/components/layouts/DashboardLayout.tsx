@@ -45,6 +45,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useNotifications } from "@/hooks/useNotifications";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -60,6 +61,7 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
   const location = useLocation();
   const navigate = useNavigate();
   const { itemCount } = useCart();
+  const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
   const [isSignOutOpen, setIsSignOutOpen] = useState(false);
 
   // Update role if pageRole changes
@@ -104,11 +106,11 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
       { icon: LayoutDashboard, label: "System Status", href: "/admin" },
     ],
     customer: [
-      { icon: Sparkles, label: "Discover", href: "/customer/discover" },
+      { icon: Sparkles, label: "Discover", href: "/discover" },
       { icon: Store, label: "Kitchens", href: "/customer/kitchens" },
       { icon: Utensils, label: "Dishes", href: "/dishes" },
       { icon: MapPin, label: "Track Order", href: "/customer/track" },
-      { icon: Settings, label: "Profile", href: "/customer/profile" },
+      { icon: Settings, label: "Profile", href: "/discover/profile" },
     ]
   };
 
@@ -121,7 +123,7 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
       chef: "/chef",
       rider: "/rider",
       admin: "/admin",
-      customer: "/customer/discover"
+      customer: "/discover"
     };
     navigate(paths[newRole]);
   };
@@ -237,7 +239,7 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
           <div className="flex items-center gap-3 md:gap-6">
             {role === "customer" && (
               <button 
-                onClick={() => navigate("/customer/discover")}
+                onClick={() => navigate("/discover")}
                 className="relative text-muted-foreground hover:text-gold transition-colors p-2"
               >
                 <ShoppingBag size={20} />
@@ -248,9 +250,60 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
                 )}
               </button>
             )}
-            <button className="relative text-muted-foreground hover:text-gold transition-colors p-2">
-              <Bell size={20} />
-            </button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="relative text-muted-foreground hover:text-gold transition-colors p-2 focus:outline-none">
+                  <Bell size={20} />
+                  {unreadCount > 0 && (
+                    <span className="absolute top-1 right-1 w-4 h-4 bg-gold text-background text-[9px] font-black rounded-full flex items-center justify-center border border-dark-surface animate-pulse">
+                      {unreadCount}
+                    </span>
+                  )}
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="bg-dark-surface border-gold/10 text-white w-80 max-h-[400px] overflow-y-auto p-0 flex flex-col shadow-xl">
+                <div className="p-3 border-b border-gold/10 flex justify-between items-center bg-dark-deep/40">
+                  <span className="font-heading font-bold text-sm text-gold">Notifications</span>
+                  {unreadCount > 0 && (
+                    <button 
+                      onClick={markAllAsRead} 
+                      className="text-[11px] font-bold text-gold hover:underline focus:outline-none"
+                    >
+                      Mark all read
+                    </button>
+                  )}
+                </div>
+                
+                {notifications.length === 0 ? (
+                  <div className="py-8 px-4 text-center text-xs text-muted-foreground flex flex-col items-center gap-2">
+                    <Bell size={24} className="opacity-40" />
+                    <span>No notifications yet</span>
+                  </div>
+                ) : (
+                  <div className="divide-y divide-gold/5 max-h-[300px] overflow-y-auto">
+                    {notifications.map((notif) => (
+                      <DropdownMenuItem 
+                        key={notif.id} 
+                        onClick={() => markAsRead(notif.id)}
+                        className={`p-3 text-xs flex flex-col gap-1 items-start cursor-pointer transition-colors outline-none focus:bg-gold/5 ${
+                          !notif.isRead ? "bg-gold/5 border-l-2 border-gold" : ""
+                        }`}
+                      >
+                        <div className="flex justify-between w-full font-bold gap-2">
+                          <span className={!notif.isRead ? "text-gold" : "text-white"}>{notif.title}</span>
+                          <span className="text-[10px] text-muted-foreground font-normal whitespace-nowrap">
+                            {new Date(notif.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-muted-foreground leading-relaxed text-left w-full break-words">
+                          {notif.message}
+                        </p>
+                      </DropdownMenuItem>
+                    ))}
+                  </div>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
             <div className="flex items-center gap-3 pl-3 md:pl-6 border-l border-gold/10">
               <div className="text-right hidden sm:block">
                 <p className="text-sm font-black text-white capitalize leading-none mb-1">{session?.user?.name || role}</p>
@@ -267,7 +320,7 @@ const DashboardLayout = ({ children, role: pageRole }: DashboardLayoutProps) => 
                 <DropdownMenuContent className="bg-dark-surface border-gold/10 text-white w-56">
                   <DropdownMenuLabel>My Account</DropdownMenuLabel>
                   {role === "customer" && (
-                    <DropdownMenuItem onClick={() => navigate("/customer/profile")} className="hover:bg-gold/10 cursor-pointer flex gap-2">
+                    <DropdownMenuItem onClick={() => navigate("/discover/profile")} className="hover:bg-gold/10 cursor-pointer flex gap-2">
                       <User size={16} className="text-gold" /> Profile
                     </DropdownMenuItem>
                   )}

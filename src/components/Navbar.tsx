@@ -12,7 +12,7 @@ const Navbar = () => {
 
   const links = [
     { label: "Restaurants", href: "/restaurants" },
-    { label: "Bazaar", href: "/explore" },
+    { label: "Discover Maps", href: "/discover" },
     { label: "How It Works", href: "/#how-it-works" },
   ];
 
@@ -22,7 +22,7 @@ const Navbar = () => {
     if (role === "admin") return "/admin";
     if (role === "chef") return "/chef";
     if (role === "rider") return "/rider";
-    return "/customer/discover";
+    return "/discover";
   };
 
   const getProfileLink = () => {
@@ -31,7 +31,7 @@ const Navbar = () => {
     if (role === "admin") return "/admin/settings";
     if (role === "chef") return "/chef/settings";
     if (role === "rider") return "/rider/settings";
-    return "/customer/discover/profile";
+    return "/discover/profile";
   };
 
   return (
@@ -70,7 +70,7 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-6">
           {session ? (
             <div className="flex items-center gap-6">
-               <Link to="/customer/discover" className="text-foreground/80 hover:text-gold transition-colors">
+               <Link to="/discover" className="text-foreground/80 hover:text-gold transition-colors">
                   <ShoppingBag size={20} />
                </Link>
                <Link to={getProfileLink()} className="flex items-center gap-3 group">

@@ -26,6 +26,7 @@ interface DiscoverContextType {
   setLocationLabel: (label: string) => void;
   locationLoading: boolean;
   handleGetCurrentLocation: () => void;
+  handleSelectManualLocation: (name: string, lat: number, lng: number) => void;
   selectedChefId: string | null;
   setSelectedChefId: (id: string | null) => void;
   isListFullScreen: boolean;
@@ -152,6 +153,54 @@ export const DiscoverProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     );
   };
 
+  // Set location manually via Gombe neighborhood coordinates
+  const handleSelectManualLocation = (name: string, lat: number, lng: number) => {
+    setUserLocation({ lat, lng });
+    setMapCenter([lat, lng]);
+    setMapZoom(14);
+    setLocationLabel(name);
+    toast.success(`Location set to ${name}!`);
+  };
+
+  // Auto-find and zoom/center onto the closest kitchen when userLocation is set
+  useEffect(() => {
+    if (!userLocation || kitchens.length === 0) return;
+
+    let closestChef: any = null;
+    let minDistance = Infinity;
+
+    kitchens.forEach((chef) => {
+      const lat = chef.location?.lat;
+      const lng = chef.location?.lng;
+      if (lat && lng) {
+        const userLatLng = L.latLng(userLocation.lat, userLocation.lng);
+        const kitchenLatLng = L.latLng(lat, lng);
+        const meters = userLatLng.distanceTo(kitchenLatLng);
+        if (meters < minDistance) {
+          minDistance = meters;
+          closestChef = chef;
+        }
+      }
+    });
+
+    if (closestChef) {
+      if (minDistance > 10000) {
+        // Over 10km away - show info toast that none are close but can explore the ones we have
+        toast.info(
+          `No kitchens are close to your location (closest is ${(minDistance / 1000).toFixed(1)} km away). Explore all Gombe kitchens!`,
+          { duration: 6000 }
+        );
+      } else {
+        toast.success(
+          `Found ${closestChef.businessName} closest to you (${(minDistance / 1000).toFixed(1)} km away)!`,
+          { duration: 5000 }
+        );
+        setMapCenter([closestChef.location.lat, closestChef.location.lng]);
+        setMapZoom(15);
+      }
+    }
+  }, [userLocation, kitchens]);
+
   // Extract all dishes belonging to active kitchens
   const dishes = useMemo(() => {
     return kitchens.flatMap((vendor: any) =>
@@ -229,6 +278,7 @@ export const DiscoverProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setLocationLabel,
         locationLoading,
         handleGetCurrentLocation,
+        handleSelectManualLocation,
         selectedChefId,
         setSelectedChefId,
         isListFullScreen,

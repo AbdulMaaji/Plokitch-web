@@ -29,7 +29,7 @@ const DiscoverFoodCard = ({ item, index }: DiscoverFoodCardProps) => {
   const { addItem } = useCart();
 
   const handleCardClick = () => {
-    navigate(`/customer/discover/chef/${item.vendorSlug || item.vendorId}`);
+    navigate(`/discover/chef/${item.vendorSlug || item.vendorId}`);
   };
 
   const handleAddToBasket = (e: React.MouseEvent) => {

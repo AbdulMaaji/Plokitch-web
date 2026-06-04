@@ -113,7 +113,7 @@ const Checkout = () => {
         });
         clearCart();
         // Redirect cleanly to the unified discover tracking tree path!
-        navigate(`/customer/discover/orders/${data.data.id}`);
+        navigate(`/discover/orders/${data.data.id}`);
       } else {
         throw new Error(data.error || "Failed to place order");
       }
@@ -169,7 +169,7 @@ const Checkout = () => {
                   </div>
                   <Button 
                     variant="outline" 
-                    onClick={() => navigate("/customer/discover/profile")}
+                    onClick={() => navigate("/discover/profile")}
                     className="text-gold border-gold/20 text-[10px] font-black uppercase tracking-widest px-4 h-9 rounded-xl"
                   >
                     {savedAddress ? "CHANGE" : "SET ADDRESS"}

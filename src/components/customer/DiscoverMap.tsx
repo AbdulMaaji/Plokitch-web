@@ -24,6 +24,7 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
   const markersRef = useRef<L.Marker[]>([]);
   const userMarkerRef = useRef<L.Marker | null>(null);
   const navigate = useNavigate();
+  const hasFittedRef = useRef(false);
 
   // Access the unified spatial context
   const { setMapBounds, setMapCenter, setMapZoom, mapCenter, mapZoom, breakpoint } = useDiscover();
@@ -32,7 +33,7 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
   useEffect(() => {
     window.handleNavigateRestaurant = (id: string) => {
       // Lock navigation under the unified Discover tree
-      navigate(`/customer/discover/chef/${id}`);
+      navigate(`/discover/chef/${id}`);
     };
 
     return () => {
@@ -152,58 +153,114 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
     mapInstanceRef.current.setView([userLocation.lat, userLocation.lng], 14, { animate: true });
   }, [userLocation]);
 
-  // Update Kitchen Pin Markers
+  // Update Kitchen Pin Markers — incremental reconciliation to preserve open popups
   useEffect(() => {
     if (!mapInstanceRef.current) return;
 
-    // Remove existing markers
-    markersRef.current.forEach((marker) => marker.remove());
-    markersRef.current = [];
+    // Build a set of current chef IDs for fast lookup
+    const currentChefIds = new Set(restaurants.map((c: any) => c.id));
+
+    // Remove only markers whose chef is no longer in the list
+    const surviving: L.Marker[] = [];
+    markersRef.current.forEach((m) => {
+      if (!currentChefIds.has((m as any)._chefId)) {
+        m.remove();
+      } else {
+        surviving.push(m);
+      }
+    });
+    markersRef.current = surviving;
 
     if (restaurants.length === 0) return;
 
     // Custom Marker Creator helper
-    const createCustomIcon = (isTopRated: boolean) => {
-      const pinColor = isTopRated ? "#E5C38C" : "rgba(229, 195, 140, 0.6)";
-      const glowStyle = isTopRated ? "box-shadow: 0 0 15px #E5C38C, 0 4px 15px rgba(0,0,0,0.5);" : "box-shadow: 0 2px 10px rgba(0,0,0,0.4);";
-      
-      const starSvg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="black" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-        </svg>
-      `;
-      
-      const innerDot = `<div style="width: 8px; height: 8px; background: black; border-radius: 50%;"></div>`;
+    const createCustomIcon = (chef: any, isTopRated: boolean) => {
+      const pinColor = isTopRated ? "#E5C38C" : "#A3A3A3";
+      const iconUrl = chef.imageUrl || chef.user?.image || "";
+      const initials = chef.businessName ? chef.businessName.substring(0, 2).toUpperCase() : "AT";
 
-      const isMobile = breakpoint === "xs" || breakpoint === "sm";
-      const baseWidth = isTopRated ? (isMobile ? 30 : 38) : (isMobile ? 24 : 32);
-      const halfSize = baseWidth / 2;
-
-      return L.divIcon({
-        html: `
+      const htmlContent = `
+        <div style="
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 50px;
+          height: 60px;
+          filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+        " class="map-marker-pin hover:scale-110 active:scale-95 duration-200">
+          <!-- Pin Head (Circular frame) -->
           <div style="
-            width: ${baseWidth}px;
-            height: ${baseWidth}px;
-            background: ${pinColor};
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
-            border: 3px solid #0E171E;
-            ${glowStyle}
+            border: 3px solid ${pinColor};
+            background: #0E171E;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
-          " class="map-marker-pin hover:scale-110 active:scale-95 duration-200">
-            ${isTopRated ? starSvg : innerDot}
+            position: relative;
+            z-index: 2;
+          ">
+            ${iconUrl ? `
+              <img src="${iconUrl}" style="width: 100%; height: 100%; object-fit: cover;" />
+            ` : `
+              <div style="color: #E5C38C; font-weight: 900; font-size: 13px; font-family: 'DM Sans', sans-serif;">${initials}</div>
+            `}
+            
+            <!-- Small top rated indicator badge -->
+            ${isTopRated ? `
+              <div style="
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                background: #E5C38C;
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1.5px solid #0E171E;
+                z-index: 3;
+              ">
+                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="black" stroke="black">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+            ` : ""}
           </div>
-        `,
+          
+          <!-- Pin Tail (Triangle pointing down) -->
+          <div style="
+            width: 0;
+            height: 0;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-top: 10px solid ${pinColor};
+            margin-top: -3px;
+            z-index: 1;
+          "></div>
+        </div>
+      `;
+
+      return L.divIcon({
+        html: htmlContent,
         className: "custom-div-icon",
-        iconSize: [baseWidth, baseWidth],
-        iconAnchor: [halfSize, halfSize],
+        iconSize: [50, 60],
+        iconAnchor: [25, 57],
       });
     };
 
     // Inject active kitchen markers onto the Leaflet map instance
+    // Track which chef IDs already have a marker on the map
+    const existingIds = new Set(markersRef.current.map((m) => (m as any)._chefId));
+
     restaurants.forEach((chef) => {
+      // Skip if this chef already has a marker (preserves its open popup)
+      if (existingIds.has(chef.id)) return;
+
       const lat = chef.location?.lat;
       const lng = chef.location?.lng;
       if (!lat || !lng) return;
@@ -211,67 +268,146 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
       const rating = Number(chef.rating || "4.8");
       const isTopRated = rating >= 4.8 || chef.tag === "Premium";
       
-      const marker = L.marker([lat, lng], {
-        icon: createCustomIcon(isTopRated),
-      })
-        .bindPopup(`
-          <div style="
-            padding: 8px;
-            text-align: center;
-            min-w-[160px];
-            font-family: 'DM Sans', sans-serif;
-            background: #0E171E;
+      let distanceStr = "";
+      if (userLocation) {
+        const userLatLng = L.latLng(userLocation.lat, userLocation.lng);
+        const kitchenLatLng = L.latLng(lat, lng);
+        const meters = userLatLng.distanceTo(kitchenLatLng);
+        if (meters < 1000) {
+          distanceStr = `${Math.round(meters)}m`;
+        } else {
+          distanceStr = `${(meters / 1000).toFixed(1)} km`;
+        }
+      }
+
+      const descriptionExcerpt = chef.description 
+        ? (chef.description.length > 80 ? chef.description.substring(0, 77) + "..." : chef.description)
+        : "Experience authentic homemade culinary creations.";
+
+      const minOrderVal = Number(chef.minOrder || 0);
+      const minOrderStr = minOrderVal > 0 ? `₦${minOrderVal.toLocaleString()}` : "Free delivery";
+
+      const popupHtml = `
+        <div style="
+          padding: 12px;
+          text-align: left;
+          width: 220px;
+          font-family: 'DM Sans', sans-serif;
+          background: #0E171E;
+          color: #fff;
+          border-radius: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        " class="dark-popup">
+          <h3 style="
+            font-weight: 900;
+            font-size: 15px;
+            margin: 0;
             color: #fff;
-            border-radius: 12px;
-          " class="dark-popup">
-            <h3 style="
-              font-weight: 800;
-              font-size: 14px;
-              margin: 0 0 2px 0;
-              color: #fff;
-              line-height: 1.2;
-            ">${chef.businessName}</h3>
-            <span style="
-              font-size: 10px;
-              text-transform: uppercase;
-              letter-spacing: 0.1em;
-              color: #E5C38C;
-              font-weight: 700;
-              display: block;
-              margin-bottom: 8px;
-            ">${chef.cuisineType || "Artisan Kitchen"}</span>
-            <button 
-              onclick="window.handleNavigateRestaurant('${chef.slug || chef.id}')"
-              style="
-                width: 100%;
-                height: 32px;
-                border: none;
-                background: #E5C38C;
-                color: #0E171E;
-                font-size: 11px;
-                font-weight: 900;
-                letter-spacing: 0.05em;
-                text-transform: uppercase;
-                border-radius: 8px;
-                cursor: pointer;
-                transition: all 0.2s;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-              "
-              onmouseover="this.style.background='#d4af37'"
-              onmouseout="this.style.background='#E5C38C'"
-            >
-              View Atelier
-            </button>
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+          ">${chef.businessName}</h3>
+          
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 11px;">
+            <span style="color: #E5C38C; font-weight: 700;">★ ${rating.toFixed(1)}</span>
+            <span style="color: #a1a1aa;">(${chef.totalReviews || 0} reviews)</span>
           </div>
-        `);
+
+          <div style="
+            font-size: 11px;
+            color: #d4af37;
+            font-weight: 700;
+            margin: 2px 0;
+          ">
+            🍳 ${chef.specialty || chef.cuisineType || "Artisan Kitchen"}
+          </div>
+
+          <p style="
+            font-size: 11px;
+            color: #a1a1aa;
+            margin: 0;
+            line-height: 1.4;
+            font-style: italic;
+          ">"${descriptionExcerpt}"</p>
+
+          <div style="
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin: 4px 0;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 10px;
+            color: #a1a1aa;
+          ">
+            <span>📍 ${distanceStr ? `${distanceStr} away` : "Location disabled"}</span>
+            <span>🚚 Delivery: ${chef.deliveryTime || "30-45 min"}</span>
+            <span>💳 Min. Order: ${minOrderStr}</span>
+          </div>
+
+          <button 
+            onclick="window.handleNavigateRestaurant('${chef.slug || chef.id}')"
+            style="
+              width: 100%;
+              height: 34px;
+              border: none;
+              background: #E5C38C;
+              color: #0E171E;
+              font-size: 11px;
+              font-weight: 900;
+              letter-spacing: 0.05em;
+              text-transform: uppercase;
+              border-radius: 8px;
+              cursor: pointer;
+              transition: all 0.2s;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin-top: 4px;
+            "
+            onmouseover="this.style.background='#d4af37'"
+            onmouseout="this.style.background='#E5C38C'"
+          >
+            View Atelier
+          </button>
+        </div>
+      `;
+
+      const marker = L.marker([lat, lng], {
+        icon: createCustomIcon(chef, isTopRated),
+      })
+        .bindPopup(popupHtml);
+
+      // Tag marker for incremental reconciliation
+      (marker as any)._chefId = chef.id;
 
       marker.addTo(mapInstanceRef.current!);
       markersRef.current.push(marker);
     });
 
-  }, [restaurants]);
+    // Auto-fit map viewport boundaries to encompass all kitchens (and user location if present) on initial load
+    if (!hasFittedRef.current) {
+      const points = restaurants
+        .map((chef) => {
+          const lat = chef.location?.lat;
+          const lng = chef.location?.lng;
+          if (lat && lng) return L.latLng(lat, lng);
+          return null;
+        })
+        .filter(Boolean) as L.LatLng[];
+
+      if (points.length > 0) {
+        if (userLocation) {
+          points.push(L.latLng(userLocation.lat, userLocation.lng));
+        }
+        const bounds = L.latLngBounds(points);
+        mapInstanceRef.current.fitBounds(bounds, { padding: [50, 50] });
+        hasFittedRef.current = true;
+      }
+    }
+
+  }, [restaurants, userLocation]);
 
   return (
     <div className="relative w-full h-full">

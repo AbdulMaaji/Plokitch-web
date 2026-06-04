@@ -28,14 +28,14 @@ const WhyUsSection = () => {
         </div>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto auto-rows-[240px] grid-flow-dense">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto md:auto-rows-[240px] grid-flow-dense">
           
           {/* Card 1: Payment Protected (Large 2x2) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="md:col-span-2 lg:col-span-2 lg:row-span-2 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-8 overflow-hidden flex flex-col justify-between"
+            className="md:col-span-2 lg:col-span-2 lg:row-span-2 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-8 overflow-hidden flex flex-col justify-between min-h-[380px] md:min-h-0"
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at center, white 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
@@ -72,7 +72,7 @@ const WhyUsSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="md:col-span-1 lg:col-span-1 lg:row-span-1 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-6 overflow-hidden flex flex-col"
+            className="md:col-span-1 lg:col-span-1 lg:row-span-1 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-6 overflow-hidden flex flex-col min-h-[220px] md:min-h-0"
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             
@@ -97,7 +97,7 @@ const WhyUsSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="md:col-span-1 lg:col-span-1 lg:row-span-2 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-6 overflow-hidden flex flex-col"
+            className="md:col-span-1 lg:col-span-1 lg:row-span-2 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-6 overflow-hidden flex flex-col min-h-[380px] md:min-h-0"
           >
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-rose-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             <div className="absolute right-0 top-0 w-32 h-full bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.02))] pointer-events-none" />
@@ -136,7 +136,7 @@ const WhyUsSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="md:col-span-2 lg:col-span-2 lg:row-span-1 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-6 overflow-hidden flex flex-col sm:flex-row gap-6 items-center"
+            className="md:col-span-2 lg:col-span-2 lg:row-span-1 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-6 overflow-hidden flex flex-col sm:flex-row gap-6 items-center min-h-[260px] md:min-h-0"
           >
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_left,_var(--tw-gradient-stops))] from-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             
@@ -170,7 +170,7 @@ const WhyUsSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.4 }}
-            className="md:col-span-1 lg:col-span-1 lg:row-span-1 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-6 overflow-hidden flex flex-col"
+            className="md:col-span-1 lg:col-span-1 lg:row-span-1 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-6 overflow-hidden flex flex-col min-h-[220px] md:min-h-0"
           >
             <div className="absolute inset-0 bg-gradient-to-tr from-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             
@@ -191,7 +191,7 @@ const WhyUsSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5 }}
-            className="md:col-span-1 lg:col-span-1 lg:row-span-1 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-6 overflow-hidden flex flex-col"
+            className="md:col-span-1 lg:col-span-1 lg:row-span-1 group relative bg-[#13141A] border border-white/5 hover:border-white/10 rounded-3xl p-6 overflow-hidden flex flex-col min-h-[220px] md:min-h-0"
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             

@@ -50,7 +50,7 @@ const LiveTrack = () => {
             You don't have any orders being tracked right now. Browse our spatial kitchens to place your first gourmet order!
           </p>
           <Button 
-            onClick={() => navigate("/customer/discover")} 
+            onClick={() => navigate("/discover")} 
             className="bg-gold text-background font-black px-8 rounded-xl h-11 text-xs tracking-widest uppercase"
           >
             EXPLORE MAP
@@ -92,7 +92,7 @@ const LiveTrack = () => {
         <Button 
           variant="ghost" 
           size="icon" 
-          onClick={() => navigate("/customer/discover")}
+          onClick={() => navigate("/discover")}
           className="absolute top-6 right-6 rounded-full border border-white/5 hover:border-gold/30 text-muted-foreground hover:text-white"
         >
           <X size={18} />

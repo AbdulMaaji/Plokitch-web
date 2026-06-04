@@ -35,10 +35,10 @@ const HeroSection = () => {
           </p>
           <div className="flex flex-wrap gap-4 mt-8">
             <Link
-              to="/explore"
+              to="/discover"
               className="px-8 py-3.5 bg-gold text-background text-sm font-body font-black tracking-widest uppercase hover:bg-gold-light transition-all duration-300 shadow-lg shadow-gold/20"
             >
-              Explore Bazaar
+              Discover Maps
             </Link>
             <Link
               to="/explore"
@@ -71,16 +71,16 @@ const HeroSection = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative flex justify-center items-center"
+          className="relative flex justify-center items-center w-full overflow-x-hidden md:overflow-visible"
         >
-          <div className="relative w-full max-w-lg">
+          <div className="relative w-full max-w-md mx-auto">
             {/* Main large bowl */}
             <img
               src={heroImg1}
               alt="Delicious main dish"
               width={800}
               height={800}
-              className="w-72 h-72 md:w-80 md:h-80 rounded-full object-cover shadow-2xl absolute top-0 left-1/2 -translate-x-1/2 z-10"
+              className="w-52 h-52 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full object-cover shadow-2xl absolute top-0 left-1/2 -translate-x-1/2 z-10 border border-gold/10"
             />
             {/* Bottom left bowl */}
             <img
@@ -89,7 +89,7 @@ const HeroSection = () => {
               width={800}
               height={800}
               loading="lazy"
-              className="w-56 h-56 md:w-64 md:h-64 rounded-full object-cover shadow-2xl absolute top-52 md:top-56 -left-4 md:left-0 z-20"
+              className="w-36 h-36 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full object-cover shadow-2xl absolute top-28 sm:top-48 md:top-56 left-4 sm:-left-4 md:left-0 z-20 border border-gold/10"
             />
             {/* Right bowl */}
             <img
@@ -98,10 +98,10 @@ const HeroSection = () => {
               width={800}
               height={800}
               loading="lazy"
-              className="w-44 h-44 md:w-52 md:h-52 rounded-full object-cover shadow-2xl absolute top-36 md:top-40 right-0 md:-right-4 z-0"
+              className="w-28 h-28 sm:w-44 sm:h-44 md:w-52 md:h-52 rounded-full object-cover shadow-2xl absolute top-20 sm:top-36 md:top-40 right-4 sm:right-0 md:-right-4 z-0 border border-gold/10"
             />
             {/* Spacer to maintain layout height so absolute images don't collapse */}
-            <div className="h-[420px] md:h-[480px]" />
+            <div className="h-[280px] sm:h-[420px] md:h-[480px]" />
           </div>
         </motion.div>
       </div>

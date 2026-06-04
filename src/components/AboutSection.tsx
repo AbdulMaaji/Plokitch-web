@@ -49,27 +49,27 @@ const AboutSection = () => {
                <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-background/50" />
                <div className="relative z-10 flex flex-col items-center gap-6">
                  {/* Connecting nodes */}
-                 <div className="flex gap-16 items-center">
-                    <div className="w-20 h-20 rounded-full border-2 border-gold/30 bg-card flex flex-col items-center justify-center shadow-lg relative">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-emerald-400 mb-1">
+                 <div className="flex gap-4 sm:gap-16 items-center">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-gold/30 bg-card flex flex-col items-center justify-center shadow-lg relative">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-emerald-400 mb-0.5 sm:mb-1">
                           <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                         </svg>
-                        <span className="text-[10px] font-body uppercase text-muted-foreground tracking-wider">Artisan</span>
+                        <span className="text-[9px] sm:text-[10px] font-body uppercase text-muted-foreground tracking-wider">Artisan</span>
                     </div>
-                    <div className="w-16 h-16 rounded-full border border-border/50 bg-background/50 flex flex-col items-center justify-center relative">
-                        <span className="absolute w-28 h-px bg-border/50 -left-14 top-1/2 -z-10" />
-                        <span className="absolute w-28 h-px bg-border/50 -right-14 top-1/2 -z-10" />
-                        <span className="text-gold font-heading font-semibold text-xl">P</span>
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full border border-border/50 bg-background/50 flex flex-col items-center justify-center relative">
+                        <span className="hidden sm:block absolute w-28 h-px bg-border/50 -left-14 top-1/2 -z-10" />
+                        <span className="hidden sm:block absolute w-28 h-px bg-border/50 -right-14 top-1/2 -z-10" />
+                        <span className="text-gold font-heading font-semibold text-lg sm:text-xl">P</span>
                     </div>
-                    <div className="w-20 h-20 rounded-full border-2 border-gold/30 bg-card flex flex-col items-center justify-center shadow-lg relative">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-pink-400 mb-1">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-gold/30 bg-card flex flex-col items-center justify-center shadow-lg relative">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-pink-400 mb-0.5 sm:mb-1">
                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                         </svg>
-                        <span className="text-[10px] font-body uppercase text-muted-foreground tracking-wider">Guest</span>
+                        <span className="text-[9px] sm:text-[10px] font-body uppercase text-muted-foreground tracking-wider">Guest</span>
                     </div>
                  </div>
                  
-                 <p className="mt-8 text-sm text-center font-body text-muted-foreground max-w-xs">Connecting our community through the love of authentic culinary art.</p>
+                 <p className="mt-8 text-sm text-center font-body text-muted-foreground max-w-xs px-4">Connecting our community through the love of authentic culinary art.</p>
                </div>
             </div>
             <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gold/10 rounded-full blur-2xl -z-10" />
