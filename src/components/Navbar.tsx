@@ -12,7 +12,7 @@ const Navbar = () => {
 
   const links = [
     { label: "Restaurants", href: "/restaurants" },
-    { label: "Bazaar", href: "/explore" },
+    { label: "Discover Maps", href: "/customer/discover" },
     { label: "How It Works", href: "/#how-it-works" },
   ];
 

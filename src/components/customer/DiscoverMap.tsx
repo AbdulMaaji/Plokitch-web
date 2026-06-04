@@ -328,6 +328,12 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
           </div>
         `);
 
+      marker.on("click", (e) => {
+        if (mapInstanceRef.current) {
+          mapInstanceRef.current.setView(e.latlng, 16, { animate: true });
+        }
+      });
+
       marker.addTo(mapInstanceRef.current!);
       markersRef.current.push(marker);
     });
