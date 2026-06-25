@@ -30,13 +30,6 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
   if (!dish) return null;
 
   const handleAddToCart = () => {
-    if (!session) {
-      toast.info("Artisan Bazaar", {
-        description: "Please sign in to start your culinary collection.",
-      });
-      navigate("/auth/login");
-      return;
-    }
     addItem(dish);
     onClose();
     toast.success("Added to Basket", {

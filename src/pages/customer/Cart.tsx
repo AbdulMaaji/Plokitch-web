@@ -42,7 +42,7 @@ const Cart = () => {
         </div>
         <Button 
           variant="ghost" 
-          onClick={() => navigate("/customer/discover")}
+          onClick={() => navigate("/discover")}
           className="text-muted-foreground hover:text-gold gap-2 px-3 hover:bg-white/5 rounded-xl border border-white/5"
         >
           <ArrowLeft size={16} />
@@ -62,7 +62,7 @@ const Cart = () => {
               <p className="text-xs text-muted-foreground">Looks like you haven't added any delicacies yet.</p>
             </div>
             <Button 
-              onClick={() => navigate("/customer/discover")}
+              onClick={() => navigate("/discover")}
               className="bg-gold text-background font-black uppercase h-11 px-6 text-xs tracking-widest rounded-xl"
             >
               EXPLORE BAZAAR
@@ -149,7 +149,7 @@ const Cart = () => {
           </div>
 
           <Button 
-            onClick={() => navigate("/customer/discover/checkout")}
+            onClick={() => navigate("/discover/checkout")}
             className="w-full h-13 bg-gold hover:bg-gold-light text-background font-black rounded-xl shadow-xl shadow-gold/15 text-xs tracking-widest uppercase gap-2"
           >
             PROCEED TO CHECKOUT

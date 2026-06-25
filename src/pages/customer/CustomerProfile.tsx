@@ -237,7 +237,7 @@ const CustomerProfile = () => {
       {/* Sticky Premium Header */}
       <header className="px-5 pt-8 sm:pt-12 pb-5 bg-dark-surface/80 backdrop-blur-md border-b border-gold/10 sticky top-0 z-40 flex items-center gap-4">
         <button 
-          onClick={() => navigate("/customer/discover")} 
+          onClick={() => navigate("/discover")} 
           className="p-2 rounded-full hover:bg-white/5 transition-colors border border-gold/10 text-white hover:text-gold"
         >
           <ArrowLeft className="w-5 h-5" />
@@ -359,7 +359,7 @@ const CustomerProfile = () => {
                           <p className="text-sm font-black text-white">₦{Number(order.totalPrice).toLocaleString()}</p>
                           <Badge variant="outline" className="border-emerald-500/20 text-emerald-500 bg-emerald-500/5 text-[8px] uppercase font-black">{order.status}</Badge>
                       </div>
-                      <Button size="icon" variant="ghost" className="h-8 w-8 text-muted-foreground hover:text-white" onClick={() => navigate(`/customer/discover/orders/${order.id}`)}>
+                      <Button size="icon" variant="ghost" className="h-8 w-8 text-muted-foreground hover:text-white" onClick={() => navigate(`/discover/orders/${order.id}`)}>
                           <ChevronRight size={16} />
                       </Button>
                     </div>
@@ -386,7 +386,7 @@ const CustomerProfile = () => {
                 <Card 
                   key={vendor.id} 
                   className="bg-dark-deep/40 border border-white/5 hover:border-gold/20 transition-all cursor-pointer overflow-hidden group rounded-2xl"
-                  onClick={() => navigate(`/customer/discover/chef/${vendor.slug || vendor.id}`)}
+                  onClick={() => navigate(`/discover/chef/${vendor.slug || vendor.id}`)}
                 >
                   <div className="flex items-center p-3 justify-between">
                     <div className="flex items-center gap-3">
@@ -405,7 +405,7 @@ const CustomerProfile = () => {
             ) : (
               <div className="py-8 text-center border border-dashed border-white/10 rounded-[2rem] bg-dark-deep/20 col-span-full">
                 <p className="text-muted-foreground font-body text-xs">Your favorite kitchens will appear here as you explore the bazaar.</p>
-                <Button onClick={() => navigate("/customer/discover")} variant="link" className="text-gold mt-1 font-bold uppercase tracking-widest text-[9px] flex items-center gap-1.5 mx-auto">
+                <Button onClick={() => navigate("/discover")} variant="link" className="text-gold mt-1 font-bold uppercase tracking-widest text-[9px] flex items-center gap-1.5 mx-auto">
                   <Compass size={12} />
                   Explore Map
                 </Button>

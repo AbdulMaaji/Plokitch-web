@@ -193,7 +193,7 @@ const Checkout = () => {
                   </div>
                   <Button
                     variant="outline"
-                    onClick={() => navigate("/customer/discover/profile")}
+                    onClick={() => navigate("/discover/profile")}
                     className="text-gold border-gold/20 text-[10px] font-black uppercase tracking-widest px-4 h-9 rounded-xl"
                   >
                     {savedAddress ? "CHANGE" : "SET ADDRESS"}

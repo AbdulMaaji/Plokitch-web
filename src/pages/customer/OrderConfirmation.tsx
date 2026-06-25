@@ -150,7 +150,7 @@ const OrderConfirmation = () => {
     <div className="min-h-screen bg-background text-white flex items-start justify-center p-4 md:p-10">
       <div className="w-full max-w-2xl space-y-6">
         <button
-          onClick={() => navigate("/customer/discover")}
+          onClick={() => navigate("/discover")}
           className="flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-gold transition-colors"
         >
           <ArrowLeft size={16} /> Back to Discover
@@ -230,7 +230,7 @@ const OrderConfirmation = () => {
 
         {state === "paid" && (
           <button
-            onClick={() => navigate(`/customer/discover/orders/${orderId}`)}
+            onClick={() => navigate(`/discover/orders/${orderId}`)}
             className="w-full h-12 border border-gold/30 text-gold hover:bg-gold/10 font-black rounded-xl text-xs tracking-widest uppercase transition-colors"
           >
             Track Your Order

@@ -39,7 +39,7 @@ import { useParams } from "react-router-dom";
 
 const RedirectToChef = () => {
   const { slug } = useParams<{ slug: string }>();
-  return <Navigate to={`/customer/discover/chef/${slug}`} replace />;
+  return <Navigate to={`/discover/chef/${slug}`} replace />;
 };
 
 const queryClient = new QueryClient();
@@ -92,9 +92,9 @@ const App = () => (
           <Route path="/dashboard/*" element={<Navigate to="/" replace />} />
           
           {/* Customer Routes (auth-protected Operating Environment) */}
-          <Route path="/customer" element={<Navigate to="/customer/discover" replace />} />
+          <Route path="/customer" element={<Navigate to="/discover" replace />} />
           
-          <Route path="/customer/discover" element={<CustomerDiscoveryShell />}>
+          <Route path="/discover" element={<CustomerDiscoveryShell />}>
             <Route index element={<Discover />} />
             <Route path="chef/:idOrSlug" element={<ChefProfile />} />
             <Route path="orders" element={<ProtectedRoute><LiveTrack /></ProtectedRoute>} />
@@ -107,14 +107,16 @@ const App = () => (
           <Route path="/customer/orders/:orderId" element={<ProtectedRoute><OrderConfirmation /></ProtectedRoute>} />
 
           {/* Legacy & Clean redirects back into the Discover Operating Environment */}
-          <Route path="/customer/kitchens" element={<Navigate to="/customer/discover" replace />} />
-          <Route path="/customer/kitchens/:idOrSlug" element={<Navigate to="/customer/discover" replace />} />
-          <Route path="/customer/marketplace" element={<Navigate to="/customer/discover" replace />} />
-          <Route path="/customer/track" element={<Navigate to="/customer/discover/orders" replace />} />
-          <Route path="/customer/track/:orderId" element={<Navigate to="/customer/discover/orders/:orderId" replace />} />
-          <Route path="/customer/cart" element={<Navigate to="/customer/discover" replace />} />
-          <Route path="/customer/checkout" element={<Navigate to="/customer/discover/checkout" replace />} />
-          <Route path="/customer/profile" element={<Navigate to="/customer/discover/profile" replace />} />
+          <Route path="/customer/discover" element={<Navigate to="/discover" replace />} />
+          <Route path="/customer/discover/*" element={<Navigate to="/discover" replace />} />
+          <Route path="/customer/kitchens" element={<Navigate to="/discover" replace />} />
+          <Route path="/customer/kitchens/:idOrSlug" element={<Navigate to="/discover" replace />} />
+          <Route path="/customer/marketplace" element={<Navigate to="/discover" replace />} />
+          <Route path="/customer/track" element={<Navigate to="/discover/orders" replace />} />
+          <Route path="/customer/track/:orderId" element={<Navigate to="/discover/orders/:orderId" replace />} />
+          <Route path="/customer/cart" element={<Navigate to="/discover" replace />} />
+          <Route path="/customer/checkout" element={<Navigate to="/discover/checkout" replace />} />
+          <Route path="/customer/profile" element={<Navigate to="/discover/profile" replace />} />
           
           {/* Top-level restaurant wildcard slug redirects into Discover Environment */}
           <Route path="/:slug" element={<RedirectToChef />} />
