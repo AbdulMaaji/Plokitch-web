@@ -18,6 +18,10 @@ const OPTIONS: { type: JoinType; emoji: string; title: string; desc: string }[] 
 const ZONE_NAMES = DELIVERY_ZONES.map((z) => z.name);
 const VEHICLE_TYPES = ["Motorcycle", "Bicycle", "Car"];
 
+// Display-only zone labels (option values are unchanged).
+const zoneLabel = (zone: string) =>
+  zone === "North-Eastern University" ? "North-Eastern University Area" : zone;
+
 async function postApplication(path: string, body: Record<string, unknown>) {
   const res = await fetch(`${API_URL}${path}`, {
     method: "POST",
@@ -69,11 +73,13 @@ function ChipMultiSelect({
   selected,
   onToggle,
   error,
+  labelFor,
 }: {
   options: readonly string[];
   selected: string[];
   onToggle: (value: string) => void;
   error: boolean;
+  labelFor?: (value: string) => string;
 }) {
   return (
     <div className={`flex flex-wrap gap-2 ${error ? "ring-1 ring-[#B8962E] rounded-xl p-2" : ""}`}>
@@ -90,7 +96,7 @@ function ChipMultiSelect({
                 : "bg-white text-[#475569] border-black/10 hover:border-[#1B6B72]/50"
             }`}
           >
-            {opt}
+            {labelFor ? labelFor(opt) : opt}
           </button>
         );
       })}
@@ -168,7 +174,7 @@ function VendorForm({ isHomeChef }: { isHomeChef: boolean }) {
         <label className={labelCls}>Location (Gombe zone)</label>
         <select className={fieldCls(miss("location"))} value={form.location} onChange={(e) => set("location", e.target.value)}>
           <option value="">Select a zone…</option>
-          {ZONE_NAMES.map((z) => <option key={z} value={z}>{z}</option>)}
+          {ZONE_NAMES.map((z) => <option key={z} value={z}>{zoneLabel(z)}</option>)}
         </select>
       </div>
       <div className="sm:col-span-2">
@@ -252,7 +258,7 @@ function RiderForm() {
         <label className={labelCls}>Base Area (zone)</label>
         <select className={fieldCls(miss("location"))} value={form.location} onChange={(e) => set("location", e.target.value)}>
           <option value="">Select a zone…</option>
-          {ZONE_NAMES.map((z) => <option key={z} value={z}>{z}</option>)}
+          {ZONE_NAMES.map((z) => <option key={z} value={z}>{zoneLabel(z)}</option>)}
         </select>
       </div>
       {error && <p className="sm:col-span-2 text-[#c0392b] text-[14px] font-medium">{error}</p>}
@@ -338,7 +344,7 @@ function FleetForm() {
       </div>
       <div className="sm:col-span-2">
         <label className={labelCls}>Operating Zones</label>
-        <ChipMultiSelect options={ZONE_NAMES} selected={operatingZones} error={false} onToggle={(v) => setOperatingZones((p) => p.includes(v) ? p.filter((x) => x !== v) : [...p, v])} />
+        <ChipMultiSelect options={ZONE_NAMES} selected={operatingZones} error={false} labelFor={zoneLabel} onToggle={(v) => setOperatingZones((p) => p.includes(v) ? p.filter((x) => x !== v) : [...p, v])} />
       </div>
       {error && <p className="sm:col-span-2 text-[#c0392b] text-[14px] font-medium">{error}</p>}
       <div className="sm:col-span-2"><SubmitButton loading={loading} /></div>

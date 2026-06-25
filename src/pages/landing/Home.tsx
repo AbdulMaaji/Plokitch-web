@@ -50,8 +50,8 @@ const WHY = [
     image: img("photo-1466637574441-749b8f19452f"),
   },
   {
-    title: "Transparent Delivery",
-    body: "No surprise charges at checkout. Delivery is a fixed fee by zone — ₦700 to ₦1,200 across Gombe, and ₦2,000 to the North-Eastern University. You always know the price before you order.",
+    title: "Delivery You Can Count On",
+    body: "Fixed delivery rates by zone — no surge pricing, no hidden fees. You always know what to expect before you confirm your order.",
     image: img("photo-1526367790999-0150786686a2"),
   },
   {
