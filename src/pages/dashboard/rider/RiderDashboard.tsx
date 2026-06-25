@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/PageHeader";
 import OrderTrackingMap from "@/components/Map/OrderTrackingMap";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { useBroadcastLocation } from "@/hooks/useRealtimeLocation";
@@ -218,7 +219,9 @@ const RiderDashboard = () => {
 
   return (
     <DashboardLayout role="rider">
-      <div className="h-[calc(100vh-120px)] md:h-[calc(100vh-160px)] relative overflow-hidden rounded-[2rem] border border-gold/10 bg-dark-deep">
+      <div className="space-y-5">
+        <PageHeader title="Deliveries" subtitle={session?.user?.name || "Rider"} teal />
+      <div className="h-[calc(100vh-210px)] md:h-[calc(100vh-240px)] relative overflow-hidden rounded-[2rem] border border-gold/10 bg-dark-deep">
         {/* Full-screen Map Integration */}
         <div className="absolute inset-0 z-0">
           <OrderTrackingMap
@@ -236,7 +239,7 @@ const RiderDashboard = () => {
         <div className="absolute top-6 left-6 right-6 z-20 flex items-center justify-between gap-4">
           <div className="flex flex-col gap-2">
             {/* GPS Status Indicator */}
-            <Badge className={`w-fit ${isTracking ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : error ? 'bg-red-500/10 text-red-500 border-red-500/20' : 'bg-amber-500/10 text-amber-500 border-amber-500/20'} border backdrop-blur-md px-3 py-1 font-black tracking-widest uppercase text-[10px] flex items-center gap-2`}>
+            <Badge className={`w-fit ${isTracking ? 'bg-teal/10 text-teal border-teal/30' : error ? 'bg-red-500/10 text-red-500 border-red-500/20' : 'bg-white/5 text-muted-foreground border-white/10'} border backdrop-blur-md px-3 py-1 font-black tracking-widest uppercase text-[10px] flex items-center gap-2`}>
               {isTracking ? <Wifi size={12} /> : <WifiOff size={12} />}
               {isTracking ? "GPS Active" : error ? "GPS Error" : "GPS Off"}
             </Badge>
@@ -261,7 +264,8 @@ const RiderDashboard = () => {
               </div>
               <div className="mr-4">
                 <p className="text-[10px] text-muted-foreground uppercase font-black tracking-tighter">Earnings Today</p>
-                <p className="text-lg font-bold text-white">₦142.80</p>
+                {/* TODO: wire to real rider earnings (GET /api/riders/me/earnings) */}
+                <p className="text-lg font-bold text-white">--</p>
               </div>
             </div>
           </div>
@@ -294,10 +298,10 @@ const RiderDashboard = () => {
                 <div className="max-h-[400px] overflow-y-auto space-y-2 p-1 custom-scrollbar">
                   {availableOrders && availableOrders.length > 0 ? (
                     availableOrders.map((order) => (
-                      <div key={order.id} className="focus:bg-gold/10 rounded-xl p-4 border border-gold/5 hover:border-gold/20 transition-all block bg-dark-deep/30">
+                      <div key={order.id} className="rounded-xl p-4 border border-teal/30 hover:border-teal transition-all block bg-dark-deep/30">
                         <div className="flex justify-between items-start mb-2">
                           <span className="text-sm font-black text-white">{order.vendor?.name || "Ready Order"}</span>
-                          <span className="font-bold text-gold">₦{order.totalAmount}</span>
+                          <span className="font-bold text-gold">₦{Number(order.deliveryFee ?? 0).toLocaleString()}</span>
                         </div>
                         <div className="flex items-center gap-2 text-[10px] text-muted-foreground mb-3 uppercase tracking-wider font-bold">
                           <MapPin size={10} className="text-gold" />
@@ -306,9 +310,10 @@ const RiderDashboard = () => {
                           <span className="truncate max-w-[100px]">{order.deliveryAddress?.street || "Customer"}</span>
                         </div>
                         <Button 
+                          variant="teal"
                           onClick={() => acceptOrder.mutate(order.id)}
                           disabled={acceptOrder.isPending || !!activeOrder}
-                          className="w-full h-8 bg-gold hover:bg-gold-light text-background font-black text-[10px] uppercase tracking-widest rounded-lg"
+                          className="w-full h-8 font-black text-[10px] uppercase tracking-widest rounded-lg"
                         >
                           {acceptOrder.isPending ? "ACCEPTING..." : activeOrder ? "FINISH CURRENT FIRST" : "ACCEPT ORDER"}
                         </Button>
@@ -335,7 +340,7 @@ const RiderDashboard = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className={`w-2 h-2 rounded-full animate-pulse ${isTracking ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+                  <div className={`w-2 h-2 rounded-full ${isTracking ? 'bg-teal animate-pulse' : 'bg-muted-foreground/40'}`} />
                   <span className="text-xs font-black text-white uppercase tracking-widest">
                     Rider Status: {isTracking ? "Online" : "Offline"}
                   </span>
@@ -354,17 +359,19 @@ const RiderDashboard = () => {
               </div>
 
               <div className="grid grid-cols-2 gap-4">
+                {/* TODO: wire Success Rate to real data (GET /api/riders/me/stats) */}
                 <div className="p-4 rounded-2xl bg-dark-deep/50 border border-gold/5">
                   <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest mb-1">Success Rate</p>
                   <div className="flex items-end gap-2">
-                    <span className="text-2xl font-black text-white">99%</span>
-                    <Activity size={16} className="text-emerald-500 mb-1" />
+                    <span className="text-2xl font-black text-white">--</span>
+                    <Activity size={16} className="text-teal mb-1" />
                   </div>
                 </div>
+                {/* TODO: wire Time on Road to real data (GET /api/riders/me/stats) */}
                 <div className="p-4 rounded-2xl bg-dark-deep/50 border border-gold/5">
                   <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest mb-1">Time on Road</p>
                   <div className="flex items-end gap-2">
-                    <span className="text-2xl font-black text-white">4.2h</span>
+                    <span className="text-2xl font-black text-white">--</span>
                     <Clock size={16} className="text-gold mb-1" />
                   </div>
                 </div>
@@ -390,16 +397,18 @@ const RiderDashboard = () => {
                 exit={{ y: 100, opacity: 0 }}
                 className="flex-1 w-full"
               >
-                <Card className="bg-gold border-none shadow-2xl rounded-[2rem] overflow-hidden">
+                <Card className="relative bg-dark-surface border border-gold/30 shadow-2xl rounded-[2rem] overflow-hidden">
+                  {/* gold pulsing border — animates the border overlay only, not the content */}
+                  <div className="pointer-events-none absolute inset-0 rounded-[2rem] border-2 border-gold animate-pulse" />
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-background/10 backdrop-blur-md flex items-center justify-center text-background border border-background/10">
+                        <div className="w-12 h-12 rounded-xl bg-gold/10 backdrop-blur-md flex items-center justify-center text-gold border border-gold/20">
                           <Navigation size={24} />
                         </div>
                         <div>
-                          <p className="text-[10px] font-black uppercase tracking-widest text-background/60">Active Delivery</p>
-                          <h4 className="text-lg font-black text-background uppercase truncate max-w-[200px]">
+                          <p className="text-[10px] font-black uppercase tracking-widest text-gold/70">Active Delivery</p>
+                          <h4 className="text-lg font-black text-white uppercase truncate max-w-[200px]">
                             {activeOrder.status === 'picking' ? `Pickup: ${activeOrder.vendor?.businessName}` : `Dropoff: ${activeOrder.customer?.name}`}
                           </h4>
                         </div>
@@ -412,7 +421,7 @@ const RiderDashboard = () => {
                           orderId: activeOrder.id, 
                           status: activeOrder.status === 'picking' ? 'delivering' : 'completed' 
                         })}
-                        className="bg-background text-gold hover:bg-background/90 font-black h-14 px-8 rounded-2xl shadow-xl uppercase tracking-widest"
+                        className="bg-gold text-background hover:bg-gold-light font-black h-14 px-8 rounded-2xl shadow-xl uppercase tracking-widest"
                       >
                         {updateStatus.isPending ? "Updating..." : activeOrder.status === 'picking' ? "MARK PICKED UP" : "MARK DELIVERED"}
                       </Button>
@@ -423,6 +432,7 @@ const RiderDashboard = () => {
             )}
           </AnimatePresence>
         </div>
+      </div>
       </div>
     </DashboardLayout>
   );

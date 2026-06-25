@@ -1,22 +1,49 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChevronLeft, Lock, User, AlertTriangle, ArrowRight, CheckCircle2 } from "lucide-react";
+import { SectionDivider } from "@/components/ui/SectionDivider";
+import { User, AlertTriangle, ArrowRight, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 import { authClient, useSession } from "@/lib/auth-client";
 
 const baseURL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
+/** Maps an invite role to a customer-facing badge label + onboarding subtitle. */
+const getRoleMeta = (role: string | null) => {
+  switch (role) {
+    case "chef":
+      return {
+        badge: "Vendor",
+        subtitle: "Set your credentials to open your kitchen on Plokitch",
+      };
+    case "rider":
+      return {
+        badge: "Delivery Partner",
+        subtitle: "Set your credentials to start accepting deliveries",
+      };
+    case "company":
+    case "company_rider":
+      return {
+        badge: "Fleet Company",
+        subtitle: "Set your credentials to access your fleet portal",
+      };
+    default:
+      return {
+        badge: "Team Member",
+        subtitle: "Set your credentials to access Plokitch",
+      };
+  }
+};
+
 const AcceptInvite = () => {
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token");
-  
+
   const { data: session } = useSession();
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -78,7 +105,7 @@ const AcceptInvite = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!token) {
       toast.error("Missing invitation token.");
       return;
@@ -113,12 +140,11 @@ const AcceptInvite = () => {
       }
 
       toast.success("Welcome to Plokitch! Credentials initialized successfully.");
-      
+
       // Auto-login redirection. Hard redirect is cleaner for re-authenticating the Vite context.
       setTimeout(() => {
         window.location.href = result.redirectTo || "/";
       }, 800);
-
     } catch (err: any) {
       setIsLoading(false);
       toast.error("An error occurred while accepting invitation.");
@@ -128,7 +154,7 @@ const AcceptInvite = () => {
   // 1. Loading screen
   if (verifyingToken) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-dark-deep relative overflow-hidden">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="w-8 h-8 border-2 border-gold border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -137,221 +163,225 @@ const AcceptInvite = () => {
   // 2. Active Session Warning Page (Mismatch Gating)
   if (session && inviteEmail && session.user.email !== inviteEmail) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-dark-deep relative overflow-hidden">
-          {/* Background decoration */}
-          <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="w-full max-w-md px-6 z-10"
-          >
-            <Card className="border-amber-500/20 bg-dark-surface/50 backdrop-blur-xl shadow-2xl">
-              <CardHeader className="space-y-1 text-center">
-                <div className="flex justify-center mb-4">
-                  <div className="w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center border border-amber-500/20 text-amber-500">
-                    <AlertTriangle size={24} />
-                  </div>
-                </div>
-                <CardTitle className="text-2xl font-heading font-bold tracking-tight text-white">Active Session Detected</CardTitle>
-                <CardDescription className="text-muted-foreground font-body">
-                  You are currently signed in with another account.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4 pt-4 text-center">
-                <div className="bg-dark-deep/40 rounded-xl p-4 border border-gold/5 space-y-2">
-                  <p className="text-sm text-foreground/80 font-medium">Logged in as:</p>
-                  <p className="text-base text-white font-semibold">{session.user.name}</p>
-                  <p className="text-xs text-muted-foreground">{session.user.email}</p>
-                  <span className="inline-block px-3 py-1 mt-2 text-xs font-semibold uppercase tracking-wider rounded-full bg-gold/10 text-gold border border-gold/10">
-                    {session.user.role}
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  To accept this invitation and set up a new operator profile, please sign out first.
-                </p>
-              </CardContent>
-              <CardFooter className="flex flex-col space-y-3 pt-6 border-t border-gold/5">
-                <Button 
-                  onClick={handleSignOutAndContinue} 
-                  className="w-full bg-gold hover:bg-gold-light text-background font-semibold py-6 transition-all duration-300"
-                  disabled={isSigningOut}
-                >
-                  {isSigningOut ? "Signing out..." : "Sign Out & Continue"}
-                </Button>
-                <Button 
-                  variant="outline"
-                  onClick={() => window.location.href = "/"}
-                  className="w-full border-gold/20 hover:bg-gold/10 hover:text-white text-gold font-medium py-6 transition-all duration-300"
-                >
-                  Go to Active Dashboard
-                </Button>
-              </CardFooter>
-            </Card>
-          </motion.div>
-        </div>
-      );
-    }
-
-  // 3. Warning Error State Page (Revoked / Expired / Used / Invalid)
-  if (tokenError || !token) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-dark-deep relative overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
-        </div>
-
+      <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="w-full max-w-md px-6 z-10"
+          transition={{ duration: 0.4 }}
+          className="w-full max-w-md"
         >
-          <div className="mb-8 text-center">
-            <Link 
-              to="/" 
-              className="inline-flex items-center gap-2 text-sm text-gold hover:text-gold-light transition-colors group"
-            >
-              <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-              Back to Home
-            </Link>
-          </div>
-
-          <Card className="border-amber-500/20 bg-dark-surface/50 backdrop-blur-xl shadow-2xl">
-            <CardHeader className="space-y-1 text-center">
-              <div className="flex justify-center mb-4">
-                <div className="w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center border border-amber-500/20 text-amber-500">
-                  <AlertTriangle size={24} />
+          <div className="card-surface rounded-lg shadow-xl p-8">
+            <div className="text-center">
+              <span className="font-heading text-2xl font-extrabold text-gold tracking-tight">Plokitch</span>
+              <div className="flex justify-center my-4">
+                <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center border border-gold/20 text-gold">
+                  <AlertTriangle size={22} />
                 </div>
               </div>
-              <CardTitle className="text-2xl font-heading font-bold tracking-tight text-white">Invitation Inactive</CardTitle>
-              <CardDescription className="text-muted-foreground font-body">
-                We encountered an issue with your onboarding link.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="text-center text-sm text-muted-foreground pt-4 leading-relaxed space-y-4">
-              <div className="bg-dark-deep/40 rounded-xl p-4 border border-amber-500/10 text-amber-300 font-medium">
-                {tokenError || "The secure invitation token is missing or malformed."}
-              </div>
-              <p className="text-xs">
-                Please contact the platform administrator to generate and share a new invitation link.
+              <h1 className="text-lg font-semibold text-foreground">Active session detected</h1>
+              <p className="text-sm text-muted-foreground mt-1">
+                You're currently signed in with another account.
               </p>
-            </CardContent>
-            <CardFooter className="flex justify-center border-t border-gold/10 pt-6">
-              <Link to="/auth/login" className="text-gold font-semibold hover:underline decoration-gold/30 underline-offset-4 flex items-center gap-1">
-                Go to Sign In <ArrowRight size={14} />
-              </Link>
-            </CardFooter>
-          </Card>
+            </div>
+
+            <SectionDivider color="gold" className="my-6" />
+
+            <div className="card-surface rounded-lg p-4 text-center space-y-2 bg-background/40">
+              <p className="text-sm text-foreground font-medium">Logged in as:</p>
+              <p className="text-base text-foreground font-semibold">{session.user.name}</p>
+              <p className="text-xs text-muted-foreground">{session.user.email}</p>
+              <span className="inline-block px-3 py-1 mt-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-gold/10 text-gold border border-gold/20">
+                {session.user.role}
+              </span>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed text-center mt-4">
+              To accept this invitation and set up your operator profile, please sign out first.
+            </p>
+
+            <div className="flex flex-col gap-3 mt-6">
+              <Button
+                onClick={handleSignOutAndContinue}
+                variant="teal"
+                className="w-full h-11"
+                disabled={isSigningOut}
+              >
+                {isSigningOut ? "Signing out..." : "Sign Out & Continue"}
+              </Button>
+              <Button
+                variant="outline-gold"
+                onClick={() => (window.location.href = "/")}
+                className="w-full h-11"
+              >
+                Go to Active Dashboard
+              </Button>
+            </div>
+          </div>
         </motion.div>
       </div>
     );
   }
 
-  // 4. Normal Invitation Accept Form
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-dark-deep relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="w-full max-w-md px-6 z-10"
-      >
-        <Link 
-          to="/" 
-          className="inline-flex items-center gap-2 text-sm text-gold hover:text-gold-light transition-colors mb-8 group"
+  // 3. Warning Error State Page (Revoked / Expired / Used / Invalid)
+  if (tokenError || !token) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="w-full max-w-md"
         >
-          <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-          Back to Home
-        </Link>
-
-        <Card className="border-gold/20 bg-dark-surface/50 backdrop-blur-xl shadow-2xl">
-          <CardHeader className="space-y-1 text-center">
-            <div className="flex justify-center mb-4">
-              <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center border border-gold/20 text-gold">
-                <Lock size={24} />
-              </div>
-            </div>
-            <CardTitle className="text-3xl font-heading font-bold tracking-tight text-white">Accept Invitation</CardTitle>
-            <CardDescription className="text-muted-foreground font-body">
-              Onboarding as {inviteRole === "chef" ? "a Chef Vendor" : "a Fleet Rider"} ({inviteEmail})
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="name" className="text-sm font-medium text-foreground/90">Full Name</Label>
-                <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
-                  <Input 
-                    id="name" 
-                    type="text" 
-                    placeholder="John Doe" 
-                    required 
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="pl-10 bg-dark-deep/50 border-gold/10 focus:border-gold transition-colors text-white"
-                  />
+          <div className="card-surface rounded-lg shadow-xl p-8">
+            <div className="text-center">
+              <span className="font-heading text-2xl font-extrabold text-gold tracking-tight">Plokitch</span>
+              <div className="flex justify-center my-4">
+                <div className="w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center border border-destructive/20 text-destructive">
+                  <AlertTriangle size={22} />
                 </div>
               </div>
+              <h1 className="text-lg font-semibold text-foreground">Invitation inactive</h1>
+              <p className="text-sm text-muted-foreground mt-1">
+                We encountered an issue with your onboarding link.
+              </p>
+            </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="password" className="text-sm font-medium text-foreground/90">Password</Label>
-                <PasswordInput 
-                  id="password" 
-                  placeholder="••••••••" 
-                  required 
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="bg-dark-deep/50 border-gold/10 focus:border-gold transition-colors text-white"
-                />
-                <p className="text-[10px] text-muted-foreground leading-relaxed mt-1">
-                  Password must be at least 8 characters long and include numbers or symbols.
-                </p>
-              </div>
+            <SectionDivider color="gold" className="my-6" />
 
-              <div className="space-y-2">
-                <Label htmlFor="confirmPassword" className="text-sm font-medium text-foreground/90">Confirm Password</Label>
-                <PasswordInput 
-                  id="confirmPassword" 
-                  placeholder="••••••••" 
-                  required 
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="bg-dark-deep/50 border-gold/10 focus:border-gold transition-colors text-white"
-                />
-              </div>
+            <div className="rounded-lg p-4 border border-destructive/20 bg-destructive/5 text-center">
+              <p className="text-sm text-destructive font-medium">
+                {tokenError || "The secure invitation token is missing or malformed."}
+              </p>
+            </div>
+            <p className="text-xs text-muted-foreground text-center mt-4 leading-relaxed">
+              Please contact the platform administrator to generate a new invitation link.
+            </p>
 
-              <Button 
-                type="submit" 
-                className="w-full bg-gold hover:bg-gold-light text-background font-semibold py-6 transition-all duration-300 mt-2"
-                disabled={isLoading}
+            <div className="mt-6 text-center">
+              <Link
+                to="/auth/login"
+                className="inline-flex items-center gap-1 text-sm text-gold hover:text-gold/80 underline-offset-4 hover:underline font-medium"
               >
-                {isLoading ? "Setting up account..." : "Complete Setup & Sign In"}
-              </Button>
-            </form>
-          </CardContent>
-          <CardFooter className="flex flex-col space-y-4 border-t border-gold/10 pt-6">
-            <div className="text-center text-sm text-muted-foreground">
-              Already accepted?{" "}
-              <Link to="/auth/login" className="text-gold font-semibold hover:underline decoration-gold/30 underline-offset-4">
-                Sign in instead
+                Go to Sign In <ArrowRight size={14} />
               </Link>
             </div>
-          </CardFooter>
-        </Card>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // 4. Normal Invitation Accept Form — secure onboarding handshake
+  const meta = getRoleMeta(inviteRole);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="w-full max-w-md"
+      >
+        <div className="card-surface rounded-lg shadow-xl p-8">
+          {/* Wordmark + invitation header */}
+          <div className="text-center">
+            <span className="font-heading text-2xl font-extrabold text-gold tracking-tight">Plokitch</span>
+            <div className="flex justify-center my-4">
+              <div className="w-12 h-12 rounded-full bg-teal/10 flex items-center justify-center border border-teal/30 text-teal">
+                <ShieldCheck size={22} />
+              </div>
+            </div>
+            <h1 className="text-lg font-semibold text-foreground">You've been invited to join Plokitch</h1>
+            <div className="mt-3 flex justify-center">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal/10 text-teal border border-teal/30 text-xs font-semibold uppercase tracking-wide">
+                {meta.badge}
+              </span>
+            </div>
+            <p className="text-sm text-muted-foreground mt-3">{meta.subtitle}</p>
+            {inviteEmail && (
+              <p className="text-xs text-muted-foreground mt-1">{inviteEmail}</p>
+            )}
+          </div>
+
+          <SectionDivider color="gold" className="my-6" />
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.05 }}
+              className="space-y-2"
+            >
+              <Label htmlFor="name" className="text-sm font-medium text-foreground">Full Name</Label>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
+                <Input
+                  id="name"
+                  type="text"
+                  placeholder="John Doe"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.1 }}
+              className="space-y-2"
+            >
+              <Label htmlFor="password" className="text-sm font-medium text-foreground">Password</Label>
+              <PasswordInput
+                id="password"
+                placeholder="••••••••"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <p className="text-[11px] text-muted-foreground leading-relaxed mt-1">
+                At least 8 characters, including numbers or symbols.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.15 }}
+              className="space-y-2"
+            >
+              <Label htmlFor="confirmPassword" className="text-sm font-medium text-foreground">Confirm Password</Label>
+              <PasswordInput
+                id="confirmPassword"
+                placeholder="••••••••"
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+              />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.2 }}
+            >
+              <Button type="submit" variant="teal" className="w-full h-11" disabled={isLoading}>
+                {isLoading ? "Setting up account..." : "Complete Setup & Sign In"}
+              </Button>
+            </motion.div>
+          </form>
+
+          <div className="mt-6 text-center text-sm text-muted-foreground">
+            Already accepted?{" "}
+            <Link
+              to="/auth/login"
+              className="text-gold hover:text-gold/80 underline-offset-4 hover:underline font-medium"
+            >
+              Sign in instead
+            </Link>
+          </div>
+        </div>
       </motion.div>
     </div>
   );

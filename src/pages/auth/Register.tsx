@@ -5,12 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChevronLeft, Mail, User, ChefHat, Bike, ShieldCheck } from "lucide-react";
+import { SectionDivider } from "@/components/ui/SectionDivider";
+import { ChevronLeft, User } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { authClient, useSession, signUp } from "@/lib/auth-client";
+import { useSession, signUp } from "@/lib/auth-client";
 import { toast } from "sonner";
-import { AlertTriangle } from "lucide-react";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -18,7 +17,7 @@ const Register = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [step, setStep] = useState<1 | 2>(1);
   const [role, setRole] = useState("customer");
-  
+
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -33,7 +32,7 @@ const Register = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (formData.password !== formData.confirmPassword) {
       toast.error("Passwords do not match. Please try again.");
       return;
@@ -43,14 +42,14 @@ const Register = () => {
 
     const name = `${formData.firstName} ${formData.lastName}`.trim();
 
-    // In a real app with Better Auth, you would pass these extra fields. 
+    // In a real app with Better Auth, you would pass these extra fields.
     // If the schema requires specific endpoints to create a Vendor or Rider,
     // you would call them here right after signUp.
     const { data, error } = await signUp.email({
       email: formData.email,
       password: formData.password,
       name,
-      role, 
+      role,
       phone: formData.phone,
     });
 
@@ -74,234 +73,231 @@ const Register = () => {
   ];
 
   return (
-    <div className="min-h-screen py-20 flex items-center justify-center bg-dark-deep relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
-      </div>
-
+    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="w-full max-w-2xl px-6 z-10"
+        transition={{ duration: 0.4 }}
+        className="w-full max-w-md"
       >
-        {step === 1 && (
-          <Link 
-            to="/auth/login" 
-            className="inline-flex items-center gap-2 text-sm text-gold hover:text-gold-light transition-colors mb-8 group"
-          >
-            <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            Back to Login
-          </Link>
-        )}
-
-        <Card className="border-gold/20 bg-dark-surface/50 backdrop-blur-xl shadow-2xl">
-          <CardHeader className="text-center">
-            <CardTitle className="text-3xl font-heading font-bold text-white">
-              {step === 1 ? "Join Plokitch" : `Create ${role.charAt(0).toUpperCase() + role.slice(1)} Account`}
-            </CardTitle>
-            <CardDescription className="text-muted-foreground font-body">
-              {step === 1 ? "Register a secure customer profile to explore Gombe's local kitchens" : "Fill in your details to get started"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {step === 1 ? (
-              <div className="space-y-8">
-                <div className="space-y-4">
-                  <RadioGroup 
-                    value={role} 
-                    onValueChange={setRole}
-                    className="grid grid-cols-1 gap-4"
-                  >
-                    {roles.map((r) => (
-                      <div key={r.id}>
-                        <RadioGroupItem value={r.id} id={r.id} className="peer sr-only" />
-                        <Label
-                          htmlFor={r.id}
-                          className="flex flex-col items-center justify-between rounded-xl border-2 border-gold/10 bg-dark-deep/30 p-6 hover:bg-gold/5 peer-data-[state=checked]:border-gold peer-data-[state=checked]:bg-gold/10 cursor-pointer transition-all h-full"
-                        >
-                          <r.icon className={`mb-4 h-10 w-10 ${role === r.id ? "text-gold" : "text-muted-foreground"}`} />
-                          <span className="text-lg font-black text-white mb-2">{r.label}</span>
-                          <span className="text-xs text-center text-muted-foreground leading-relaxed">{r.description}</span>
-                        </Label>
-                      </div>
-                    ))}
-                  </RadioGroup>
-                </div>
-                
-                <div className="p-4 rounded-xl bg-gold/5 border border-gold/10 text-center space-y-1">
-                  <p className="text-xs font-black text-gold uppercase tracking-wider">Chef & Rider Onboarding</p>
-                  <p className="text-[11px] text-muted-foreground">Kitchen and rider account creation is restricted to platform administration.</p>
-                </div>
-
-                <Button 
-                  onClick={() => setStep(2)}
-                  className="w-full bg-gold hover:bg-gold-light text-background font-black tracking-widest uppercase py-6"
-                >
-                  Continue as {role.charAt(0).toUpperCase() + role.slice(1)}
-                </Button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="flex items-center gap-4 mb-2">
-                  <Button type="button" variant="ghost" size="icon" onClick={() => setStep(1)} className="text-muted-foreground hover:text-white -ml-2">
-                    <ChevronLeft size={20} />
-                  </Button>
-                  <span className="text-xs font-bold text-gold tracking-widest uppercase">Back to Role Selection</span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="firstName" className="text-xs font-bold text-muted-foreground uppercase tracking-widest">First Name</Label>
-                    <Input 
-                      id="firstName" 
-                      placeholder="John" 
-                      required 
-                      value={formData.firstName}
-                      onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                      className="bg-dark-deep/50 border-gold/10 focus:border-gold text-white" 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="lastName" className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Last Name</Label>
-                    <Input 
-                      id="lastName" 
-                      placeholder="Doe" 
-                      required 
-                      value={formData.lastName}
-                      onChange={(e) => setFormData({...formData, lastName: e.target.value})}
-                      className="bg-dark-deep/50 border-gold/10 focus:border-gold text-white" 
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="email" className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Email Address</Label>
-                    <Input 
-                      id="email" 
-                      type="email" 
-                      placeholder="john@example.com" 
-                      required 
-                      value={formData.email}
-                      onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      className="bg-dark-deep/50 border-gold/10 focus:border-gold text-white" 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone" className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Phone Number</Label>
-                    <Input 
-                      id="phone" 
-                      type="tel" 
-                      placeholder="+1 (555) 000-0000" 
-                      required 
-                      value={formData.phone}
-                      onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                      className="bg-dark-deep/50 border-gold/10 focus:border-gold text-white" 
-                    />
-                  </div>
-                </div>
-
-                {role === "chef" && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                    <div className="space-y-2">
-                      <Label htmlFor="restaurantName" className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Restaurant Name</Label>
-                      <Input 
-                        id="restaurantName" 
-                        placeholder="e.g. Andre's Bistro" 
-                        required 
-                        value={formData.restaurantName}
-                        onChange={(e) => setFormData({...formData, restaurantName: e.target.value})}
-                        className="bg-dark-deep/50 border-gold/10 focus:border-gold text-white" 
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="location" className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Location / City</Label>
-                      <Input 
-                        id="location" 
-                        placeholder="e.g. New York, NY" 
-                        required 
-                        value={formData.location}
-                        onChange={(e) => setFormData({...formData, location: e.target.value})}
-                        className="bg-dark-deep/50 border-gold/10 focus:border-gold text-white" 
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {role === "rider" && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                    <div className="space-y-2">
-                      <Label htmlFor="vehicleType" className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Vehicle Type</Label>
-                      <Input 
-                        id="vehicleType" 
-                        placeholder="e.g. Bicycle, Scooter, Car" 
-                        required 
-                        value={formData.vehicleType}
-                        onChange={(e) => setFormData({...formData, vehicleType: e.target.value})}
-                        className="bg-dark-deep/50 border-gold/10 focus:border-gold text-white" 
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="location" className="text-xs font-bold text-muted-foreground uppercase tracking-widest">City / Area</Label>
-                      <Input 
-                        id="location" 
-                        placeholder="e.g. Manhattan Area" 
-                        required 
-                        value={formData.location}
-                        onChange={(e) => setFormData({...formData, location: e.target.value})}
-                        className="bg-dark-deep/50 border-gold/10 focus:border-gold text-white" 
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                  <div className="space-y-2">
-                    <Label htmlFor="password" className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Password</Label>
-                    <PasswordInput 
-                      id="password" 
-                      placeholder="••••••••" 
-                      required 
-                      value={formData.password}
-                      onChange={(e) => setFormData({...formData, password: e.target.value})}
-                      className="bg-dark-deep/50 border-gold/10 focus:border-gold text-white" 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="confirmPassword" className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Confirm Password</Label>
-                    <PasswordInput 
-                      id="confirmPassword" 
-                      placeholder="••••••••" 
-                      required 
-                      value={formData.confirmPassword}
-                      onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
-                      className="bg-dark-deep/50 border-gold/10 focus:border-gold text-white" 
-                    />
-                  </div>
-                </div>
-
-                <Button 
-                  type="submit" 
-                  className="w-full bg-gold hover:bg-gold-light text-background font-black tracking-widest uppercase py-6 mt-4"
-                  disabled={isLoading}
-                >
-                  {isLoading ? "Creating account..." : "Complete Registration"}
-                </Button>
-              </form>
-            )}
-          </CardContent>
-          <CardFooter className="flex flex-col space-y-4 border-t border-gold/10 pt-6 text-center">
-            <p className="text-xs text-muted-foreground leading-relaxed px-10">
-              By clicking "Complete Registration", you agree to our 
-              <a href="/terms" className="text-gold hover:underline mx-1">Terms of Service</a> 
-              and 
-              <a href="/privacy" className="text-gold hover:underline mx-1">Privacy Policy</a>.
+        <div className="card-surface rounded-lg shadow-xl p-8">
+          {/* Wordmark */}
+          <div className="text-center">
+            <Link to="/" className="font-heading text-2xl font-extrabold text-gold tracking-tight">
+              Plokitch
+            </Link>
+            <h1 className="text-lg font-semibold text-foreground mt-5">
+              {step === 1 ? "Create your account" : "A few details"}
+            </h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              {step === 1
+                ? "Join Gombe's local kitchens as a customer"
+                : "Fill in your details to get started"}
             </p>
-          </CardFooter>
-        </Card>
+          </div>
+
+          <SectionDivider color="gold" className="my-6" />
+
+          {step === 1 ? (
+            <div className="space-y-6">
+              <RadioGroup value={role} onValueChange={setRole} className="grid grid-cols-1 gap-4">
+                {roles.map((r) => (
+                  <div key={r.id}>
+                    <RadioGroupItem value={r.id} id={r.id} className="peer sr-only" />
+                    <Label
+                      htmlFor={r.id}
+                      className="flex flex-col items-center justify-between rounded-lg border-2 border-border bg-transparent p-6 hover:border-teal/40 peer-data-[state=checked]:border-teal peer-data-[state=checked]:bg-teal/5 cursor-pointer transition-all h-full"
+                    >
+                      <r.icon className={`mb-4 h-10 w-10 ${role === r.id ? "text-teal" : "text-muted-foreground"}`} />
+                      <span className="text-lg font-semibold text-foreground mb-2">{r.label}</span>
+                      <span className="text-xs text-center text-muted-foreground leading-relaxed">{r.description}</span>
+                    </Label>
+                  </div>
+                ))}
+              </RadioGroup>
+
+              <div className="p-4 rounded-lg bg-gold/5 border border-gold/10 text-center space-y-1">
+                <p className="text-xs font-semibold text-gold uppercase tracking-wider">Chef &amp; Rider Onboarding</p>
+                <p className="text-[11px] text-muted-foreground">
+                  Kitchen and rider accounts are created by invitation from platform administration.
+                </p>
+              </div>
+
+              <Button onClick={() => setStep(2)} variant="teal" className="w-full h-11">
+                Continue as {role.charAt(0).toUpperCase() + role.slice(1)}
+              </Button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <Button
+                type="button"
+                variant="outline-gold"
+                onClick={() => setStep(1)}
+                className="h-9 px-4 text-sm"
+              >
+                <ChevronLeft size={16} />
+                Back
+              </Button>
+
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.05 }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+              >
+                <div className="space-y-2">
+                  <Label htmlFor="firstName" className="text-sm font-medium text-foreground">First Name</Label>
+                  <Input
+                    id="firstName"
+                    placeholder="John"
+                    required
+                    value={formData.firstName}
+                    onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="lastName" className="text-sm font-medium text-foreground">Last Name</Label>
+                  <Input
+                    id="lastName"
+                    placeholder="Doe"
+                    required
+                    value={formData.lastName}
+                    onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                  />
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.1 }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+              >
+                <div className="space-y-2">
+                  <Label htmlFor="email" className="text-sm font-medium text-foreground">Email Address</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="john@example.com"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="phone" className="text-sm font-medium text-foreground">Phone Number</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    placeholder="+234 800 000 0000"
+                    required
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  />
+                </div>
+              </motion.div>
+
+              {role === "chef" && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="space-y-2">
+                    <Label htmlFor="restaurantName" className="text-sm font-medium text-foreground">Restaurant Name</Label>
+                    <Input
+                      id="restaurantName"
+                      placeholder="e.g. Andre's Bistro"
+                      required
+                      value={formData.restaurantName}
+                      onChange={(e) => setFormData({ ...formData, restaurantName: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="location" className="text-sm font-medium text-foreground">Location / City</Label>
+                    <Input
+                      id="location"
+                      placeholder="e.g. Gombe"
+                      required
+                      value={formData.location}
+                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {role === "rider" && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="space-y-2">
+                    <Label htmlFor="vehicleType" className="text-sm font-medium text-foreground">Vehicle Type</Label>
+                    <Input
+                      id="vehicleType"
+                      placeholder="e.g. Bicycle, Scooter, Car"
+                      required
+                      value={formData.vehicleType}
+                      onChange={(e) => setFormData({ ...formData, vehicleType: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="location" className="text-sm font-medium text-foreground">City / Area</Label>
+                    <Input
+                      id="location"
+                      placeholder="e.g. Gombe"
+                      required
+                      value={formData.location}
+                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.15 }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+              >
+                <div className="space-y-2">
+                  <Label htmlFor="password" className="text-sm font-medium text-foreground">Password</Label>
+                  <PasswordInput
+                    id="password"
+                    placeholder="••••••••"
+                    required
+                    value={formData.password}
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="confirmPassword" className="text-sm font-medium text-foreground">Confirm Password</Label>
+                  <PasswordInput
+                    id="confirmPassword"
+                    placeholder="••••••••"
+                    required
+                    value={formData.confirmPassword}
+                    onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                  />
+                </div>
+              </motion.div>
+
+              <Button type="submit" variant="teal" className="w-full h-11" disabled={isLoading}>
+                {isLoading ? "Creating account..." : "Create Account"}
+              </Button>
+
+              <p className="text-xs text-muted-foreground leading-relaxed text-center">
+                By creating an account, you agree to our{" "}
+                <a href="/terms" className="text-gold hover:text-gold/80 underline-offset-4 hover:underline">Terms of Service</a>{" "}
+                and{" "}
+                <a href="/privacy" className="text-gold hover:text-gold/80 underline-offset-4 hover:underline">Privacy Policy</a>.
+              </p>
+            </form>
+          )}
+
+          <div className="mt-6 text-center text-sm text-muted-foreground">
+            Already have an account?{" "}
+            <Link
+              to="/auth/login"
+              className="text-gold hover:text-gold/80 underline-offset-4 hover:underline font-medium"
+            >
+              Sign in
+            </Link>
+          </div>
+        </div>
       </motion.div>
     </div>
   );

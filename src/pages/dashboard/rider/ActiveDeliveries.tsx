@@ -14,7 +14,8 @@ import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
 import OrderTrackingMap from "@/components/Map/OrderTrackingMap";
 import { GOMBE_CENTER } from "@/hooks/useOrderLocation";
-import type { LatLng } from "@/components/Map/OrderTrackingMap";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { motion } from "framer-motion";
 
 import { useState, useEffect } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -56,7 +57,7 @@ const ActiveDeliveries = () => {
              customer: o.customer?.name || "Customer",
              date: new Date(o.deliveredAt || o.updatedAt).toLocaleString(),
              status: "Completed",
-             payout: `₦${(Number(o.totalAmount) * 0.1).toFixed(2)}` // Simulated 10% delivery fee
+             payout: `₦${Number(o.deliveryFee ?? 0).toLocaleString()}` // Rider payout = order delivery fee
           })));
         }
       } catch (error) {
@@ -71,17 +72,22 @@ const ActiveDeliveries = () => {
   return (
     <DashboardLayout role="rider">
       <div className="space-y-8">
-        <header>
-          <h1 className="text-4xl font-heading font-black text-white">Deliveries</h1>
-          <p className="text-muted-foreground mt-1">Manage your active assignments and history</p>
-        </header>
+        <PageHeader title="Active Deliveries" subtitle="Manage your assignments and history" teal />
 
         {/* Active Section */}
         <div className="space-y-4">
           <h2 className="text-sm font-black text-gold uppercase tracking-[0.3em]">Currently Active</h2>
           {activeDeliveries.length > 0 ? (
-            activeDeliveries.map((delivery) => (
-              <Card key={delivery.id} className="bg-dark-surface border-gold/20 overflow-hidden relative">
+            activeDeliveries.map((delivery, idx) => {
+              const onTheWay = delivery.status === "On the way";
+              return (
+              <motion.div
+                key={delivery.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
+              >
+              <Card className="card-surface bg-dark-surface border-l-4 border-l-teal overflow-hidden relative">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
                 <CardContent className="p-8">
                   <div className="flex flex-col xl:flex-row gap-8">
@@ -96,14 +102,15 @@ const ActiveDeliveries = () => {
                             <div>
                               <p className="text-xs font-black text-gold uppercase tracking-widest">{delivery.id}</p>
                               <h3 className="text-2xl font-bold text-white">{delivery.status}</h3>
-                              <Badge className="bg-emerald-500/10 text-emerald-500 border-none mt-1 animate-pulse">{delivery.time}</Badge>
+                              {/* TODO: ETA is a placeholder — wire to real routing data */}
+                              <Badge className="bg-teal/10 text-teal border-none mt-1 animate-pulse">{delivery.time}</Badge>
                             </div>
                           </div>
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
-                            <div className="absolute left-[7px] top-4 bottom-4 w-px bg-gold/20" />
+                            <div className={`absolute left-[7px] top-4 bottom-4 w-px ${onTheWay ? 'bg-teal' : 'bg-white/10'}`} />
                             <div className="flex gap-4 relative">
-                              <div className="w-3.5 h-3.5 rounded-full bg-gold border-2 border-background z-10 mt-1" />
+                              <div className={`w-3.5 h-3.5 rounded-full border-2 z-10 mt-1 ${onTheWay ? 'bg-teal border-teal' : 'bg-gold/20 border-gold'}`} />
                               <div>
                                 <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest mb-1">Pickup Location</p>
                                 <p className="text-sm font-bold text-white">{delivery.chef}</p>
@@ -111,7 +118,7 @@ const ActiveDeliveries = () => {
                               </div>
                             </div>
                             <div className="flex gap-4 relative">
-                              <div className="w-3.5 h-3.5 rounded-full bg-blue-500 border-2 border-background z-10 mt-1" />
+                              <div className={`w-3.5 h-3.5 rounded-full border-2 z-10 mt-1 ${onTheWay ? 'bg-gold/20 border-gold' : 'bg-dark-deep border-white/10'}`} />
                               <div>
                                 <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest mb-1">Dropoff Location</p>
                                 <p className="text-sm font-bold text-white">{delivery.customer}</p>
@@ -130,10 +137,10 @@ const ActiveDeliveries = () => {
                             OPEN MAPS
                           </Button>
                           <div className="flex gap-3">
-                            <Button variant="outline" size="icon" className="h-14 w-14 border-gold/20 text-gold hover:bg-gold/5">
+                            <Button disabled title="Coming soon" variant="outline" size="icon" className="h-14 w-14 border-white/10 text-muted-foreground cursor-not-allowed">
                               <Phone size={20} />
                             </Button>
-                            <Button variant="outline" size="icon" className="h-14 w-14 border-gold/20 text-gold hover:bg-gold/5">
+                            <Button disabled title="Coming soon" variant="outline" size="icon" className="h-14 w-14 border-white/10 text-muted-foreground cursor-not-allowed">
                               <MessageSquare size={20} />
                             </Button>
                           </div>
@@ -155,7 +162,9 @@ const ActiveDeliveries = () => {
                   </div>
                 </CardContent>
               </Card>
-            ))
+              </motion.div>
+              );
+            })
           ) : (
             <Card className="bg-dark-surface border-gold/10 p-12 text-center">
               <p className="text-muted-foreground uppercase tracking-[0.2em] font-bold">No active deliveries</p>
@@ -173,7 +182,7 @@ const ActiveDeliveries = () => {
                 <CardContent className="p-6">
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+                      <div className="w-10 h-10 rounded-full bg-teal/10 border border-teal/30 flex items-center justify-center text-teal">
                         <CheckCircle2 size={20} />
                       </div>
                       <div>
