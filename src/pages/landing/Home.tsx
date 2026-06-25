@@ -3,13 +3,13 @@ import { ArrowRight, Store, ShoppingBag, Bike, MapPin } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { Reveal } from "@/components/landing/Reveal";
-import heroFood from "@/assets/landing/hero-food.svg";
-import kitchenVendor from "@/assets/landing/kitchen-vendor.svg";
-import deliveryRider from "@/assets/landing/delivery-rider.svg";
-import communityNorth from "@/assets/landing/community-north.svg";
-import vendorCard1 from "@/assets/landing/vendor-card-1.svg";
-import vendorCard2 from "@/assets/landing/vendor-card-2.svg";
-import vendorCard3 from "@/assets/landing/vendor-card-3.svg";
+import heroFood from "@/assets/landing/hero-food.jpg";
+import kitchenVendor from "@/assets/landing/kitchen-vendor.jpg";
+import deliveryRider from "@/assets/landing/delivery-rider.jpg";
+import communityNorth from "@/assets/landing/community-north.jpg";
+import vendorCard1 from "@/assets/landing/vendor-card-1.jpg";
+import vendorCard2 from "@/assets/landing/vendor-card-2.jpg";
+import vendorCard3 from "@/assets/landing/vendor-card-3.jpg";
 
 const hideOnError = (e: React.SyntheticEvent<HTMLImageElement>) => {
   e.currentTarget.style.display = "none";
