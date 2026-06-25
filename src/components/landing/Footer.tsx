@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { SOCIAL_ICONS, SOCIAL_LABELS, type SocialPlatform } from "@/components/landing/SocialIcons";
+import { Mail } from "lucide-react";
+import { SOCIAL_ICONS, type SocialPlatform } from "@/components/landing/SocialIcons";
 
 const FOOTER_LINKS = [
   { label: "Home", to: "/" },
@@ -10,62 +11,72 @@ const FOOTER_LINKS = [
   { label: "Terms", to: "/terms" },
 ];
 
-const SOCIALS: { platform: SocialPlatform; href: string }[] = [
-  { platform: "instagram", href: "https://instagram.com/plokitch" },
-  { platform: "linkedin", href: "https://www.linkedin.com/company/plokitch" },
-  { platform: "facebook", href: "https://www.facebook.com/profile.php?id=61590660693142" },
-  { platform: "tiktok", href: "https://www.tiktok.com/@plokitch7" },
-  { platform: "youtube", href: "https://www.youtube.com/@Plokitch" },
-  { platform: "x", href: "https://x.com/plokitch" },
+const SOCIALS: { platform: SocialPlatform; label: string; href: string }[] = [
+  { platform: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61590660693142" },
+  { platform: "x", label: "Twitter / X", href: "https://x.com/plokitch" },
+  { platform: "instagram", label: "Instagram", href: "https://instagram.com/plokitch" },
+  { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/plokitch" },
 ];
+
+const titleCls = "text-xs uppercase tracking-wider text-white/45 mb-3";
+const linkCls = "text-sm text-white/70 hover:text-[#B8962E] transition-colors duration-200";
 
 export function Footer() {
   return (
     <footer className="bg-[#0D1B2A] text-white">
       <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-16 py-14">
-        <div className="flex flex-col md:flex-row md:flex-nowrap md:items-center md:justify-between gap-8 md:gap-6">
-          <div className="max-w-sm md:shrink min-w-0">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-[2fr_1fr_1fr] md:gap-12">
+          {/* Column 1 — Brand (anchor) */}
+          <div className="text-center md:text-left">
             <span className="text-[#B8962E] font-extrabold text-2xl tracking-tight">Plokitch</span>
-            <p className="text-white/55 text-[14px] leading-relaxed mt-3">
+            <p className="text-white/55 text-[14px] leading-relaxed mt-4 max-w-sm mx-auto md:mx-0">
               Real food from real kitchens across Gombe — ordered fresh, delivered with pride.
+            </p>
+            <p className="text-white/45 text-[13px] mt-6">
+              &copy; 2026 Plokitch. All rights reserved. Gombe, Nigeria.
             </p>
           </div>
 
-          <div className="flex flex-wrap md:flex-nowrap gap-x-6 gap-y-3">
-            {FOOTER_LINKS.map((link) => (
-              <Link
-                key={link.label}
-                to={link.to}
-                className="text-white/60 hover:text-white text-[14px] font-medium transition-colors whitespace-nowrap"
+          {/* Column 2 — Navigation */}
+          <div>
+            <h3 className={titleCls}>Navigation</h3>
+            <nav className="flex flex-col gap-2">
+              {FOOTER_LINKS.map((link) => (
+                <Link key={link.label} to={link.to} className={linkCls}>
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Column 3 — Connect */}
+          <div>
+            <h3 className={titleCls}>Connect With Us</h3>
+            <div className="flex flex-col gap-3">
+              {SOCIALS.map((s) => {
+                const Icon = SOCIAL_ICONS[s.platform];
+                return (
+                  <a
+                    key={s.platform}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm text-white/70 hover:text-[#B8962E] transition-colors duration-200"
+                  >
+                    <Icon size={15} />
+                    <span>{s.label}</span>
+                  </a>
+                );
+              })}
+              <a
+                href="mailto:support@plokitch.app"
+                className="flex items-center gap-2 text-sm text-white/70 hover:text-[#B8962E] transition-colors duration-200"
               >
-                {link.label}
-              </Link>
-            ))}
+                <Mail size={15} />
+                <span>Email Us</span>
+              </a>
+            </div>
           </div>
-
-          <div className="flex items-center gap-3 flex-wrap md:flex-nowrap md:shrink-0 whitespace-nowrap">
-            {SOCIALS.map((s) => {
-              const Icon = SOCIAL_ICONS[s.platform];
-              return (
-                <a
-                  key={s.platform}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={SOCIAL_LABELS[s.platform]}
-                  className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-[#B8962E] hover:border-[#B8962E]/40 transition-colors"
-                >
-                  <Icon size={18} />
-                </a>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="mt-12 pt-6 border-t border-white/10">
-          <p className="text-white/45 text-[13px]">
-            &copy; 2026 Plokitch. All rights reserved. Gombe, Nigeria.
-          </p>
         </div>
       </div>
     </footer>
