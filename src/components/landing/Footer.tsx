@@ -1,20 +1,22 @@
 import { Link } from "react-router-dom";
-import { Camera, Send, Share2, Mail } from "lucide-react";
+import { SOCIAL_ICONS, SOCIAL_LABELS, type SocialPlatform } from "@/components/landing/SocialIcons";
 
 const FOOTER_LINKS = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
   { label: "Join Us", to: "/join" },
-  { label: "Privacy Policy", to: "/contact" },
-  { label: "Terms", to: "/contact" },
+  { label: "Privacy Policy", to: "/privacy" },
+  { label: "Terms", to: "/terms" },
 ];
 
-const SOCIALS = [
-  { label: "Instagram", icon: Camera, href: "#" },
-  { label: "X / Twitter", icon: Send, href: "#" },
-  { label: "Share", icon: Share2, href: "#" },
-  { label: "Email", icon: Mail, href: "mailto:support@plokitch.app" },
+const SOCIALS: { platform: SocialPlatform; href: string }[] = [
+  { platform: "instagram", href: "https://instagram.com/plokitch" },
+  { platform: "linkedin", href: "https://www.linkedin.com/company/plokitch" },
+  { platform: "facebook", href: "https://www.facebook.com/profile.php?id=61590660693142" },
+  { platform: "tiktok", href: "https://www.tiktok.com/@plokitch7" },
+  { platform: "youtube", href: "https://www.youtube.com/@Plokitch" },
+  { platform: "x", href: "https://x.com/plokitch" },
 ];
 
 export function Footer() {
@@ -41,17 +43,22 @@ export function Footer() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                aria-label={s.label}
-                className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-[#B8962E] hover:border-[#B8962E]/40 transition-colors"
-              >
-                <s.icon size={18} />
-              </a>
-            ))}
+          <div className="flex items-center gap-3 flex-wrap">
+            {SOCIALS.map((s) => {
+              const Icon = SOCIAL_ICONS[s.platform];
+              return (
+                <a
+                  key={s.platform}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={SOCIAL_LABELS[s.platform]}
+                  className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-[#B8962E] hover:border-[#B8962E]/40 transition-colors"
+                >
+                  <Icon size={18} />
+                </a>
+              );
+            })}
           </div>
         </div>
 

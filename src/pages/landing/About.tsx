@@ -2,6 +2,11 @@ import { Users, ShieldCheck, TrendingUp } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { Reveal } from "@/components/landing/Reveal";
+import {
+  SOCIAL_ICONS,
+  SOCIAL_LABELS,
+  type SocialPlatform,
+} from "@/components/landing/SocialIcons";
 
 const VALUES = [
   {
@@ -21,11 +26,57 @@ const VALUES = [
   },
 ];
 
-const TEAM = [
-  { name: "Abdul", role: "Founder & CEO", initials: "A" },
-  { name: "Muhammad Adam", role: "Head of Engineering", initials: "MA" },
-  { name: "Dalhatu", role: "Operations Lead", initials: "D" },
-  { name: "Nasir Ibrahim", role: "Software Engineer", initials: "NI" },
+type TeamMember = {
+  name: string;
+  role: string;
+  initials: string;
+  socials: { platform: SocialPlatform; href: string }[];
+};
+
+const TEAM: TeamMember[] = [
+  {
+    name: "Abdulmumini Muhammad Bello",
+    role: "Founder & CEO",
+    initials: "AB",
+    socials: [
+      { platform: "instagram", href: "https://instagram.com/abdulmaajiofficial" },
+      { platform: "x", href: "https://x.com/abmaajiofficial" },
+      { platform: "linkedin", href: "https://www.linkedin.com/in/abdulmaajiofficial" },
+      { platform: "facebook", href: "https://www.facebook.com/abdulmaajiofficial" },
+      { platform: "tiktok", href: "https://www.tiktok.com/@abdulmaajiofficial" },
+      { platform: "youtube", href: "https://www.youtube.com/@abmaaji" },
+    ],
+  },
+  {
+    name: "Muhammad Adam Aliyu",
+    role: "Head of Engineering",
+    initials: "MA",
+    socials: [
+      { platform: "instagram", href: "#" },
+      { platform: "x", href: "#" },
+      { platform: "linkedin", href: "#" },
+    ],
+  },
+  {
+    name: "Dalhatu Usman Aliyu",
+    role: "Operations Lead",
+    initials: "DU",
+    socials: [
+      { platform: "instagram", href: "#" },
+      { platform: "x", href: "#" },
+      { platform: "linkedin", href: "#" },
+    ],
+  },
+  {
+    name: "Muhammad Nasir Imam",
+    role: "Software Engineer",
+    initials: "MN",
+    socials: [
+      { platform: "instagram", href: "#" },
+      { platform: "x", href: "#" },
+      { platform: "linkedin", href: "#" },
+    ],
+  },
 ];
 
 const STATS = [
@@ -100,6 +151,25 @@ export default function About() {
                   <p className="text-[#1B6B72] text-[13px] font-semibold uppercase tracking-wide mt-1">
                     {member.role}
                   </p>
+                  <div className="flex items-center justify-center gap-2.5 mt-4">
+                    {member.socials.map((s) => {
+                      const Icon = SOCIAL_ICONS[s.platform];
+                      const isPlaceholder = s.href === "#";
+                      return (
+                        <a
+                          key={s.platform}
+                          href={s.href}
+                          {...(isPlaceholder
+                            ? { "aria-disabled": true, tabIndex: -1 }
+                            : { target: "_blank", rel: "noopener noreferrer" })}
+                          aria-label={`${member.name} on ${SOCIAL_LABELS[s.platform]}`}
+                          className="text-[#0D1B2A]/40 hover:text-[#1B6B72] transition-colors"
+                        >
+                          <Icon size={17} />
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
               </Reveal>
             ))}

@@ -7,6 +7,8 @@ import Home from "./pages/landing/Home.tsx";
 import About from "./pages/landing/About.tsx";
 import Contact from "./pages/landing/Contact.tsx";
 import JoinUs from "./pages/landing/JoinUs.tsx";
+import Terms from "./pages/landing/Terms.tsx";
+import Privacy from "./pages/landing/Privacy.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Login from "./pages/auth/Login.tsx";
 import Register from "./pages/auth/Register.tsx";
@@ -57,6 +59,8 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/join" element={<JoinUs />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
 
           {/* Public routes */}
           <Route path="/explore" element={<Explore />} />
