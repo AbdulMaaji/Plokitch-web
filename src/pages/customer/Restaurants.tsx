@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import Navbar from "@/components/Navbar";
-import FooterSection from "@/components/FooterSection";
+import Navbar from "@/components/landing/Navbar";
+import Footer from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -216,7 +216,7 @@ const Restaurants = () => {
         </section>
       </main>
 
-      <FooterSection />
+      <Footer />
     </div>
   );
 };
