@@ -11,6 +11,12 @@ export const BRAND = {
   creamSoft: "#F5F1E6",
 } as const;
 
+// Hex aliases for inline styles that cannot use Tailwind classes.
+// These mirror the CSS variables defined in src/index.css.
+export const TEAL = "#1B6B72";
+export const NAVY = "#0D1B2A";
+export const GOLD = "#B8962E";
+
 // Gombe delivery zones with fixed pricing (NGN).
 export const DELIVERY_ZONES = [
   { name: "Central Areas", fee: 700 },

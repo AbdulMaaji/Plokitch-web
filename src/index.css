@@ -51,6 +51,15 @@
     --gold-light: 30 40% 82%;
     --dark-deep: 207 45% 6%;
     --dark-surface: 207 40% 11%;
+
+    /* Teal */
+    --teal: 184 61% 28%;           /* #1B6B72 */
+    --teal-dark: 184 55% 22%;      /* #155257 */
+    --teal-foreground: 0 0% 100%;
+
+    /* Cream (for subtle surface variants) */
+    --cream: 43 67% 96%;           /* #FAF6EC */
+    --cream-soft: 43 50% 94%;      /* #F5F1E6 */
   }
 }
 
@@ -89,6 +98,41 @@
   }
   .glass-card {
     @apply bg-dark-surface/80 backdrop-blur-xl border border-white/5;
+  }
+
+  /* Teal utilities */
+  .bg-teal { background-color: hsl(var(--teal)); }
+  .text-teal { color: hsl(var(--teal)); }
+  .border-teal { border-color: hsl(var(--teal)); }
+  .ring-teal { --tw-ring-color: hsl(var(--teal)); }
+
+  /* Consistent card surface */
+  .card-surface {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+  }
+
+  /* Gold accent left border (used on landing How It Works) */
+  .border-l-gold {
+    border-left: 3px solid hsl(var(--gold));
+  }
+
+  /* Teal accent left border */
+  .border-l-teal {
+    border-left: 3px solid hsl(var(--teal));
+  }
+
+  /* Section padding consistency */
+  .section-pad {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  @media (max-width: 768px) {
+    .section-pad {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
   }
 }
 
