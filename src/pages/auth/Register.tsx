@@ -116,11 +116,32 @@ const Register = () => {
                 ))}
               </RadioGroup>
 
-              <div className="p-4 rounded-lg bg-gold/5 border border-gold/10 text-center space-y-1">
-                <p className="text-xs font-semibold text-gold uppercase tracking-wider">Chef &amp; Rider Onboarding</p>
-                <p className="text-[11px] text-muted-foreground">
-                  Kitchen and rider accounts are created by invitation from platform administration.
+              <div className="mt-6 rounded-lg border border-teal/30 bg-teal/5 p-4 text-center space-y-2">
+                <p className="text-sm font-medium text-foreground">
+                  Want to join as a vendor or rider?
                 </p>
+                <p className="text-xs text-muted-foreground">
+                  Whether you're a home chef, restaurant, independent rider, or delivery company — applications are reviewed and onboarded by our team.
+                </p>
+                <Link
+                  to="/join"
+                  className="inline-flex items-center gap-1.5 mt-2 text-sm font-medium text-teal border border-teal/40 rounded-md px-4 py-2 hover:bg-teal hover:text-white transition-all duration-200"
+                >
+                  Join as a Vendor or Rider
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </Link>
               </div>
 
               <Button onClick={() => setStep(2)} variant="teal" className="w-full h-11">
