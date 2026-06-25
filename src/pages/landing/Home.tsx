@@ -3,9 +3,17 @@ import { ArrowRight, Store, ShoppingBag, Bike, MapPin } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { Reveal } from "@/components/landing/Reveal";
+import heroFood from "@/assets/landing/hero-food.svg";
+import kitchenVendor from "@/assets/landing/kitchen-vendor.svg";
+import deliveryRider from "@/assets/landing/delivery-rider.svg";
+import communityNorth from "@/assets/landing/community-north.svg";
+import vendorCard1 from "@/assets/landing/vendor-card-1.svg";
+import vendorCard2 from "@/assets/landing/vendor-card-2.svg";
+import vendorCard3 from "@/assets/landing/vendor-card-3.svg";
 
-const img = (id: string, w = 800) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+const hideOnError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+  e.currentTarget.style.display = "none";
+};
 
 const HOW_IT_WORKS = [
   {
@@ -29,17 +37,17 @@ const VENDORS = [
   {
     name: "Mama Halima's Kitchen",
     cuisine: "Northern Nigerian · Tuwo & Miyan",
-    image: img("photo-1504674900247-0877df9cc836"),
+    image: vendorCard1,
   },
   {
     name: "Gombe Grill House",
     cuisine: "Suya, Asun & Open-Flame Grills",
-    image: img("photo-1607330289024-1535c6b4e1c1"),
+    image: vendorCard2,
   },
   {
     name: "Sweet Crumbs Patisserie",
     cuisine: "Pastries, Cakes & Small Chops",
-    image: img("photo-1565958011703-44f9829ba187"),
+    image: vendorCard3,
   },
 ];
 
@@ -47,17 +55,17 @@ const WHY = [
   {
     title: "Built for Gombe",
     body: "Plokitch is rooted in the food culture we grew up on — tuwo, miyan kuka, suya nights and pots of jollof. We put the kitchens of real home cooks and local entrepreneurs in front of the people who already love their food.",
-    image: img("photo-1466637574441-749b8f19452f"),
+    image: communityNorth,
   },
   {
     title: "Delivery You Can Count On",
     body: "Fixed delivery rates by zone — no surge pricing, no hidden fees. You always know what to expect before you confirm your order.",
-    image: img("photo-1526367790999-0150786686a2"),
+    image: deliveryRider,
   },
   {
     title: "Earn as a Partner",
     body: "Vendors keep more of every sale, and riders earn on every delivery they complete. Plokitch is built so the people doing the work are the people who get paid.",
-    image: img("photo-1571091718767-18b5b1457add"),
+    image: kitchenVendor,
   },
 ];
 
@@ -101,8 +109,9 @@ export default function Home() {
             <div className="relative">
               <div className="rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10">
                 <img
-                  src={img("photo-1567620905732-2d1ec7ab7445", 1000)}
+                  src={heroFood}
                   alt="Freshly prepared local food"
+                  onError={hideOnError}
                   className="w-full h-[280px] sm:h-[360px] md:h-[440px] object-cover"
                   loading="eager"
                 />
@@ -159,7 +168,7 @@ export default function Home() {
             {VENDORS.map((v, i) => (
               <Reveal key={v.name} delay={i * 0.1}>
                 <div className="bg-white rounded-2xl overflow-hidden border border-black/5 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] h-full flex flex-col">
-                  <img src={v.image} alt={v.name} className="w-full h-48 object-cover" loading="lazy" />
+                  <img src={v.image} alt={v.name} onError={hideOnError} className="w-full h-48 object-cover" loading="lazy" />
                   <div className="p-6 flex flex-col flex-1">
                     <h3 className="text-[#0D1B2A] font-bold text-[18px]">{v.name}</h3>
                     <p className="text-[#475569] text-[14px] mt-1 flex items-center gap-1.5">
@@ -194,7 +203,7 @@ export default function Home() {
               <Reveal key={row.title}>
                 <div className="grid md:grid-cols-2 gap-8 md:gap-14 items-center">
                   <div className={`rounded-3xl overflow-hidden shadow-xl ${imageFirst ? "md:order-1" : "md:order-2"}`}>
-                    <img src={row.image} alt={row.title} className="w-full h-[260px] md:h-[360px] object-cover" loading="lazy" />
+                    <img src={row.image} alt={row.title} onError={hideOnError} className="w-full h-[260px] md:h-[360px] object-cover" loading="lazy" />
                   </div>
                   <div className={imageFirst ? "md:order-2" : "md:order-1"}>
                     <div className="w-12 h-1 bg-[#B8962E] rounded-full mb-5" />

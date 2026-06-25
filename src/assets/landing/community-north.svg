@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Northern Nigeria community skyline">
+  <rect width="400" height="300" fill="#FAF6EC"/>
+
+  <!-- sun -->
+  <circle cx="320" cy="80" r="34" fill="#B8962E" opacity="0.85"/>
+
+  <!-- map pin marker -->
+  <path d="M70 70 a22 22 0 1 1 44 0 c0 18 -22 40 -22 40 c0 0 -22 -22 -22 -40 Z" fill="#1B6B72"/>
+  <circle cx="92" cy="70" r="9" fill="#FAF6EC"/>
+
+  <!-- skyline silhouette -->
+  <g fill="#0D1B2A">
+    <rect x="40" y="200" width="46" height="50"/>
+    <rect x="96" y="170" width="40" height="80"/>
+    <!-- minaret / tower -->
+    <rect x="150" y="150" width="26" height="100"/>
+    <path d="M150 150 h26 l-13 -26 Z"/>
+    <!-- domed building -->
+    <rect x="196" y="190" width="60" height="60"/>
+    <path d="M196 190 a30 26 0 0 1 60 0 Z" fill="#155257"/>
+    <rect x="266" y="175" width="36" height="75"/>
+    <rect x="312" y="205" width="48" height="45"/>
+  </g>
+
+  <!-- dome highlight -->
+  <circle cx="226" cy="170" r="6" fill="#B8962E"/>
+
+  <!-- ground line -->
+  <line x1="30" y1="250" x2="370" y2="250" stroke="#1B6B72" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- teal accent dots -->
+  <g fill="#1B6B72">
+    <circle cx="60" cy="120" r="4"/>
+    <circle cx="350" cy="150" r="4"/>
+  </g>
+</svg>

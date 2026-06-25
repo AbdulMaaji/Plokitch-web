@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Delivery rider on a scooter">
+  <rect width="400" height="300" fill="#0D1B2A"/>
+
+  <!-- speed lines -->
+  <g stroke="#B8962E" stroke-width="6" stroke-linecap="round" opacity="0.7">
+    <line x1="20" y1="120" x2="90" y2="120"/>
+    <line x1="30" y1="150" x2="110" y2="150"/>
+    <line x1="20" y1="180" x2="80" y2="180"/>
+  </g>
+
+  <!-- road -->
+  <line x1="20" y1="245" x2="380" y2="245" stroke="#155257" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- wheels -->
+  <circle cx="150" cy="225" r="26" fill="#091320" stroke="#1B6B72" stroke-width="6"/>
+  <circle cx="300" cy="225" r="26" fill="#091320" stroke="#1B6B72" stroke-width="6"/>
+  <circle cx="150" cy="225" r="6" fill="#B8962E"/>
+  <circle cx="300" cy="225" r="6" fill="#B8962E"/>
+
+  <!-- scooter body -->
+  <path d="M150 225 L 210 225 L 235 165 L 290 165 L 300 225"
+        fill="none" stroke="#1B6B72" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M235 165 q 30 -8 46 30" fill="none" stroke="#B8962E" stroke-width="8" stroke-linecap="round"/>
+  <!-- handlebar -->
+  <line x1="288" y1="165" x2="318" y2="135" stroke="#1B6B72" stroke-width="10" stroke-linecap="round"/>
+  <line x1="312" y1="132" x2="336" y2="138" stroke="#1B6B72" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- food delivery bag -->
+  <rect x="158" y="150" width="62" height="58" rx="8" fill="#B8962E"/>
+  <rect x="158" y="150" width="62" height="58" rx="8" fill="none" stroke="#9c7e26" stroke-width="3"/>
+  <line x1="189" y1="160" x2="189" y2="198" stroke="#0D1B2A" stroke-width="4"/>
+  <line x1="168" y1="179" x2="210" y2="179" stroke="#0D1B2A" stroke-width="4"/>
+</svg>
