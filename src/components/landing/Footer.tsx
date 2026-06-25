@@ -32,9 +32,6 @@ export function Footer() {
             <p className="text-white/55 text-[14px] leading-relaxed mt-4 max-w-sm mx-auto md:mx-0">
               Real food from real kitchens across Gombe — ordered fresh, delivered with pride.
             </p>
-            <p className="text-white/45 text-[13px] mt-6">
-              &copy; 2026 Plokitch. All rights reserved. Gombe, Nigeria.
-            </p>
           </div>
 
           {/* Column 2 — Navigation */}
@@ -78,6 +75,10 @@ export function Footer() {
             </div>
           </div>
         </div>
+
+        <p className="text-white/45 text-[13px] text-center mt-12 pt-6 border-t border-white/10">
+          &copy; 2026 Plokitch. All rights reserved. Gombe, Nigeria.
+        </p>
       </div>
     </footer>
   );
