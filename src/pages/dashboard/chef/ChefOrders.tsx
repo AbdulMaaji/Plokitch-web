@@ -271,7 +271,7 @@ const ChefOrders = () => {
 
               <div className="space-y-8 mt-4">
                 {/* Customer & DeliveryInfo */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-6 rounded-2xl bg-dark-surface border border-gold/10">
                     <div className="flex items-center gap-3 mb-4 text-gold">
                       <Receipt size={18} />

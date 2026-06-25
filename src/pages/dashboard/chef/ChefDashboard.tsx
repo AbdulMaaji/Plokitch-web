@@ -311,11 +311,13 @@ const ChefDashboard = () => {
         </div>
 
         <Tabs defaultValue="active" className="w-full">
-          <TabsList className="bg-dark-surface border border-gold/10 p-1 rounded-xl mb-6">
-            <TabsTrigger value="active" className="rounded-lg data-[state=active]:bg-gold data-[state=active]:text-background transition-all font-bold px-6">Active ({activeOrders.length})</TabsTrigger>
-            <TabsTrigger value="completed" className="rounded-lg data-[state=active]:bg-gold data-[state=active]:text-background transition-all font-bold px-6">Completed</TabsTrigger>
-            <TabsTrigger value="scheduled" className="rounded-lg data-[state=active]:bg-gold data-[state=active]:text-background transition-all font-bold px-6">Scheduled</TabsTrigger>
-          </TabsList>
+          <div className="overflow-x-auto pb-1">
+            <TabsList className="bg-dark-surface border border-gold/10 p-1 rounded-xl mb-6 w-max min-w-full">
+              <TabsTrigger value="active" className="rounded-lg data-[state=active]:bg-gold data-[state=active]:text-background transition-all font-bold px-6">Active ({activeOrders.length})</TabsTrigger>
+              <TabsTrigger value="completed" className="rounded-lg data-[state=active]:bg-gold data-[state=active]:text-background transition-all font-bold px-6">Completed</TabsTrigger>
+              <TabsTrigger value="scheduled" className="rounded-lg data-[state=active]:bg-gold data-[state=active]:text-background transition-all font-bold px-6">Scheduled</TabsTrigger>
+            </TabsList>
+          </div>
 
           <TabsContent value="active" className="mt-0">
             <div className="grid grid-cols-1 gap-4">

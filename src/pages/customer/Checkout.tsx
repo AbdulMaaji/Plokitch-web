@@ -148,7 +148,7 @@ const Checkout = () => {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="w-full max-w-6xl bg-dark-surface/95 border border-gold/15 rounded-[2.5rem] p-8 md:p-12 shadow-[0_0_60px_rgba(0,0,0,0.85)] text-white relative max-h-[90vh] overflow-y-auto scrollbar-thin space-y-8"
+        className="w-full max-w-6xl bg-dark-surface/95 border border-gold/15 rounded-[2.5rem] p-4 sm:p-8 md:p-12 shadow-[0_0_60px_rgba(0,0,0,0.85)] text-white relative max-h-[90vh] overflow-y-auto scrollbar-thin space-y-8"
       >
         {/* Header */}
         <div className="flex items-center gap-4">

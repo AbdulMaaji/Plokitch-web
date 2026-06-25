@@ -247,7 +247,7 @@ const ChefMenu = () => {
     <DashboardLayout role="chef">
       <div className="space-y-8">
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-2">
-          <div className="flex items-center justify-between gap-6 w-full">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between w-full">
             <PageHeader
               title="Menu Management"
               subtitle={`${menuItems.length} ${menuItems.length === 1 ? "item" : "items"} in your catalog`}
@@ -406,13 +406,13 @@ const ChefMenu = () => {
               className="pl-12 bg-dark-surface border-gold/10 focus:border-gold h-14 rounded-2xl shadow-xl" 
             />
           </div>
-          <div className="flex items-center gap-2 bg-dark-surface/50 p-1 rounded-2xl border border-gold/5 backdrop-blur-md">
+          <div className="flex items-center gap-2 bg-dark-surface/50 p-1 rounded-2xl border border-gold/5 backdrop-blur-md overflow-x-auto">
             {categories.map((cat) => (
               <Button 
                 key={cat} 
                 onClick={() => setSelectedCategory(cat)}
                 variant={selectedCategory === cat ? "secondary" : "ghost"} 
-                className={`text-[10px] font-black uppercase tracking-wider h-11 px-6 rounded-xl transition-all ${
+                className={`shrink-0 text-[10px] font-black uppercase tracking-wider h-11 px-6 rounded-xl transition-all ${
                   selectedCategory === cat ? 'bg-gold text-background hover:bg-gold' : 'text-muted-foreground hover:text-gold'
                 }`}
               >

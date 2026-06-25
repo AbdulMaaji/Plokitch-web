@@ -19,7 +19,7 @@ export function PageHeader({ title, subtitle, action, teal = false }: PageHeader
       initial={{ opacity: 0, x: -16 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.4 }}
-      className={`flex items-center justify-between pl-4 py-1 ${
+      className={`flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pl-4 py-1 ${
         teal ? "border-l-teal" : "border-l-gold"
       }`}
     >

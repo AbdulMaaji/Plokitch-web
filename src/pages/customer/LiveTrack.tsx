@@ -88,7 +88,7 @@ const LiveTrack = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10 bg-black/60 backdrop-blur-[3px] overflow-hidden">
-      <div className="w-full max-w-6xl bg-dark-surface/95 border border-gold/15 rounded-[2.5rem] p-8 md:p-12 shadow-[0_0_60px_rgba(0,0,0,0.85)] text-white relative max-h-[90vh] overflow-hidden space-y-10">
+      <div className="w-full max-w-6xl bg-dark-surface/95 border border-gold/15 rounded-[2.5rem] p-4 sm:p-8 md:p-12 shadow-[0_0_60px_rgba(0,0,0,0.85)] text-white relative max-h-[90vh] overflow-y-auto space-y-10">
         
         {/* Floating Close Button */}
         <Button 
