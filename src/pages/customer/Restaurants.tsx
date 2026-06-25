@@ -75,8 +75,8 @@ const Restaurants = () => {
                 The Kitchen Collective
               </motion.div>
               
-              <h1 className="text-5xl md:text-7xl font-heading font-black text-white leading-tight lowercase tracking-tighter">
-                discover Gombe's <br />
+              <h1 className="text-3xl sm:text-5xl md:text-7xl font-heading font-black text-white leading-tight lowercase tracking-tighter">
+                discover Gombe's{" "}
                 <span className="italic text-gold italic-custom">culinary</span> ateliers
               </h1>
               
@@ -109,7 +109,7 @@ const Restaurants = () => {
                  title="Active Ateliers"
                  subtitle="Verified kitchens across Gombe"
                  action={
-                   <Button variant="outline" className="h-12 border-gold/20 text-gold hover:bg-gold/5 px-6 rounded-full text-[10px] font-black uppercase tracking-widest">
+                   <Button variant="outline" className="w-full sm:w-auto h-12 border-gold/20 text-gold hover:bg-gold/5 px-6 rounded-full text-[10px] font-black uppercase tracking-widest">
                      <Filter size={16} className="mr-2" />
                      Refine Search
                    </Button>

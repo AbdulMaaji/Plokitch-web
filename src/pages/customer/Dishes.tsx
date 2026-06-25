@@ -222,7 +222,7 @@ const Dishes = () => {
         </section>
 
         {/* Global Stats Overlay Concept */}
-        <div className="rounded-[2.5rem] bg-gradient-to-br from-gold/20 to-transparent border border-gold/10 p-12 relative overflow-hidden">
+        <div className="rounded-[2.5rem] bg-gradient-to-br from-gold/20 to-transparent border border-gold/10 p-6 sm:p-12 relative overflow-hidden">
           <div className="absolute top-0 right-0 p-8 opacity-10">
             <Tag size={120} className="text-gold rotate-12" />
           </div>

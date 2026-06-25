@@ -236,8 +236,8 @@ const RiderDashboard = () => {
         </div>
 
         {/* Top Overlay Controls */}
-        <div className="absolute top-6 left-6 right-6 z-20 flex items-center justify-between gap-4">
-          <div className="flex flex-col gap-2">
+        <div className="absolute top-4 left-3 right-3 z-20 flex flex-wrap justify-between gap-2">
+          <div className="flex flex-col gap-2 min-w-0 shrink">
             {/* GPS Status Indicator */}
             <Badge className={`w-fit ${isTracking ? 'bg-teal/10 text-teal border-teal/30' : error ? 'bg-red-500/10 text-red-500 border-red-500/20' : 'bg-white/5 text-muted-foreground border-white/10'} border backdrop-blur-md px-3 py-1 font-black tracking-widest uppercase text-[10px] flex items-center gap-2`}>
               {isTracking ? <Wifi size={12} /> : <WifiOff size={12} />}
@@ -270,7 +270,7 @@ const RiderDashboard = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {/* Recenter on current position */}
             {riderPos && (
               <Button 
@@ -285,7 +285,7 @@ const RiderDashboard = () => {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="h-14 bg-gold hover:bg-gold-light text-background font-black px-6 rounded-2xl shadow-2xl shadow-gold/20 flex gap-2">
+                <Button className="h-14 bg-gold hover:bg-gold-light text-background font-black px-3 sm:px-6 text-xs sm:text-sm rounded-2xl shadow-2xl shadow-gold/20 flex gap-2">
                   <Navigation size={18} />
                   AVAILABLE ORDERS
                   <ChevronDown size={18} />

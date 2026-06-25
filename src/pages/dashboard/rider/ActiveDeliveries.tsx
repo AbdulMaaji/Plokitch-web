@@ -89,7 +89,7 @@ const ActiveDeliveries = () => {
               >
               <Card className="card-surface bg-dark-surface border-l-4 border-l-teal overflow-hidden relative">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-                <CardContent className="p-8">
+                <CardContent className="p-4 sm:p-8">
                   <div className="flex flex-col xl:flex-row gap-8">
                     {/* Delivery Details */}
                     <div className="flex-1 space-y-6">
