@@ -3,7 +3,10 @@ import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
+import Home from "./pages/landing/Home.tsx";
+import About from "./pages/landing/About.tsx";
+import Contact from "./pages/landing/Contact.tsx";
+import JoinUs from "./pages/landing/JoinUs.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Login from "./pages/auth/Login.tsx";
 import Register from "./pages/auth/Register.tsx";
@@ -28,6 +31,7 @@ import Restaurants from "./pages/customer/Restaurants.tsx";
 import CustomerProfile from "./pages/customer/CustomerProfile.tsx";
 import Cart from "./pages/customer/Cart.tsx";
 import Checkout from "./pages/customer/Checkout.tsx";
+import OrderConfirmation from "./pages/customer/OrderConfirmation.tsx";
 import ProtectedRoute from "./components/ProtectedRoute.tsx";
 
 import { CartProvider } from "./context/CartContext";
@@ -48,8 +52,13 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
         <Routes>
+          {/* Public landing site */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/join" element={<JoinUs />} />
+
           {/* Public routes */}
-          <Route path="/" element={<Index />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/auth/login" element={<Login />} />
           <Route path="/auth/register" element={<Register />} />
@@ -93,6 +102,9 @@ const App = () => (
             <Route path="checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
             <Route path="profile" element={<ProtectedRoute><CustomerProfile /></ProtectedRoute>} />
           </Route>
+
+          {/* Payment callback landing — Paystack redirects here after checkout */}
+          <Route path="/customer/orders/:orderId" element={<ProtectedRoute><OrderConfirmation /></ProtectedRoute>} />
 
           {/* Legacy & Clean redirects back into the Discover Operating Environment */}
           <Route path="/customer/discover" element={<Navigate to="/discover" replace />} />

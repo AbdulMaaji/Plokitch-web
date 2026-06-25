@@ -182,3 +182,27 @@ html {
   scrollbar-color: rgba(156, 163, 175, 0.25) transparent;
 }
 
+/* ──────────────────────────────────────────────────────────────
+   Public landing site (Plokitch brand: navy / teal / gold + Inter)
+   Scoped so it overrides the app-wide dark theme + Playfair headings
+   without affecting the customer / chef / rider product surfaces.
+   ────────────────────────────────────────────────────────────── */
+.plokitch-landing,
+.plokitch-landing h1,
+.plokitch-landing h2,
+.plokitch-landing h3,
+.plokitch-landing h4,
+.plokitch-landing h5,
+.plokitch-landing h6,
+.plokitch-landing button,
+.plokitch-landing input,
+.plokitch-landing select,
+.plokitch-landing textarea {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.plokitch-landing {
+  background-color: #ffffff;
+  color: #0D1B2A;
+}
+
