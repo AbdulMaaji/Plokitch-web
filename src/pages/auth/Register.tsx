@@ -296,9 +296,9 @@ const Register = () => {
           <CardFooter className="flex flex-col space-y-4 border-t border-gold/10 pt-6 text-center">
             <p className="text-xs text-muted-foreground leading-relaxed px-10">
               By clicking "Complete Registration", you agree to our 
-              <a href="#" className="text-gold hover:underline mx-1">Terms of Service</a> 
+              <a href="/terms" className="text-gold hover:underline mx-1">Terms of Service</a> 
               and 
-              <a href="#" className="text-gold hover:underline mx-1">Privacy Policy</a>.
+              <a href="/privacy" className="text-gold hover:underline mx-1">Privacy Policy</a>.
             </p>
           </CardFooter>
         </Card>

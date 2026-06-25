@@ -6,8 +6,8 @@ const FOOTER_LINKS = [
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
   { label: "Join Us", to: "/join" },
-  { label: "Privacy Policy", to: "/contact" },
-  { label: "Terms", to: "/contact" },
+  { label: "Privacy Policy", to: "/privacy" },
+  { label: "Terms", to: "/terms" },
 ];
 
 const SOCIALS = [
