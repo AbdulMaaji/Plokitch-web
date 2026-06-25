@@ -19,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
 import SectionDivider from "@/components/SectionDivider";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
@@ -102,17 +103,18 @@ const Restaurants = () => {
         {/* Global Kitchen Grid */}
         <section className="py-24">
           <div className="container mx-auto px-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-16">
-               <div className="space-y-2">
-                 <SectionDivider label="Verified Ateliers" />
-                 <h2 className="text-3xl md:text-4xl font-heading font-black text-white">active <span className="text-gold italic italic-custom">ateliers</span></h2>
-               </div>
-               <div className="flex items-center gap-4">
-                  <Button variant="outline" className="h-12 border-gold/20 text-gold hover:bg-gold/5 px-6 rounded-full text-[10px] font-black uppercase tracking-widest">
-                    <Filter size={16} className="mr-2" />
-                    Refine Search
-                  </Button>
-               </div>
+            <div className="mb-16 space-y-3">
+               <SectionDivider label="Verified Ateliers" />
+               <PageHeader
+                 title="Active Ateliers"
+                 subtitle="Verified kitchens across Gombe"
+                 action={
+                   <Button variant="outline" className="h-12 border-gold/20 text-gold hover:bg-gold/5 px-6 rounded-full text-[10px] font-black uppercase tracking-widest">
+                     <Filter size={16} className="mr-2" />
+                     Refine Search
+                   </Button>
+                 }
+               />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -130,7 +132,7 @@ const Restaurants = () => {
                     transition={{ delay: i * 0.05 }}
                   >
                     <Card 
-                      className="bg-dark-surface border-gold/10 hover:border-gold/40 transition-all duration-500 rounded-[3rem] overflow-hidden group cursor-pointer shadow-2xl"
+                      className="card-surface bg-dark-surface hover:border-teal hover:shadow-2xl hover:shadow-teal/10 transition-all duration-200 rounded-[3rem] overflow-hidden group cursor-pointer"
                       onClick={() => navigate(`/${k.slug || k.id}`)}
                     >
                       <div className="h-72 relative overflow-hidden bg-dark-deep">
@@ -156,11 +158,11 @@ const Restaurants = () => {
                       <CardContent className="p-10 space-y-6">
                         <div className="space-y-4">
                           <h3 className="text-3xl font-bold text-white group-hover:text-gold transition-colors">{k.businessName}</h3>
-                          <div className="flex items-center gap-6 text-[10px] uppercase font-black tracking-widest text-white/40">
-                            <div className="flex items-center gap-1.5">
-                              <Star size={14} className="text-gold fill-gold" />
-                              <span className="text-white">{k.rating || "4.9"}</span>
-                            </div>
+                          <div className="flex items-center gap-4 text-[10px] uppercase font-black tracking-widest text-white/40">
+                            <Badge className="bg-gold text-background border-none font-black text-[10px] gap-1 px-2.5 py-1">
+                              <Star size={12} className="fill-background" />
+                              {k.rating || "4.9"}
+                            </Badge>
                             <div className="flex items-center gap-1.5">
                               <Clock size={14} />
                               <span>{k.deliveryTime || "25-45 min"}</span>
@@ -176,7 +178,8 @@ const Restaurants = () => {
                         </p>
                         <div className="pt-6 border-t border-white/5">
                            <Button 
-                            className="w-full h-14 bg-transparent border border-gold/20 hover:bg-gold hover:text-background font-black tracking-[0.1em] rounded-2xl transition-all"
+                            variant="teal"
+                            className="w-full h-14 font-black tracking-[0.1em] rounded-2xl"
                            >
                              ENTER ATELIER
                              <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />

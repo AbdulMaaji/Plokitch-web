@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { Card, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { 
   Bike, 
   ChefHat, 
@@ -100,19 +102,15 @@ const LiveTrack = () => {
 
         {/* Live Track Header */}
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pr-8">
-          <div className="space-y-1">
-            <h1 className="text-3xl font-heading font-black text-white">Live Track</h1>
-            <p className="text-muted-foreground font-body text-xs">
-              Order #{shortOrderId} • Active Delivery
-            </p>
-          </div>
+          <PageHeader title="Live Tracking" subtitle={`Order #${shortOrderId} • Active Delivery`} teal />
           <div className="flex items-center gap-3">
-            <Badge className={`${isConnected ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-red-500/10 text-red-500 border-red-500/20'} border px-3 py-1.5 text-[10px] font-black uppercase tracking-widest h-fit flex items-center gap-1.5 rounded-full`}>
+            <Badge className={`${isConnected ? 'bg-teal/10 text-teal border-teal/30' : 'bg-red-500/10 text-red-500 border-red-500/20'} border px-3 py-1.5 text-[10px] font-black uppercase tracking-widest h-fit flex items-center gap-1.5 rounded-full`}>
               {isConnected ? <Wifi size={12} className="animate-pulse" /> : <WifiOff size={12} />}
               {isConnected ? "Live Tracking" : "Offline"}
             </Badge>
+            {/* TODO: ETA is hardcoded — replace with a real estimate from rider routing data */}
             <Badge className="bg-gold/10 text-gold border border-gold/20 px-4 py-1.5 text-[10px] font-black uppercase tracking-widest h-fit rounded-full">
-              Arriving in 12 mins
+              Est. arrival 12 mins
             </Badge>
           </div>
         </header>
@@ -136,7 +134,7 @@ const LiveTrack = () => {
               />
             )}
 
-            <div className="absolute bottom-6 left-6 p-4 bg-dark-deep/90 backdrop-blur-md border border-gold/20 rounded-2xl flex items-center gap-4 max-w-xs z-[600]">
+            <div className="absolute bottom-6 left-6 p-4 bg-dark-deep/90 backdrop-blur-md border border-gold/20 border-t-2 border-t-teal rounded-2xl flex items-center gap-4 max-w-xs z-[600]">
               <div className="w-12 h-12 rounded-full bg-dark-surface border border-gold/10 overflow-hidden shrink-0">
                 <img 
                   src={orderLoc?.riderInfo?.image || `https://api.dicebear.com/7.x/avataaars/svg?seed=${orderLoc?.riderInfo?.name || 'Rider'}`} 
@@ -165,14 +163,20 @@ const LiveTrack = () => {
               <CardTitle className="text-sm font-black text-white uppercase tracking-widest border-b border-gold/5 pb-3">Progress</CardTitle>
               <div className="space-y-6 text-xs">
                 {steps.map((step, idx) => (
-                  <div key={idx} className="flex gap-4 items-start relative">
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35, delay: idx * 0.08 }}
+                    className="flex gap-4 items-start relative"
+                  >
                     {idx !== steps.length - 1 && (
-                      <div className={`absolute left-4 top-8 w-0.5 h-8 ${step.status === 'complete' ? 'bg-gold' : 'bg-gold/10'}`} />
+                      <div className={`absolute left-4 top-8 w-0.5 h-8 ${step.status === 'complete' ? 'bg-teal' : 'bg-white/10'}`} />
                     )}
                     <div className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-all ${
-                      step.status === 'complete' ? 'bg-gold border-gold text-background shadow-lg shadow-gold/10 scale-105' :
-                      step.status === 'active' ? 'bg-gold/10 border-gold text-gold animate-pulse' :
-                      'bg-dark-deep border-gold/10 text-muted-foreground'
+                      step.status === 'complete' ? 'bg-teal border-teal text-teal-foreground shadow-lg shadow-teal/20 scale-105' :
+                      step.status === 'active' ? 'bg-gold/10 border-gold text-gold ring-2 ring-gold/30 animate-pulse' :
+                      'bg-dark-deep border-white/10 text-muted-foreground'
                     }`}>
                       <step.icon size={14} />
                     </div>
@@ -180,7 +184,7 @@ const LiveTrack = () => {
                       <h4 className={`font-bold ${step.status === 'pending' ? 'text-muted-foreground' : 'text-white'}`}>{step.title}</h4>
                       <p className="text-[10px] text-muted-foreground mt-0.5">{step.time}</p>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </Card>

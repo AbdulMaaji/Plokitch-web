@@ -39,6 +39,9 @@ import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { uploadImage } from "@/lib/upload";
 import { ChangePasswordDialog } from "@/components/auth/ChangePasswordDialog";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Reveal } from "@/components/ui/Reveal";
+import { cn } from "@/lib/utils";
 
 const CustomerProfile = () => {
   const { data: session, isPending: isSessionPending } = useSession();
@@ -238,11 +241,11 @@ const CustomerProfile = () => {
       <header className="px-5 pt-8 sm:pt-12 pb-5 bg-dark-surface/80 backdrop-blur-md border-b border-gold/10 sticky top-0 z-40 flex items-center gap-4">
         <button 
           onClick={() => navigate("/discover")} 
-          className="p-2 rounded-full hover:bg-white/5 transition-colors border border-gold/10 text-white hover:text-gold"
+          className="p-2 rounded-full hover:bg-white/5 transition-colors border border-gold/10 text-white hover:text-gold shrink-0"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-lg font-heading font-black text-white uppercase tracking-widest">Profile</h1>
+        <PageHeader title={user?.name || "Your Profile"} subtitle="Your account" />
       </header>
 
       <div className="max-w-xl mx-auto w-full px-5 pt-8 pb-32 space-y-8">
@@ -332,7 +335,7 @@ const CustomerProfile = () => {
         </div>
 
         {/* Culinary History */}
-        <section className="space-y-4">
+        <Reveal className="space-y-4">
           <h3 className="text-xs font-black text-gold uppercase tracking-[0.2em] pl-1">CULINARY HISTORY</h3>
           <div className="space-y-3">
             {ordersLoading ? (
@@ -355,10 +358,20 @@ const CustomerProfile = () => {
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
-                      <div className="text-right">
-                          <p className="text-sm font-black text-white">₦{Number(order.totalPrice).toLocaleString()}</p>
-                          <Badge variant="outline" className="border-emerald-500/20 text-emerald-500 bg-emerald-500/5 text-[8px] uppercase font-black">{order.status}</Badge>
-                      </div>
+                    <div className="text-right">
+                          <p className="text-sm font-black text-gold">₦{Number(order.totalAmount).toLocaleString()}</p>
+                          <Badge
+                            variant="outline"
+                            className={cn(
+                              "text-[8px] uppercase font-black",
+                              order.status === "completed" || order.status === "delivered"
+                                ? "border-teal/30 text-teal bg-teal/10"
+                                : "border-gold/30 text-gold bg-gold/10"
+                            )}
+                          >
+                            {order.status}
+                          </Badge>
+                    </div>
                       <Button size="icon" variant="ghost" className="h-8 w-8 text-muted-foreground hover:text-white" onClick={() => navigate(`/discover/orders/${order.id}`)}>
                           <ChevronRight size={16} />
                       </Button>
@@ -373,10 +386,10 @@ const CustomerProfile = () => {
               </div>
             )}
           </div>
-        </section>
+        </Reveal>
 
         {/* Favorite Ateliers */}
-        <section className="space-y-4">
+        <Reveal className="space-y-4">
           <h3 className="text-xs font-black text-gold uppercase tracking-[0.2em] pl-1">FAVOURITE ATELIERS</h3>
           <div className="grid grid-cols-1 gap-3">
             {favsLoading ? (
@@ -412,10 +425,10 @@ const CustomerProfile = () => {
               </div>
             )}
           </div>
-        </section>
+        </Reveal>
 
         {/* Preferences & Account settings */}
-        <section className="space-y-4">
+        <Reveal className="space-y-4">
           <h3 className="text-xs font-black text-gold uppercase tracking-[0.2em] pl-1">PREFERENCES & SETTINGS</h3>
           <div className="bg-dark-surface/50 border border-white/5 rounded-3xl overflow-hidden p-2 space-y-1">
              <Dialog open={isAddressOpen} onOpenChange={setIsAddressOpen}>
@@ -455,10 +468,26 @@ const CustomerProfile = () => {
                        <Button 
                         variant="outline" 
                         onClick={() => {
+                          if (!navigator.geolocation) {
+                            toast.error("Geolocation is not supported by your browser");
+                            return;
+                          }
                           toast.info("Syncing Location", { description: "Capturing your current coordinates..." });
-                          setNewAddress({...newAddress, lat: "10.2897", lng: "11.1673"});
+                          navigator.geolocation.getCurrentPosition(
+                            (pos) => {
+                              setNewAddress((prev) => ({
+                                ...prev,
+                                lat: String(pos.coords.latitude),
+                                lng: String(pos.coords.longitude),
+                              }));
+                              toast.success("Location captured!");
+                            },
+                            () => {
+                              toast.error("Failed to capture location. Please grant permission.");
+                            }
+                          );
                         }}
-                        className="w-full h-11 border-gold/20 text-gold text-[9px] font-black tracking-widest flex gap-2 rounded-xl"
+                        className="w-full h-11 border-teal text-teal hover:bg-teal/5 text-[9px] font-black tracking-widest flex gap-2 rounded-xl"
                        >
                           <MapPin size={12} />
                            USE CURRENT LOCATION
@@ -476,21 +505,29 @@ const CustomerProfile = () => {
                 </DialogContent>
              </Dialog>
 
-             <button className="w-full flex items-center justify-between p-4 hover:bg-white/5 rounded-2xl transition-colors text-left text-sm font-bold text-white group">
-                <span className="flex items-center gap-3"><CreditCard size={18} className="text-gold" /> Payment Methods</span>
-                <ChevronRight size={16} className="text-muted-foreground group-hover:text-gold transition-colors" />
+             <button
+                disabled
+                title="Coming soon"
+                className="w-full flex items-center justify-between p-4 rounded-2xl text-left text-sm font-bold text-white/40 cursor-not-allowed"
+             >
+                <span className="flex items-center gap-3"><CreditCard size={18} className="text-gold/40" /> Payment Methods</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground border border-white/10 rounded-full px-2 py-0.5">Coming soon</span>
              </button>
              
              <div className="p-1">
                <ChangePasswordDialog />
              </div>
              
-             <button className="w-full flex items-center justify-between p-4 hover:bg-white/5 rounded-2xl transition-colors text-left text-sm font-bold text-white group">
-                <span className="flex items-center gap-3"><Bell size={18} className="text-gold" /> Notification Preferences</span>
-                <ChevronRight size={16} className="text-muted-foreground group-hover:text-gold transition-colors" />
+             <button
+                disabled
+                title="Coming soon"
+                className="w-full flex items-center justify-between p-4 rounded-2xl text-left text-sm font-bold text-white/40 cursor-not-allowed"
+             >
+                <span className="flex items-center gap-3"><Bell size={18} className="text-gold/40" /> Notification Preferences</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground border border-white/10 rounded-full px-2 py-0.5">Coming soon</span>
              </button>
           </div>
-        </section>
+        </Reveal>
 
         {/* Log Out Button & Actions */}
         <section className="space-y-3 pt-4">

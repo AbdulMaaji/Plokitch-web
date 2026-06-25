@@ -16,6 +16,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { StatCard } from "@/components/ui/StatCard";
 import OrderTrackingMap from "@/components/Map/OrderTrackingMap";
 import { useChefData } from "@/hooks/useChefData";
 import { useGeolocation } from "@/hooks/useGeolocation";
@@ -155,11 +157,11 @@ const ChefDashboard = () => {
   const revenue = activeOrders
     .filter(o => o.status === 'completed')
     .reduce((sum, o) => sum + parseFloat(o.totalAmount), 0);
-  
-  const stats = [
-    { title: "Total Lifetime Orders", value: (myVendor?.totalOrders || 0).toString(), icon: ShoppingBag, color: "text-emerald-500" },
-    { title: "Active Orders", value: activeOrders.filter(o => o.status !== 'completed' && o.status !== 'cancelled').length.toString(), icon: ShoppingBag, color: "text-gold" },
-  ];
+
+  const todaysOrders = activeOrders.filter(
+    (o) => new Date(o.createdAt).toDateString() === new Date().toDateString()
+  ).length;
+  const pendingCount = activeOrders.filter((o) => o.status === 'pending').length;
 
   if (loading) {
     return (
@@ -297,25 +299,16 @@ const ChefDashboard = () => {
   return (
     <DashboardLayout role="chef">
       <div className="space-y-6 md:space-y-10">
-        <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-heading font-black text-white">Kitchen Orders</h1>
-            <p className="text-muted-foreground text-sm flex items-center gap-2 mt-1">
-              Your kitchen ({myVendor.businessName}) is live in {myVendor.location?.city}
-            </p>
-          </div>
-          <div className="flex gap-2">
-            {stats.map((stat) => (
-              <div key={stat.title} className="bg-dark-surface border border-gold/10 px-4 py-2 rounded-xl flex items-center gap-3">
-                <stat.icon size={16} className={stat.color} />
-                <div>
-                  <p className="text-[10px] text-muted-foreground uppercase font-black tracking-tighter">{stat.title}</p>
-                  <p className="text-sm font-bold text-white">{stat.value}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </header>
+        <PageHeader
+          title="Your Kitchen"
+          subtitle={`${myVendor.businessName} · live in ${myVendor.location?.city}`}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <StatCard index={0} label="Today's Orders" value={todaysOrders} accent="teal" icon={<ShoppingBag />} />
+          <StatCard index={1} label="Revenue (completed)" value={`₦${revenue.toLocaleString()}`} accent="gold" icon={<TrendingUp />} />
+          <StatCard index={2} label="Pending" value={pendingCount} accent="gold" icon={<AlertCircle />} />
+        </div>
 
         <Tabs defaultValue="active" className="w-full">
           <TabsList className="bg-dark-surface border border-gold/10 p-1 rounded-xl mb-6">
@@ -326,11 +319,17 @@ const ChefDashboard = () => {
 
           <TabsContent value="active" className="mt-0">
             <div className="grid grid-cols-1 gap-4">
-              {activeOrders.filter(o => o.status !== 'completed' && o.status !== 'cancelled').map((order) => (
-                <Card key={order.id} className="bg-dark-surface border-gold/10 hover:border-gold/30 transition-all group overflow-hidden">
+              {activeOrders.filter(o => o.status !== 'completed' && o.status !== 'cancelled').map((order, idx) => (
+                <motion.div
+                  key={order.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: idx * 0.08 }}
+                >
+                <Card className="card-surface bg-dark-surface hover:border-teal/40 transition-all duration-200 group overflow-hidden">
                   <div className="flex flex-col md:flex-row">
                     <div className={`w-1.5 self-stretch ${
-                      order.status === 'pending' ? 'bg-amber-500' : 'bg-gold'
+                      order.status === 'preparing' ? 'bg-gold' : order.status === 'ready' ? 'bg-white/10' : 'bg-teal'
                     }`} />
                     
                     <CardContent className="flex-1 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -365,17 +364,47 @@ const ChefDashboard = () => {
                         </div>
                         
                         <div className="flex gap-2 w-full md:w-auto">
-                          <Button 
-                            onClick={() => handleUpdateStatus(order.id, order.status)}
-                            className="flex-1 md:flex-none bg-gold hover:bg-gold-light text-background font-black h-10 px-6"
-                          >
-                            MARK {order.status === 'pending' ? 'PREPARING' : order.status === 'preparing' ? 'READY' : 'PICKED UP'}
-                          </Button>
+                          {order.status === 'pending' && (
+                            <Button
+                              variant="teal"
+                              onClick={() => handleUpdateStatus(order.id, order.status)}
+                              className="flex-1 md:flex-none font-black h-10 px-6 uppercase tracking-widest text-xs"
+                            >
+                              Confirm
+                            </Button>
+                          )}
+                          {order.status === 'confirmed' && (
+                            <Button
+                              onClick={() => handleUpdateStatus(order.id, order.status)}
+                              className="flex-1 md:flex-none bg-gold hover:bg-gold-light text-background font-black h-10 px-6 uppercase tracking-widest text-xs"
+                            >
+                              Mark Preparing
+                            </Button>
+                          )}
+                          {order.status === 'preparing' && (
+                            <Button
+                              variant="outline"
+                              onClick={() => handleUpdateStatus(order.id, order.status)}
+                              className="flex-1 md:flex-none border-white/15 text-muted-foreground hover:bg-white/5 font-black h-10 px-6 uppercase tracking-widest text-xs"
+                            >
+                              Mark Ready
+                            </Button>
+                          )}
+                          {order.status === 'ready' && (
+                            <Button
+                              variant="outline"
+                              disabled
+                              className="flex-1 md:flex-none border-white/10 text-muted-foreground/60 font-black h-10 px-6 uppercase tracking-widest text-xs"
+                            >
+                              Awaiting Rider
+                            </Button>
+                          )}
                         </div>
                       </div>
                     </CardContent>
                   </div>
                 </Card>
+                </motion.div>
               ))}
               {activeOrders.filter(o => o.status !== 'completed' && o.status !== 'cancelled').length === 0 && (
                 <div className="py-20 text-center border border-dashed border-gold/10 rounded-3xl">
@@ -397,11 +426,12 @@ const ChefDashboard = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
+              {/* TODO: wire performance score to real data (e.g. GET /api/vendors/me/analytics) */}
               <div className="flex items-center gap-4">
-                <span className="text-4xl font-black text-white">98%</span>
+                <span className="text-4xl font-black text-white">--</span>
                 <div className="flex-1 space-y-2">
                   <div className="h-1.5 bg-dark-deep rounded-full overflow-hidden">
-                    <div className="h-full bg-gold w-[98%]" />
+                    <div className="h-full bg-gold w-0" />
                   </div>
                   <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-black">Elite Kitchen Status</p>
                 </div>
@@ -421,8 +451,9 @@ const ChefDashboard = () => {
                 <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest mb-1">Current Assignment</p>
                 <h4 className="text-lg font-bold text-white">Search Rider...</h4>
               </div>
-              <Badge className="bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-4 py-1.5 font-black uppercase tracking-widest">
-                8 mins away
+              {/* TODO: wire rider ETA to real tracking data */}
+              <Badge className="bg-white/5 text-muted-foreground border border-white/10 px-4 py-1.5 font-black uppercase tracking-widest">
+                --
               </Badge>
             </div>
           </Card>
