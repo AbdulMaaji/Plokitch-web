@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChevronLeft, Mail, ShieldCheck } from "lucide-react";
+import { SectionDivider } from "@/components/ui/SectionDivider";
+import { Mail, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 
 const ForgotPassword = () => {
@@ -21,99 +21,111 @@ const ForgotPassword = () => {
       setIsLoading(false);
       setIsSent(true);
       toast.success("Recovery link sent!", {
-        description: "Please check your email for instructions."
+        description: "Please check your email for instructions.",
       });
     }, 1500);
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-dark-deep relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-gold rounded-full blur-[120px]" />
-      </div>
-
+    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="w-full max-w-md px-6 z-10"
+        transition={{ duration: 0.4 }}
+        className="w-full max-w-md"
       >
-        <Link 
-          to="/auth/login" 
-          className="inline-flex items-center gap-2 text-sm text-gold hover:text-gold-light transition-colors mb-8 group"
-        >
-          <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-          Back to Login
-        </Link>
+        <div className="card-surface rounded-lg shadow-xl p-8">
+          {/* Wordmark */}
+          <div className="text-center">
+            <Link to="/" className="font-heading text-2xl font-extrabold text-gold tracking-tight">
+              Plokitch
+            </Link>
+            <h1 className="text-lg font-semibold text-foreground mt-5">
+              {isSent ? "Check your email" : "Forgot password?"}
+            </h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              {isSent
+                ? "We've sent a password recovery link to your email."
+                : "Enter your email and we'll send you a reset link."}
+            </p>
+          </div>
 
-        <Card className="border-gold/20 bg-dark-surface/50 backdrop-blur-xl shadow-2xl">
-          <CardHeader className="space-y-1 text-center">
-            <div className="flex justify-center mb-4">
-              <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center border border-gold/20 text-gold">
-                {isSent ? <ShieldCheck size={24} /> : <Mail size={24} />}
-              </div>
-            </div>
-            <CardTitle className="text-3xl font-heading font-bold tracking-tight text-white">
-              {isSent ? "Check your mail" : "Forgot Password?"}
-            </CardTitle>
-            <CardDescription className="text-muted-foreground font-body">
-              {isSent 
-                ? "We have sent a password recovery link to your email." 
-                : "Enter your email and we'll send you a link to reset your password."}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {!isSent ? (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-sm font-medium text-foreground/90">Email Address</Label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
-                    <Input 
-                      id="email" 
-                      type="email" 
-                      placeholder="name@example.com" 
-                      required 
-                      className="pl-10 bg-dark-deep/50 border-gold/10 focus:border-gold transition-colors"
-                    />
-                  </div>
+          <SectionDivider color="gold" className="my-6" />
+
+          {!isSent ? (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.05 }}
+                className="space-y-2"
+              >
+                <Label htmlFor="email" className="text-sm font-medium text-foreground">
+                  Email Address
+                </Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="name@example.com"
+                    required
+                    className="pl-10"
+                  />
                 </div>
-                <Button 
-                  type="submit" 
-                  className="w-full bg-gold hover:bg-gold-light text-background font-semibold py-6 transition-all duration-300"
-                  disabled={isLoading}
-                >
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.1 }}
+              >
+                <Button type="submit" variant="teal" className="w-full h-11" disabled={isLoading}>
                   {isLoading ? "Sending link..." : "Send Reset Link"}
                 </Button>
-              </form>
-            ) : (
-              <div className="space-y-4">
-                <Button 
-                  onClick={() => navigate("/auth/login")}
-                  className="w-full bg-gold hover:bg-gold-light text-background font-semibold py-6 transition-all duration-300"
-                >
-                  Return to Login
-                </Button>
-                <button 
-                  onClick={() => setIsSent(false)}
-                  className="w-full text-center text-xs text-gold hover:underline"
-                >
-                  Didn't receive the email? Try again
-                </button>
+              </motion.div>
+            </form>
+          ) : (
+            <div className="space-y-4">
+              <div className="flex flex-col items-center text-center gap-3 pb-2">
+                <div className="w-12 h-12 rounded-full bg-teal/10 text-teal flex items-center justify-center">
+                  <CheckCircle2 size={24} />
+                </div>
+                <p className="text-sm text-muted-foreground max-w-xs">
+                  If an account exists for that email, you'll receive a reset link shortly.
+                </p>
               </div>
-            )}
-          </CardContent>
-          <CardFooter className="flex flex-col space-y-4 border-t border-gold/10 pt-6">
-            <div className="text-center text-sm text-muted-foreground">
-              Remember your password?{" "}
-              <Link to="/auth/login" className="text-gold font-semibold hover:underline decoration-gold/30 underline-offset-4">
-                Log in
-              </Link>
+              <Button onClick={() => navigate("/auth/login")} variant="teal" className="w-full h-11">
+                Return to Login
+              </Button>
+              <button
+                onClick={() => setIsSent(false)}
+                className="w-full text-center text-sm text-gold hover:text-gold/80 underline-offset-4 hover:underline"
+              >
+                Didn't receive the email? Try again
+              </button>
             </div>
-          </CardFooter>
-        </Card>
+          )}
+
+          <div className="mt-6 text-center text-sm text-muted-foreground">
+            Remember your password?{" "}
+            <Link
+              to="/auth/login"
+              className="text-gold hover:text-gold/80 underline-offset-4 hover:underline font-medium"
+            >
+              Sign in
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-6 text-center">
+          <Link
+            to="/auth/login"
+            className="text-sm text-gold hover:text-gold/80 underline-offset-4 hover:underline"
+          >
+            ← Back to Login
+          </Link>
+        </div>
       </motion.div>
     </div>
   );
