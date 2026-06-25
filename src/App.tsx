@@ -31,6 +31,7 @@ import Restaurants from "./pages/customer/Restaurants.tsx";
 import CustomerProfile from "./pages/customer/CustomerProfile.tsx";
 import Cart from "./pages/customer/Cart.tsx";
 import Checkout from "./pages/customer/Checkout.tsx";
+import OrderConfirmation from "./pages/customer/OrderConfirmation.tsx";
 import ProtectedRoute from "./components/ProtectedRoute.tsx";
 
 import { CartProvider } from "./context/CartContext";
@@ -101,6 +102,9 @@ const App = () => (
             <Route path="checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
             <Route path="profile" element={<ProtectedRoute><CustomerProfile /></ProtectedRoute>} />
           </Route>
+
+          {/* Payment callback landing — Paystack redirects here after checkout */}
+          <Route path="/customer/orders/:orderId" element={<ProtectedRoute><OrderConfirmation /></ProtectedRoute>} />
 
           {/* Legacy & Clean redirects back into the Discover Operating Environment */}
           <Route path="/customer/kitchens" element={<Navigate to="/customer/discover" replace />} />
