@@ -12,15 +12,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { useChefData } from "@/hooks/useChefData";
 import { useMemo } from "react";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer
-} from "recharts";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { StatCard } from "@/components/ui/StatCard";
 
 const ChefAnalytics = () => {
   const { activeOrders, loading } = useChefData();
@@ -30,8 +23,7 @@ const ChefAnalytics = () => {
       return {
         revenue: 0,
         totalOrders: 0,
-        popularItems: [],
-        revenueHistory: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] // Mock flat history
+        popularItems: [] as { name: string; orders: number; revenue: string }[],
       };
     }
 
@@ -58,99 +50,64 @@ const ChefAnalytics = () => {
       .sort((a, b) => b.orders - a.orders)
       .slice(0, 4);
 
-    // Mocking revenue history based on total revenue for visual effect
-    const base = revenue / 12;
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const revenueHistory = months.map(month => ({
-      name: month,
-      revenue: Math.round(Math.max(100, Math.random() * 5000))
-    }));
-
     return {
       revenue,
       totalOrders,
       popularItems,
-      revenueHistory
     };
   }, [activeOrders]);
-
-  const stats = [
-    { title: "Revenue", value: `₦${analytics.revenue.toLocaleString()}`, trend: "+12.5%", pos: true, icon: CircleDollarSign },
-    { title: "Total Orders", value: analytics.totalOrders.toString(), trend: "+5.2%", pos: true, icon: ShoppingBag },
-    { title: "Customer Return", value: "68%", trend: "-2.1%", pos: false, icon: Users },
-    { title: "Avg. Prep Time", value: "18m", trend: "-4m", pos: true, icon: Clock },
-  ];
 
   return (
     <DashboardLayout role="chef">
       <div className="space-y-8">
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <h1 className="text-4xl font-heading font-black text-white">Kitchen Insights</h1>
-            <p className="text-muted-foreground mt-1">Detailed performance and revenue analytics</p>
-          </div>
-          <div className="flex gap-4">
-            <Button variant="outline" className="border-gold/20 text-gold hover:bg-gold/5 font-bold uppercase tracking-widest px-6 h-12">
-              Last 30 Days
-            </Button>
-            <Button className="bg-white text-background hover:bg-gold font-bold uppercase tracking-widest px-6 h-12">
-              DOWNLOAD PDF
-            </Button>
-          </div>
-        </header>
+        <PageHeader
+          title="Analytics"
+          subtitle="Your performance"
+          action={
+            <div className="flex gap-4">
+              <Button variant="outline" className="border-gold/20 text-gold hover:bg-gold/5 font-bold uppercase tracking-widest px-6 h-12">
+                Last 30 Days
+              </Button>
+              <Button disabled title="Coming soon" className="bg-white/10 text-muted-foreground font-bold uppercase tracking-widest px-6 h-12 cursor-not-allowed">
+                DOWNLOAD PDF
+              </Button>
+            </div>
+          }
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map((stat) => (
-            <Card key={stat.title} className="bg-dark-surface border-gold/10">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-gold/5 flex items-center justify-center border border-gold/10 text-gold">
-                    <stat.icon size={20} />
-                  </div>
-                  <div className={`flex items-center gap-1 text-[10px] font-black uppercase tracking-widest ${stat.pos ? 'text-emerald-500' : 'text-red-500'}`}>
-                    {stat.pos ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
-                    {stat.trend}
-                  </div>
-                </div>
-                <p className="text-xs text-muted-foreground font-black uppercase tracking-widest mb-1">{stat.title}</p>
-                <h3 className="text-2xl font-black text-white">{stat.value}</h3>
-              </CardContent>
-            </Card>
-          ))}
+          {/* Real metrics from live order data */}
+          <StatCard index={0} label="Revenue" value={`₦${analytics.revenue.toLocaleString()}`} accent="gold" icon={<CircleDollarSign />} />
+          <StatCard index={1} label="Total Orders" value={analytics.totalOrders} accent="teal" icon={<ShoppingBag />} />
+
+          {/* TODO: replace sample KPIs with real data from GET /api/vendors/me/analytics */}
+          <div className="card-surface relative overflow-hidden p-5 pt-6">
+            <div className="absolute top-0 left-0 right-0 h-0.5 bg-gold" />
+            <div className="absolute top-4 right-4 text-muted-foreground/70 [&_svg]:size-4"><Users /></div>
+            <div className="text-2xl font-bold text-foreground leading-none">68%</div>
+            <div className="text-sm text-muted-foreground mt-1.5">Customer Return</div>
+            <p className="text-xs italic text-muted-foreground/70 mt-2">(sample data)</p>
+          </div>
+          <div className="card-surface relative overflow-hidden p-5 pt-6">
+            <div className="absolute top-0 left-0 right-0 h-0.5 bg-gold" />
+            <div className="absolute top-4 right-4 text-muted-foreground/70 [&_svg]:size-4"><Clock /></div>
+            <div className="text-2xl font-bold text-foreground leading-none">18m</div>
+            <div className="text-sm text-muted-foreground mt-1.5">Avg. Prep Time</div>
+            <p className="text-xs italic text-muted-foreground/70 mt-2">(sample data)</p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <Card className="lg:col-span-2 bg-dark-surface border-gold/10 h-80 relative overflow-hidden">
-            <CardHeader>
-              <CardTitle className="text-xl font-heading font-black text-white uppercase tracking-wider">Revenue Stream</CardTitle>
-            </CardHeader>
-            <CardContent className="h-[250px] w-full mt-4">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={analytics.revenueHistory} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#333" vertical={false} />
-                  <XAxis 
-                    dataKey="name" 
-                    stroke="#888" 
-                    fontSize={12} 
-                    tickLine={false} 
-                    axisLine={false} 
-                  />
-                  <YAxis 
-                    stroke="#888" 
-                    fontSize={12} 
-                    tickLine={false} 
-                    axisLine={false} 
-                    tickFormatter={(value) => `₦${value}`}
-                  />
-                  <Tooltip 
-                    cursor={{ fill: 'rgba(255, 215, 0, 0.05)' }}
-                    contentStyle={{ backgroundColor: '#111', borderColor: '#333', borderRadius: '8px', color: '#fff' }}
-                    itemStyle={{ color: '#FFD700', fontWeight: 'bold' }}
-                    formatter={(value) => [`₦${value}`, 'Revenue']}
-                  />
-                  <Bar dataKey="revenue" fill="#FFD700" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
+          {/* TODO: replace placeholder with a real revenue chart wired to GET /api/vendors/me/analytics */}
+          <Card className="lg:col-span-2 card-surface border border-teal h-80 relative overflow-hidden flex items-center justify-center">
+            <CardContent className="text-center px-8">
+              <div className="w-12 h-12 rounded-full bg-teal/10 text-teal flex items-center justify-center mx-auto mb-4">
+                <TrendingUp size={22} />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground">Revenue chart coming soon</h3>
+              <p className="text-sm text-muted-foreground mt-1 max-w-sm">
+                Wire to <span className="font-mono text-teal">GET /api/vendors/me/analytics</span>
+              </p>
             </CardContent>
           </Card>
 

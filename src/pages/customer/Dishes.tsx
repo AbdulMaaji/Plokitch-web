@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
 import DishDetailOverlay from "@/components/customer/DishDetailOverlay";
 import { DISH_CATEGORIES } from "@/constants/categories";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
@@ -82,14 +83,7 @@ const Dishes = () => {
     <DashboardLayout role="customer">
       <div className="space-y-10">
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-gold font-black uppercase tracking-[0.3em] text-[8px] md:text-[10px]">
-              <Flame size={14} className="fill-gold" />
-              Kitchen Catalog
-            </div>
-            <h1 className="text-3xl md:text-4xl font-heading font-black text-white">Artisan Dishes</h1>
-            <p className="text-muted-foreground text-xs md:text-sm font-body">Browse exceptional recipes from local home kitchens.</p>
-          </div>
+          <PageHeader title="Artisan Dishes" subtitle="Browse exceptional recipes from local home kitchens." />
           <div className="flex gap-2 md:gap-4">
             <div className="relative group flex-1 lg:min-w-[300px]">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-gold transition-colors" size={16} />
@@ -152,10 +146,17 @@ const Dishes = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20 animate-in fade-in duration-700">
               <AnimatePresence>
-                {filteredDishes.map((dish) => (
-                  <motion.div key={dish.id} layout exit={{ opacity: 0, scale: 0.9 }}>
+                {filteredDishes.map((dish, i) => (
+                  <motion.div
+                    key={dish.id}
+                    layout
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.3, delay: i * 0.05 }}
+                  >
                     <Card 
-                      className="bg-dark-surface border-gold/10 hover:border-gold/30 transition-all cursor-pointer group overflow-hidden rounded-[2.5rem] shadow-2xl"
+                      className="card-surface bg-dark-surface hover:border-teal hover:shadow-2xl hover:shadow-teal/10 transition-all duration-200 cursor-pointer group overflow-hidden rounded-[2.5rem]"
                       onClick={() => setSelectedDish(dish)}
                     >
                       <div className="relative h-64 overflow-hidden">
@@ -166,23 +167,41 @@ const Dishes = () => {
                             <UtensilsCrossed size={64} className="text-gold/10 group-hover:text-gold/30 transition-colors" />
                           </div>
                         )}
+                        <div className="absolute top-4 left-4">
+                          <Badge className="bg-gold text-background border-none font-black text-[10px] gap-1 px-2.5 py-1">
+                            <Star size={12} className="fill-background" />
+                            {dish.rating}
+                          </Badge>
+                        </div>
                         <div className="absolute top-4 right-4">
                           <Badge className="bg-dark-deep/80 backdrop-blur-md text-gold border-gold/20">{dish.tag}</Badge>
                         </div>
                       </div>
-                      <CardContent className="p-6">
-                        <div className="flex items-center gap-2 mb-3">
-                          <ChefHat size={14} className="text-gold" />
-                          <span className="text-xs font-bold text-muted-foreground">{dish.chef}</span>
-                        </div>
-                        <h3 className="text-2xl font-bold text-white mb-2 leading-tight">{dish.name}</h3>
-                        <div className="flex items-center justify-between">
-                          <p className="text-xl font-black text-white">₦{Number(dish.price).toLocaleString()}</p>
-                          <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-bold bg-dark-deep/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-gold/10">
-                            <Clock size={12} className="text-gold" />
-                            {dish.time}
+                      <CardContent className="p-6 space-y-4">
+                        <div>
+                          <div className="flex items-center gap-2 mb-3">
+                            <ChefHat size={14} className="text-gold" />
+                            <span className="text-xs font-bold text-muted-foreground">{dish.chef}</span>
+                          </div>
+                          <h3 className="text-2xl font-bold text-white mb-2 leading-tight">{dish.name}</h3>
+                          <div className="flex items-center justify-between">
+                            <p className="text-xl font-black text-gold">₦{Number(dish.price).toLocaleString()}</p>
+                            <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-bold bg-dark-deep/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-gold/10">
+                              <Clock size={12} className="text-gold" />
+                              {dish.time}
+                            </div>
                           </div>
                         </div>
+                        <Button
+                          variant="teal"
+                          className="w-full h-11 font-black tracking-widest uppercase text-xs rounded-xl"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedDish(dish);
+                          }}
+                        >
+                          Order Now
+                        </Button>
                       </CardContent>
                     </Card>
                   </motion.div>

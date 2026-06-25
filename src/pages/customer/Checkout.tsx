@@ -1,21 +1,18 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  MapPin,
-  ChevronLeft,
-  ShieldCheck,
-  Truck,
-  Loader2,
-  Lock,
-} from "lucide-react";
+import { MapPin, ChevronLeft, Truck, Loader2, Lock } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { useSession } from "@/lib/auth-client";
 import { useQuery } from "@tanstack/react-query";
 import { DELIVERY_ZONES } from "@/components/landing/constants";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionDivider } from "@/components/ui/SectionDivider";
+import { cn } from "@/lib/utils";
 
 const Checkout = () => {
   const navigate = useNavigate();
@@ -147,24 +144,24 @@ const Checkout = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10 bg-black/60 backdrop-blur-[3px] overflow-y-auto">
-      <div className="w-full max-w-6xl bg-dark-surface/95 border border-gold/15 rounded-[2.5rem] p-8 md:p-12 shadow-[0_0_60px_rgba(0,0,0,0.85)] text-white relative max-h-[90vh] overflow-y-auto scrollbar-thin space-y-10">
-        {/* Checkout Header */}
-        <header className="flex items-center gap-6">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="w-full max-w-6xl bg-dark-surface/95 border border-gold/15 rounded-[2.5rem] p-8 md:p-12 shadow-[0_0_60px_rgba(0,0,0,0.85)] text-white relative max-h-[90vh] overflow-y-auto scrollbar-thin space-y-8"
+      >
+        {/* Header */}
+        <div className="flex items-center gap-4">
           <Button
             variant="ghost"
             size="icon"
             onClick={() => navigate(-1)}
-            className="rounded-full border border-white/10 hover:border-gold/50 text-white"
+            className="rounded-full border border-white/10 hover:border-gold/50 text-white shrink-0"
           >
             <ChevronLeft size={24} />
           </Button>
-          <div>
-            <h1 className="text-3xl font-heading font-black text-white">Checkout</h1>
-            <p className="text-muted-foreground font-body text-xs mt-1">
-              Finalize your artisanal culinary experience.
-            </p>
-          </div>
-        </header>
+          <PageHeader title="Checkout" subtitle="Review your order" />
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2 space-y-8">
@@ -211,35 +208,47 @@ const Checkout = () => {
                 <Truck size={16} />
                 2. Delivery Zone
               </h2>
-              <Card className="bg-dark-deep/40 border-gold/10 p-6 rounded-2xl">
-                <label className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">
-                  Select your area
-                </label>
-                <select
-                  value={selectedZone}
-                  onChange={(e) => setSelectedZone(e.target.value)}
-                  className="mt-2 w-full h-12 bg-dark-deep border border-white/10 rounded-xl px-4 text-white text-sm focus:border-gold outline-none"
-                >
-                  {DELIVERY_ZONES.map((zone) => (
-                    <option key={zone.name} value={zone.name}>
-                      {zone.name} — ₦{zone.fee.toLocaleString()}
-                    </option>
-                  ))}
-                </select>
-                <p className="text-[11px] text-muted-foreground mt-3">
-                  Fixed delivery pricing by zone — no surprises at checkout.
-                </p>
-              </Card>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {DELIVERY_ZONES.map((zone) => {
+                  const active = selectedZone === zone.name;
+                  return (
+                    <button
+                      key={zone.name}
+                      type="button"
+                      onClick={() => setSelectedZone(zone.name)}
+                      className={cn(
+                        "card-surface text-left p-4 rounded-xl border transition-all duration-200 active:scale-95",
+                        active
+                          ? "border-teal text-teal ring-1 ring-teal"
+                          : "border-border hover:border-teal/40 text-white"
+                      )}
+                    >
+                      <span className="block text-sm font-semibold">{zone.name}</span>
+                      <span
+                        className={cn(
+                          "block text-xs mt-0.5 font-bold",
+                          active ? "text-teal" : "text-muted-foreground"
+                        )}
+                      >
+                        ₦{zone.fee.toLocaleString()}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="text-[11px] text-muted-foreground">
+                Fixed delivery pricing by zone — no surprises at checkout.
+              </p>
             </section>
 
             {/* Payment */}
             <section className="space-y-4">
               <h2 className="text-xs font-black text-gold uppercase tracking-[0.2em] flex items-center gap-2">
-                <ShieldCheck size={16} />
+                <Lock size={16} />
                 3. Secure Payment
               </h2>
               <Card className="bg-dark-deep/40 border-gold/10 p-6 rounded-2xl flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-teal/10 text-teal flex items-center justify-center shrink-0">
                   <Lock size={18} />
                 </div>
                 <div>
@@ -260,7 +269,7 @@ const Checkout = () => {
                   Order Summary
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-6 space-y-6">
+              <CardContent className="p-6 space-y-5">
                 <div className="space-y-3">
                   {items.map((item) => (
                     <div key={item.id} className="flex justify-between items-center text-xs">
@@ -270,23 +279,25 @@ const Checkout = () => {
                           {item.name}
                         </span>
                       </div>
-                      <span className="text-white/80 font-bold">{item.price}</span>
+                      <span className="text-gold font-bold">{item.price}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="pt-4 border-t border-white/5 space-y-3">
+                <SectionDivider color="gold" />
+
+                <div className="space-y-3">
                   <div className="flex justify-between text-xs">
                     <span className="text-muted-foreground font-bold uppercase tracking-widest text-[10px]">
                       Subtotal
                     </span>
-                    <span className="text-white/80 font-bold">{fmt(subtotal)}</span>
+                    <span className="text-gold font-bold">{fmt(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-xs">
-                    <span className="text-muted-foreground font-bold uppercase tracking-widest text-[10px]">
+                    <span className="text-teal font-bold uppercase tracking-widest text-[10px]">
                       Delivery ({selectedZone})
                     </span>
-                    <span className="text-white/80 font-bold">{fmt(deliveryFee)}</span>
+                    <span className="text-teal font-bold">{fmt(deliveryFee)}</span>
                   </div>
                   <div className="flex justify-between text-[10px] text-muted-foreground font-bold uppercase tracking-widest">
                     <span>Estimated Arrival</span>
@@ -294,11 +305,13 @@ const Checkout = () => {
                   </div>
                 </div>
 
-                <div className="flex justify-between items-end pt-3 border-t border-white/5">
+                <SectionDivider color="gold" />
+
+                <div className="flex justify-between items-end">
                   <span className="text-muted-foreground font-black text-[9px] uppercase tracking-widest">
                     Grand total
                   </span>
-                  <span className="text-2xl font-black text-gold font-heading leading-none">
+                  <span className="text-3xl font-black text-gold font-heading leading-none">
                     {fmt(grandTotal)}
                   </span>
                 </div>
@@ -310,9 +323,10 @@ const Checkout = () => {
                 )}
 
                 <Button
+                  variant="teal"
                   onClick={handlePlaceOrder}
                   disabled={isProcessing || items.length === 0 || !savedAddress || loading}
-                  className="w-full h-13 bg-gold hover:bg-gold-light text-background font-black rounded-xl shadow-xl shadow-gold/20 text-xs tracking-widest uppercase gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full h-13 font-black rounded-xl shadow-xl shadow-teal/20 text-xs tracking-widest uppercase gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isProcessing ? (
                     <>
@@ -332,14 +346,14 @@ const Checkout = () => {
                 </Button>
 
                 <p className="text-[8px] text-muted-foreground text-center flex items-center justify-center gap-1.5">
-                  <Lock size={12} className="text-emerald-500" />
+                  <Lock size={12} className="text-teal" />
                   Secured by Paystack · Your card details never touch our servers
                 </p>
               </CardContent>
             </Card>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

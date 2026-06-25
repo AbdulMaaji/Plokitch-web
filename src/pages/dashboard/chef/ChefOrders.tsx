@@ -31,8 +31,11 @@ import {
 } from "@/components/ui/dialog";
 
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { cn } from "@/lib/utils";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
@@ -100,15 +103,19 @@ const ChefOrders = () => {
 
   const getStatusBadge = (status: string) => {
     const s = status.toLowerCase();
+    const teal = "bg-teal/10 text-teal border-teal/30 font-black tracking-widest uppercase text-[10px]";
+    const gold = "bg-gold/10 text-gold border-gold/20 font-black tracking-widest uppercase text-[10px]";
+    const red = "bg-red-500/10 text-red-500 border-red-500/20 font-black tracking-widest uppercase text-[10px]";
     switch (s) {
-      case 'pending': return <Badge className="bg-amber-500/10 text-amber-500 border-amber-500/20 font-black tracking-widest uppercase text-[10px]">Pending</Badge>;
-      case 'confirmed': return <Badge className="bg-blue-500/10 text-blue-500 border-blue-500/20 font-black tracking-widest uppercase text-[10px]">Confirmed</Badge>;
-      case 'preparing': return <Badge className="bg-purple-500/10 text-purple-500 border-purple-500/20 font-black tracking-widest uppercase text-[10px]">Preparing</Badge>;
-      case 'ready': return <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20 font-black tracking-widest uppercase text-[10px]">Ready</Badge>;
+      case 'pending': return <Badge className={gold}>Pending</Badge>;
+      case 'confirmed': return <Badge className={gold}>Confirmed</Badge>;
+      case 'preparing': return <Badge className={gold}>Preparing</Badge>;
+      case 'ready': return <Badge className={gold}>Ready</Badge>;
       case 'picking':
-      case 'delivering': return <Badge className="bg-gold/10 text-gold border-gold/20 font-black tracking-widest uppercase text-[10px]">Out for Delivery</Badge>;
-      case 'completed': return <Badge className="bg-white/5 text-white/40 border-white/10 font-black tracking-widest uppercase text-[10px]">Completed</Badge>;
-      case 'cancelled': return <Badge className="bg-red-500/10 text-red-500 border-red-500/20 font-black tracking-widest uppercase text-[10px]">Cancelled</Badge>;
+      case 'delivering': return <Badge className={gold}>Out for Delivery</Badge>;
+      case 'completed':
+      case 'delivered': return <Badge className={teal}>Completed</Badge>;
+      case 'cancelled': return <Badge className={red}>Cancelled</Badge>;
       default: return <Badge className="bg-white/10 text-white font-black tracking-widest uppercase text-[10px]">{status}</Badge>;
     }
   };
@@ -116,22 +123,27 @@ const ChefOrders = () => {
   return (
     <DashboardLayout role="chef">
       <div className="space-y-8">
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <h1 className="text-4xl font-heading font-black text-white">Kitchen Orders</h1>
-            <p className="text-muted-foreground mt-1">Accept, manage, and complete your active orders</p>
-          </div>
-          <div className="flex gap-4">
-            <Button variant="outline" className="border-gold/20 text-gold hover:bg-gold/5 font-black tracking-widest px-6 h-12" onClick={fetchOrders}>
-              REFRESH
-            </Button>
-            <Button className="bg-gold hover:bg-gold-light text-background font-black tracking-widest px-8 h-12">
-              <Download size={18} className="mr-2" />
-              EXPORT
-            </Button>
-          </div>
-        </header>
+        <PageHeader
+          title="Order History"
+          subtitle="All orders"
+          action={
+            <div className="flex gap-4">
+              <Button variant="outline" className="border-gold/20 text-gold hover:bg-gold/5 font-black tracking-widest px-6 h-12" onClick={fetchOrders}>
+                REFRESH
+              </Button>
+              <Button disabled title="Coming soon" className="bg-gold/40 text-background/60 font-black tracking-widest px-8 h-12 cursor-not-allowed">
+                <Download size={18} className="mr-2" />
+                EXPORT
+              </Button>
+            </div>
+          }
+        />
 
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+        >
         <Card className="bg-dark-surface border-gold/10 overflow-hidden rounded-[2rem] shadow-2xl">
           <CardHeader className="border-b border-gold/5 pb-6">
             <div className="flex flex-col md:flex-row md:items-center gap-4">
@@ -145,7 +157,7 @@ const ChefOrders = () => {
                 />
               </div>
               <div className="flex gap-4">
-                <Button variant="outline" className="h-12 border-gold/20 text-gold hover:bg-gold/5 rounded-xl px-6">
+                <Button disabled title="Coming soon" className="h-12 bg-transparent border border-gold/10 text-muted-foreground rounded-xl px-6 cursor-not-allowed">
                   <Filter size={18} className="mr-2" />
                   Filter
                 </Button>
@@ -155,7 +167,7 @@ const ChefOrders = () => {
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <Table>
-                <TableHeader className="bg-dark-deep/50 border-b border-gold/5">
+                <TableHeader className="bg-navy border-b border-gold/5">
                   <TableRow className="border-gold/5 hover:bg-transparent">
                     <TableHead className="text-gold font-black uppercase tracking-widest py-6 px-8 text-[10px]">Order ID</TableHead>
                     <TableHead className="text-gold font-black uppercase tracking-widest py-6 text-[10px]">Customer</TableHead>
@@ -172,8 +184,8 @@ const ChefOrders = () => {
                         <TableCell colSpan={6} className="py-8 animate-pulse text-center text-white/20">Loading internal data...</TableCell>
                       </TableRow>
                     ))
-                  ) : filteredOrders.length > 0 ? filteredOrders.map((order) => (
-                    <TableRow key={order.id} className="border-gold/5 hover:bg-gold/5 transition-all">
+                  ) : filteredOrders.length > 0 ? filteredOrders.map((order, idx) => (
+                    <TableRow key={order.id} className={cn("border-gold/5 transition-all hover:bg-teal/5", idx % 2 === 1 ? "bg-card/40" : "bg-transparent")}>
                       <TableCell className="font-bold text-white py-8 px-8">
                         #{order.id.slice(0, 8).toUpperCase()}
                       </TableCell>
@@ -235,6 +247,7 @@ const ChefOrders = () => {
             </div>
           </CardContent>
         </Card>
+        </motion.div>
       </div>
 
       {/* Order Detail Modal */}

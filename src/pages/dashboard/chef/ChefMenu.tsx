@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 import { useChefData } from "@/hooks/useChefData";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Plus, Search, Edit2, Trash2, SlidersHorizontal, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -246,10 +248,10 @@ const ChefMenu = () => {
       <div className="space-y-8">
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-2">
           <div className="flex items-center justify-between gap-6 w-full">
-            <div>
-              <h1 className="text-4xl font-heading font-black text-white">Culinary Catalog</h1>
-              <p className="text-muted-foreground mt-1 text-sm">Manage your signature offerings and inventory</p>
-            </div>
+            <PageHeader
+              title="Menu Management"
+              subtitle={`${menuItems.length} ${menuItems.length === 1 ? "item" : "items"} in your catalog`}
+            />
             <div className="flex items-center gap-4 bg-dark-surface/50 p-4 rounded-2xl border border-gold/10 backdrop-blur-md">
               <div className="text-right">
                 <p className="text-[10px] font-black text-gold uppercase tracking-widest">Priority Listing</p>
@@ -282,7 +284,7 @@ const ChefMenu = () => {
           </div>
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
-              <Button onClick={resetForm} className="bg-gold hover:bg-gold-light text-background font-black tracking-widest px-8 h-12 shadow-lg shadow-gold/20">
+              <Button onClick={resetForm} variant="teal" className="font-black tracking-widest px-8 h-12 shadow-lg shadow-teal/20">
                 <Plus size={18} className="mr-2" />
                 CREATE NEW DISH
               </Button>
@@ -421,13 +423,19 @@ const ChefMenu = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredItems.map((item) => (
-            <Card key={item.id} className="bg-dark-surface border-gold/10 hover:border-gold/30 transition-all group overflow-hidden rounded-[2rem] shadow-2xl relative">
+          {filteredItems.map((item, idx) => (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: idx * 0.05 }}
+            >
+            <Card className="card-surface bg-dark-surface hover:border-teal/40 transition-all duration-200 group overflow-hidden rounded-[2rem] shadow-2xl relative">
               <div className="h-48 bg-dark-deep relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent z-10" />
                 <div className="absolute top-4 right-4 z-20">
-                  <Badge className={`uppercase text-[10px] font-black tracking-widest px-3 py-1 border-none shadow-xl ${item.isAvailable ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'}`}>
-                    {item.isAvailable ? 'LIVE' : 'HIDDEN'}
+                  <Badge className={`uppercase text-[10px] font-black tracking-widest px-3 py-1 border-none shadow-xl ${item.isAvailable ? 'bg-teal text-teal-foreground' : 'bg-white/10 text-muted-foreground'}`}>
+                    {item.isAvailable ? 'AVAILABLE' : 'HIDDEN'}
                   </Badge>
                 </div>
                 {item.imageUrl ? (
@@ -444,13 +452,13 @@ const ChefMenu = () => {
                     <h3 className="text-2xl font-bold text-white group-hover:text-gold transition-colors leading-tight">{item.name}</h3>
                     <p className="text-[10px] text-gold/60 uppercase tracking-[0.3em] font-black mt-2">{item.category}</p>
                   </div>
-                  <p className="text-xl font-black text-white">₦{Number(item.price).toLocaleString()}</p>
+                  <p className="text-xl font-black text-gold">₦{Number(item.price).toLocaleString()}</p>
                 </div>
 
                 <div className="flex items-center justify-between border-t border-gold/5 pt-6 mt-2">
                   <div className="space-y-1">
                     <p className="text-[9px] text-muted-foreground uppercase font-black tracking-widest">Pricing</p>
-                    <p className="text-sm font-bold text-emerald-500">
+                    <p className="text-sm font-bold text-gold">
                       ₦{Number(item.price).toLocaleString()}
                     </p>
                   </div>
@@ -475,13 +483,14 @@ const ChefMenu = () => {
                       <Switch 
                         checked={item.isAvailable} 
                         onCheckedChange={() => toggleStatus(item.id, item.isAvailable)}
-                        className="data-[state=checked]:bg-gold" 
+                        className="data-[state=checked]:bg-teal" 
                       />
                     </div>
                   </div>
                 </div>
               </CardContent>
             </Card>
+            </motion.div>
           ))}
         </div>
 
