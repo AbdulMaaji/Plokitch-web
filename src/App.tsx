@@ -34,6 +34,10 @@ import CustomerProfile from "./pages/customer/CustomerProfile.tsx";
 import Cart from "./pages/customer/Cart.tsx";
 import Checkout from "./pages/customer/Checkout.tsx";
 import OrderConfirmation from "./pages/customer/OrderConfirmation.tsx";
+import FleetOverview from "./pages/dashboard/fleet/FleetOverview.tsx";
+import FleetRiders from "./pages/dashboard/fleet/FleetRiders.tsx";
+import FleetDeliveries from "./pages/dashboard/fleet/FleetDeliveries.tsx";
+import FleetSettings from "./pages/dashboard/fleet/FleetSettings.tsx";
 import ProtectedRoute from "./components/ProtectedRoute.tsx";
 
 import { CartProvider } from "./context/CartContext";
@@ -83,6 +87,12 @@ const App = () => (
           <Route path="/rider/orders" element={<ProtectedRoute requiredRole="rider"><DashboardOrders /></ProtectedRoute>} />
           <Route path="/rider/analytics" element={<ProtectedRoute requiredRole="rider"><DashboardAnalytics /></ProtectedRoute>} />
           <Route path="/rider/settings" element={<ProtectedRoute requiredRole="rider"><DashboardSettings /></ProtectedRoute>} />
+
+          {/* Fleet (delivery company) Routes */}
+          <Route path="/fleet" element={<ProtectedRoute requiredRole="company_rider"><FleetOverview /></ProtectedRoute>} />
+          <Route path="/fleet/riders" element={<ProtectedRoute requiredRole="company_rider"><FleetRiders /></ProtectedRoute>} />
+          <Route path="/fleet/deliveries" element={<ProtectedRoute requiredRole="company_rider"><FleetDeliveries /></ProtectedRoute>} />
+          <Route path="/fleet/settings" element={<ProtectedRoute requiredRole="company_rider"><FleetSettings /></ProtectedRoute>} />
 
           {/* Admin Routes */}
           <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><DashboardHome /></ProtectedRoute>} />
