@@ -11,7 +11,6 @@ import {
   Save,
   Camera,
   Locate, 
-  Map as MapIcon, 
   Globe, 
   Loader2 
 } from "lucide-react";
@@ -25,7 +24,6 @@ import { useGeolocation } from "@/hooks/useGeolocation";
 import { useChefData } from "@/hooks/useChefData";
 import { uploadImage } from "@/lib/upload";
 import { ChangePasswordDialog } from "@/components/auth/ChangePasswordDialog";
-import OrderTrackingMap from "@/components/Map/OrderTrackingMap";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
@@ -373,24 +371,32 @@ const ChefSettings = () => {
                               <Locate size={14} />
                               USE CURRENT LOCATION
                            </Button>
-                           <Button variant="ghost" className="h-12 text-muted-foreground text-[10px] font-black tracking-widest">RESET MAP</Button>
+                           <Button variant="ghost" className="h-12 text-muted-foreground text-[10px] font-black tracking-widest">RESET</Button>
                         </div>
                       </div>
 
                       <div className="w-full md:w-80 space-y-4">
-                         <div className="aspect-square rounded-2xl bg-dark-deep border border-gold/10 relative overflow-hidden group">
-                            <OrderTrackingMap 
-                              kitchenLocation={
-                                vendorForm.location?.lat && vendorForm.location?.lng
-                                  ? { lat: vendorForm.location.lat, lng: vendorForm.location.lng }
-                                  : null
-                              }
-                              showLabels={true}
-                              showRoute={false}
-                              className="w-full h-full min-h-0"
-                            />
+                         <div className="aspect-square rounded-2xl bg-dark-deep border border-gold/10 relative overflow-hidden flex flex-col items-center justify-center text-center p-6 gap-3">
+                            <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold">
+                              <MapPin size={26} className="stroke-[1.5]" />
+                            </div>
+                            {vendorForm.location?.lat && vendorForm.location?.lng ? (
+                              <>
+                                <p className="text-[10px] font-black text-teal uppercase tracking-widest">Location Pinned</p>
+                                <p className="text-xs text-muted-foreground font-medium leading-relaxed">
+                                  Your kitchen coordinates are saved. Riders are routed to you automatically.
+                                </p>
+                              </>
+                            ) : (
+                              <>
+                                <p className="text-[10px] font-black text-gold/60 uppercase tracking-widest">No Location Yet</p>
+                                <p className="text-xs text-muted-foreground font-medium leading-relaxed">
+                                  Tap “Use Current Location” to capture your kitchen’s GPS coordinates.
+                                </p>
+                              </>
+                            )}
                          </div>
-                         <p className="text-[10px] text-muted-foreground text-center font-medium">Pin your kitchen to the map to help riders find you faster.</p>
+                         <p className="text-[10px] text-muted-foreground text-center font-medium">Your saved coordinates help riders find you faster.</p>
                       </div>
                     </div>
 

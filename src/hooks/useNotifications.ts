@@ -1,5 +1,7 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useSession } from "@/lib/auth-client";
+import { supabase } from "@/lib/supabase";
+import { toast } from "sonner";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
@@ -10,9 +12,24 @@ export interface Notification {
   message: string;
   type: string;
   isRead: boolean;
-  entityType?: string;
-  entityId?: string;
+  orderId?: string | null;
+  data?: Record<string, unknown> | null;
   createdAt: string;
+}
+
+// Backend rows use `body`/`readAt`; the UI uses `message`/`isRead`.
+function mapRow(row: any): Notification {
+  return {
+    id: row.id,
+    userId: row.userId ?? row.user_id,
+    title: row.title,
+    message: row.body ?? row.message ?? "",
+    type: row.type,
+    isRead: !!(row.readAt ?? row.read_at),
+    orderId: row.orderId ?? row.order_id ?? null,
+    data: row.data ?? null,
+    createdAt: row.createdAt ?? row.created_at,
+  };
 }
 
 export const useNotifications = () => {
@@ -20,115 +37,89 @@ export const useNotifications = () => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
-  const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  const userId = session?.user?.id;
+  const token = session?.session?.token;
 
   const fetchNotifications = useCallback(async () => {
-    if (!session?.session?.token) return;
-
+    if (!token) return;
     try {
-      const headers = {
-        Authorization: `Bearer ${session.session.token}`,
-      };
-
-      // Fetch notifications list
-      const listRes = await fetch(`${API_URL}/api/notifications?limit=50`, { headers });
-      if (listRes.ok) {
-        const listData = await listRes.json();
-        if (listData.success) {
-          setNotifications(listData.data);
-        }
-      }
-
-      // Fetch unread count
-      const countRes = await fetch(`${API_URL}/api/notifications/unread-count`, { headers });
-      if (countRes.ok) {
-        const countData = await countRes.json();
-        if (countData.success) {
-          setUnreadCount(countData.data.count);
+      const res = await fetch(`${API_URL}/api/notifications?limit=50`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success) {
+          setNotifications((json.data as any[]).map(mapRow));
+          if (typeof json.unreadCount === "number") setUnreadCount(json.unreadCount);
         }
       }
     } catch (error) {
-      // Quietly ignore typical local fetch errors in dev
-      if (error instanceof TypeError && error.message === "Failed to fetch") {
-        return;
-      }
+      if (error instanceof TypeError && error.message === "Failed to fetch") return;
       console.error("Error fetching notifications:", error);
     }
-  }, [session?.session?.token]);
+  }, [token]);
 
   const markAsRead = async (id: string) => {
-    if (!session?.session?.token) return;
-
+    if (!token) return;
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
+    setUnreadCount((prev) => Math.max(0, prev - 1));
     try {
-      const res = await fetch(`${API_URL}/api/notifications/${id}/read`, {
+      await fetch(`${API_URL}/api/notifications/${id}/read`, {
         method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${session.session.token}`,
-          "Content-Type": "application/json",
-        },
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       });
-
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success) {
-          // Update local state instantly
-          setNotifications((prev) =>
-            prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
-          );
-          setUnreadCount((prev) => Math.max(0, prev - 1));
-        }
-      }
     } catch (error) {
       console.error("Error marking notification as read:", error);
     }
   };
 
   const markAllAsRead = async () => {
-    if (!session?.session?.token) return;
-
+    if (!token) return;
+    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    setUnreadCount(0);
     try {
-      const res = await fetch(`${API_URL}/api/notifications/read-all`, {
+      await fetch(`${API_URL}/api/notifications/read-all`, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${session.session.token}`,
-          "Content-Type": "application/json",
-        },
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       });
-
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success) {
-          // Update local state instantly
-          setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
-          setUnreadCount(0);
-        }
-      }
     } catch (error) {
       console.error("Error marking all notifications as read:", error);
     }
   };
 
+  // Initial load
   useEffect(() => {
-    if (!session?.session?.token) {
+    if (!token) {
       setNotifications([]);
       setUnreadCount(0);
       return;
     }
-
     setLoading(true);
     fetchNotifications().finally(() => setLoading(false));
+  }, [token, fetchNotifications]);
 
-    // Poll every 30 seconds
-    pollIntervalRef.current = setInterval(() => {
-      fetchNotifications();
-    }, 30000);
+  // Realtime: subscribe to this user's channel and react to pushed rows.
+  useEffect(() => {
+    if (!userId) return;
+
+    const channel = supabase.channel(`user:${userId}`);
+    channel
+      .on("broadcast", { event: "notification" }, (payload) => {
+        const incoming = mapRow(payload.payload);
+        setNotifications((prev) => {
+          if (prev.some((n) => n.id === incoming.id)) return prev;
+          return [incoming, ...prev].slice(0, 50);
+        });
+        if (!incoming.isRead) setUnreadCount((prev) => prev + 1);
+        toast(incoming.title, { description: incoming.message });
+      })
+      .subscribe();
 
     return () => {
-      if (pollIntervalRef.current) {
-        clearInterval(pollIntervalRef.current);
-      }
+      channel.unsubscribe();
     };
-  }, [session?.session?.token, fetchNotifications]);
+  }, [userId]);
 
   return {
     notifications,

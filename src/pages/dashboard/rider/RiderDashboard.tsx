@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/PageHeader";
 import OrderTrackingMap from "@/components/Map/OrderTrackingMap";
 import { useGeolocation } from "@/hooks/useGeolocation";
+import { useConnectionStatus } from "@/hooks/useConnectionStatus";
 import { useBroadcastLocation } from "@/hooks/useRealtimeLocation";
 import { useOrderLocation, GOMBE_CENTER } from "@/hooks/useOrderLocation";
 import type { LatLng } from "@/components/Map/OrderTrackingMap";
@@ -163,6 +164,51 @@ const RiderDashboard = () => {
     }
   });
 
+  // Targeted offers reserved for this rider (5-min window).
+  const { data: myOffers } = useQuery({
+    queryKey: ["my-offers"],
+    queryFn: async () => {
+      if (!session?.session?.token) return [];
+      try {
+        const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/orders/offers/me`, {
+          headers: { "Authorization": `Bearer ${session.session.token}` },
+        });
+        const json = await res.json();
+        return json.data || [];
+      } catch {
+        return [];
+      }
+    },
+    refetchInterval: 5000,
+  });
+
+  const respondToOffer = useMutation({
+    mutationFn: async ({ orderId, action }: { orderId: string; action: "accept" | "decline" }) => {
+      if (!session?.session?.token) throw new Error("Not authenticated");
+      const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/orders/${orderId}/offer/${action}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${session.session.token}`,
+        },
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Failed to respond to offer");
+      return { ...json.data, action };
+    },
+    onSuccess: (data) => {
+      if (data.action === "accept") {
+        toast.success("Offer accepted! Head to the kitchen.");
+        queryClient.invalidateQueries({ queryKey: ["my-orders"] });
+      } else {
+        toast("Offer declined.");
+      }
+      queryClient.invalidateQueries({ queryKey: ["my-offers"] });
+      queryClient.invalidateQueries({ queryKey: ["available-orders"] });
+    },
+    onError: (err: any) => toast.error(err.message),
+  });
+
   // Mutation to broadcast status updates (picking -> delivering -> completed)
   const updateStatus = useMutation({
     mutationFn: async ({ orderId, status }: { orderId: string, status: string }) => {
@@ -227,16 +273,60 @@ const RiderDashboard = () => {
     autoStart: true,
   });
 
+  // Real-time mobile connection detection.
+  const { isConnected } = useConnectionStatus();
+
   // Online status is the backend availability flag — not the local GPS state.
-  const isOnline = profile?.isAvailable ?? false;
+  const isAvailable = profile?.isAvailable ?? false;
+  // A rider is only truly online when they're available AND the device has a
+  // live connection. Losing connection instantly reflects as "offline".
+  const isOnline = isAvailable && isConnected;
 
   const toggleOnline = () => {
-    const next = !isOnline;
+    const next = !isAvailable;
     setAvailability.mutate(next);
     // Keep GPS broadcasting in sync with the online state.
     if (next) startTracking();
     else stopTracking();
   };
+
+  // Heartbeat: while available + connected, ping the server every 20s so it can
+  // detect a dropped connection by staleness (and stamp our last location).
+  useEffect(() => {
+    if (!isAvailable || !isConnected || !session?.session?.token) return;
+
+    const sendHeartbeat = () => {
+      fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/riders/me/heartbeat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${session.session.token}`,
+        },
+        body: JSON.stringify(
+          lat !== null && lng !== null ? { currentLocation: { lat, lng } } : {}
+        ),
+      }).catch(() => {
+        /* network blip — the server staleness window will handle it */
+      });
+    };
+
+    sendHeartbeat();
+    const interval = setInterval(sendHeartbeat, 20000);
+    return () => clearInterval(interval);
+  }, [isAvailable, isConnected, session?.session?.token, lat, lng]);
+
+  // When the connection drops while available, stop GPS broadcasting; resume on
+  // reconnect. The server marks the rider stale automatically in the meantime.
+  useEffect(() => {
+    if (!isAvailable) return;
+    if (isConnected) {
+      if (!isTracking) startTracking();
+    } else {
+      toast.error("Connection lost — you're offline until it returns.");
+      stopTracking();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isConnected, isAvailable]);
 
   // Broadcast position to customers
   const { broadcastPosition } = useBroadcastLocation({
@@ -277,10 +367,16 @@ const RiderDashboard = () => {
         <div className="absolute top-4 left-3 right-3 z-20 flex flex-wrap justify-between gap-2">
           <div className="flex flex-col gap-2 min-w-0 shrink">
             {/* GPS Status Indicator */}
-            <Badge className={`w-fit ${isTracking ? 'bg-teal/10 text-teal border-teal/30' : error ? 'bg-red-500/10 text-red-500 border-red-500/20' : 'bg-white/5 text-muted-foreground border-white/10'} border backdrop-blur-md px-3 py-1 font-black tracking-widest uppercase text-[10px] flex items-center gap-2`}>
-              {isTracking ? <Wifi size={12} /> : <WifiOff size={12} />}
-              {isTracking ? "GPS Active" : error ? "GPS Error" : "GPS Off"}
-            </Badge>
+            <div className="flex flex-wrap gap-2">
+              <Badge className={`w-fit ${isTracking ? 'bg-teal/10 text-teal border-teal/30' : error ? 'bg-red-500/10 text-red-500 border-red-500/20' : 'bg-white/5 text-muted-foreground border-white/10'} border backdrop-blur-md px-3 py-1 font-black tracking-widest uppercase text-[10px] flex items-center gap-2`}>
+                {isTracking ? <Wifi size={12} /> : <WifiOff size={12} />}
+                {isTracking ? "GPS Active" : error ? "GPS Error" : "GPS Off"}
+              </Badge>
+              <Badge className={`w-fit ${isConnected ? 'bg-teal/10 text-teal border-teal/30' : 'bg-red-500/10 text-red-500 border-red-500/20'} border backdrop-blur-md px-3 py-1 font-black tracking-widest uppercase text-[10px] flex items-center gap-2`}>
+                {isConnected ? <Wifi size={12} /> : <WifiOff size={12} />}
+                {isConnected ? "Connected" : "No Connection"}
+              </Badge>
+            </div>
 
             {error && (
               <div className="bg-red-500/10 backdrop-blur-md border border-red-500/20 rounded-xl px-3 py-2 max-w-xs">
@@ -370,6 +466,54 @@ const RiderDashboard = () => {
             </Button>
           </div>
         </div>
+
+        {/* Targeted Offers — reserved for this rider for 5 minutes */}
+        <AnimatePresence>
+          {myOffers && myOffers.length > 0 && !activeOrder && (
+            <motion.div
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              className="absolute top-28 left-1/2 -translate-x-1/2 z-30 w-[min(92%,420px)] space-y-3"
+            >
+              {myOffers.map((offer: any) => (
+                <Card
+                  key={offer.id}
+                  className="bg-dark-surface/95 backdrop-blur-xl border-2 border-teal shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-3xl overflow-hidden"
+                >
+                  <CardContent className="p-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <Badge className="bg-teal/15 text-teal border border-teal/30 px-3 py-1 text-[10px] font-black uppercase tracking-widest">
+                        Delivery Offer
+                      </Badge>
+                      <span className="text-gold font-black">₦{Number(offer.deliveryFee ?? 0).toLocaleString()}</span>
+                    </div>
+                    <h4 className="text-base font-black text-white">{offer.vendor?.businessName || "Ready Order"}</h4>
+                    <p className="text-[11px] text-muted-foreground mb-4">Reserved for you — respond within 5 minutes.</p>
+                    <div className="flex gap-2">
+                      <Button
+                        variant="teal"
+                        disabled={respondToOffer.isPending}
+                        onClick={() => respondToOffer.mutate({ orderId: offer.id, action: "accept" })}
+                        className="flex-1 h-10 font-black text-xs uppercase tracking-widest rounded-xl"
+                      >
+                        Accept
+                      </Button>
+                      <Button
+                        variant="outline"
+                        disabled={respondToOffer.isPending}
+                        onClick={() => respondToOffer.mutate({ orderId: offer.id, action: "decline" })}
+                        className="flex-1 h-10 border-white/15 text-muted-foreground hover:bg-white/5 font-black text-xs uppercase tracking-widest rounded-xl"
+                      >
+                        Decline
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Bottom Status Card */}
         <div className="absolute bottom-6 left-6 right-6 z-20 flex flex-col md:flex-row gap-6 items-end">
