@@ -194,11 +194,49 @@ const RiderDashboard = () => {
     }
   });
 
+  // Mutation to toggle the rider's online (availability) status on the backend.
+  // This is the source of truth the admin dashboard reads from (rider_profile.is_available).
+  const setAvailability = useMutation({
+    mutationFn: async (isAvailable: boolean) => {
+      if (!session?.session?.token) throw new Error("Not authenticated");
+      const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/riders/me`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${session.session.token}`
+        },
+        body: JSON.stringify({ isAvailable }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Failed to update status");
+      return json.data;
+    },
+    onSuccess: (data) => {
+      queryClient.setQueryData(["rider-profile"], data);
+      queryClient.invalidateQueries({ queryKey: ["rider-profile"] });
+      toast.success(data.isAvailable ? "You're online — ready for orders." : "You're offline.");
+    },
+    onError: (err: any) => {
+      toast.error(err.message);
+    }
+  });
+
   // Live GPS tracking
   const { lat, lng, heading, speed, error, isTracking, startTracking, stopTracking } = useGeolocation({
     enableHighAccuracy: true,
     autoStart: true,
   });
+
+  // Online status is the backend availability flag — not the local GPS state.
+  const isOnline = profile?.isAvailable ?? false;
+
+  const toggleOnline = () => {
+    const next = !isOnline;
+    setAvailability.mutate(next);
+    // Keep GPS broadcasting in sync with the online state.
+    if (next) startTracking();
+    else stopTracking();
+  };
 
   // Broadcast position to customers
   const { broadcastPosition } = useBroadcastLocation({
@@ -340,21 +378,22 @@ const RiderDashboard = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className={`w-2 h-2 rounded-full ${isTracking ? 'bg-teal animate-pulse' : 'bg-muted-foreground/40'}`} />
+                  <div className={`w-2 h-2 rounded-full ${isOnline ? 'bg-teal animate-pulse' : 'bg-muted-foreground/40'}`} />
                   <span className="text-xs font-black text-white uppercase tracking-widest">
-                    Rider Status: {isTracking ? "Online" : "Offline"}
+                    Rider Status: {isOnline ? "Online" : "Offline"}
                   </span>
                 </div>
                 <Button 
                   variant="ghost" 
-                  onClick={isTracking ? stopTracking : startTracking}
+                  onClick={toggleOnline}
+                  disabled={setAvailability.isPending}
                   className={`h-8 px-4 text-xs font-bold rounded-full ${
-                    isTracking 
+                    isOnline 
                       ? 'text-red-400 hover:text-red-300 hover:bg-red-500/10' 
                       : 'text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10'
                   }`}
                 >
-                  {isTracking ? "Go Offline" : "Go Online"}
+                  {setAvailability.isPending ? "Updating…" : isOnline ? "Go Offline" : "Go Online"}
                 </Button>
               </div>
 
