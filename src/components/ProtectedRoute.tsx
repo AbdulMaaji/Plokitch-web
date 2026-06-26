@@ -3,7 +3,7 @@ import { useSession } from "@/lib/auth-client";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
-  requiredRole?: "chef" | "rider" | "admin" | "customer";
+  requiredRole?: "chef" | "rider" | "admin" | "customer" | "company_rider";
 }
 
 /**

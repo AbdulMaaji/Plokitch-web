@@ -47,6 +47,8 @@ const Login = () => {
         navigate("/chef");
       } else if (role === "rider") {
         navigate("/rider");
+      } else if (role === "company_rider") {
+        navigate("/fleet");
       } else {
         navigate("/customer");
       }
