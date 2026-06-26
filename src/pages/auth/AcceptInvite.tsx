@@ -1,17 +1,21 @@
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { PasswordInput } from "@/components/ui/password-input";
-import { Label } from "@/components/ui/label";
-import { SectionDivider } from "@/components/ui/SectionDivider";
-import { User, AlertTriangle, ArrowRight, ShieldCheck } from "lucide-react";
+import { User, AlertTriangle, ArrowRight, ShieldCheck, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 
 import { authClient, useSession } from "@/lib/auth-client";
 
 const baseURL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+
+// Brand palette (light theme — mirrors the public landing / join pages).
+const NAVY = "#0D1B2A";
+const TEAL = "#1B6B72";
+const GOLD = "#B8962E";
+
+const labelCls = "block text-[13px] font-medium text-[#0D1B2A] mb-1.5";
+const fieldCls =
+  "w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] text-[#0D1B2A] outline-none transition-colors focus:border-[#1B6B72]";
 
 /** Maps an invite role to a customer-facing badge label + onboarding subtitle. */
 const getRoleMeta = (role: string | null) => {
@@ -30,7 +34,7 @@ const getRoleMeta = (role: string | null) => {
     case "company_rider":
       return {
         badge: "Fleet Company",
-        subtitle: "Set your credentials to access your fleet portal",
+        subtitle: "Set your credentials to access your fleet console",
       };
     default:
       return {
@@ -39,6 +43,40 @@ const getRoleMeta = (role: string | null) => {
       };
   }
 };
+
+/** Resolve where a freshly-authenticated user should land, by role. */
+const dashboardForRole = (role: string | null | undefined) => {
+  switch (role) {
+    case "chef":
+      return "/chef";
+    case "company_rider":
+      return "/fleet";
+    default:
+      return "/rider";
+  }
+};
+
+/** Light-themed page shell — beige background, centered white card. */
+const Shell = ({ children }: { children: React.ReactNode }) => (
+  <div className="plokitch-landing min-h-screen flex items-center justify-center bg-[#FAF6EC] px-4 py-12">
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      className="w-full max-w-md"
+    >
+      <div className="bg-white rounded-3xl border border-black/5 shadow-[0_24px_60px_-20px_rgba(13,27,42,0.35)] p-8">
+        {children}
+      </div>
+    </motion.div>
+  </div>
+);
+
+const Wordmark = () => (
+  <span className="font-extrabold text-2xl tracking-tight" style={{ color: NAVY }}>
+    Plokitch
+  </span>
+);
 
 const AcceptInvite = () => {
   const [searchParams] = useSearchParams();
@@ -50,6 +88,7 @@ const AcceptInvite = () => {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const [verifyingToken, setVerifyingToken] = useState(true);
   const [tokenError, setTokenError] = useState<string | null>(null);
@@ -72,7 +111,7 @@ const AcceptInvite = () => {
           setInviteEmail(payload.email);
           setInviteRole(payload.role);
         }
-      } catch (err) {
+      } catch {
         setTokenError("Failed to verify invitation due to a network connection issue.");
       } finally {
         setVerifyingToken(false);
@@ -85,8 +124,7 @@ const AcceptInvite = () => {
   // Auto-redirect if active session email matches the invite target email
   useEffect(() => {
     if (session && inviteEmail && session.user.email === inviteEmail) {
-      const target = session.user.role === "chef" ? "/chef" : "/rider";
-      window.location.href = target;
+      window.location.href = dashboardForRole((session.user as any).role);
     }
   }, [session, inviteEmail]);
 
@@ -96,7 +134,7 @@ const AcceptInvite = () => {
       await authClient.signOut();
       toast.success("Successfully signed out. You can now accept the invitation.");
       window.location.reload();
-    } catch (err) {
+    } catch {
       toast.error("Failed to sign out. Please try again.");
     } finally {
       setIsSigningOut(false);
@@ -110,12 +148,10 @@ const AcceptInvite = () => {
       toast.error("Missing invitation token.");
       return;
     }
-
     if (password.length < 8) {
       toast.error("Password must be at least 8 characters long.");
       return;
     }
-
     if (password !== confirmPassword) {
       toast.error("Passwords do not match.");
       return;
@@ -139,13 +175,12 @@ const AcceptInvite = () => {
         return;
       }
 
-      toast.success("Welcome to Plokitch! Credentials initialized successfully.");
+      toast.success("Welcome to Plokitch! Your account is ready.");
 
-      // Auto-login redirection. Hard redirect is cleaner for re-authenticating the Vite context.
       setTimeout(() => {
         window.location.href = result.redirectTo || "/";
       }, 800);
-    } catch (err: any) {
+    } catch {
       setIsLoading(false);
       toast.error("An error occurred while accepting invitation.");
     }
@@ -154,8 +189,11 @@ const AcceptInvite = () => {
   // 1. Loading screen
   if (verifyingToken) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="w-8 h-8 border-2 border-gold border-t-transparent rounded-full animate-spin" />
+      <div className="plokitch-landing min-h-screen flex items-center justify-center bg-[#FAF6EC]">
+        <div
+          className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin"
+          style={{ borderColor: TEAL, borderTopColor: "transparent" }}
+        />
       </div>
     );
   }
@@ -163,110 +201,103 @@ const AcceptInvite = () => {
   // 2. Active Session Warning Page (Mismatch Gating)
   if (session && inviteEmail && session.user.email !== inviteEmail) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="w-full max-w-md"
-        >
-          <div className="card-surface rounded-lg shadow-xl p-8">
-            <div className="text-center">
-              <span className="font-heading text-2xl font-extrabold text-gold tracking-tight">Plokitch</span>
-              <div className="flex justify-center my-4">
-                <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center border border-gold/20 text-gold">
-                  <AlertTriangle size={22} />
-                </div>
-              </div>
-              <h1 className="text-lg font-semibold text-foreground">Active session detected</h1>
-              <p className="text-sm text-muted-foreground mt-1">
-                You're currently signed in with another account.
-              </p>
-            </div>
-
-            <SectionDivider color="gold" className="my-6" />
-
-            <div className="card-surface rounded-lg p-4 text-center space-y-2 bg-background/40">
-              <p className="text-sm text-foreground font-medium">Logged in as:</p>
-              <p className="text-base text-foreground font-semibold">{session.user.name}</p>
-              <p className="text-xs text-muted-foreground">{session.user.email}</p>
-              <span className="inline-block px-3 py-1 mt-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-gold/10 text-gold border border-gold/20">
-                {session.user.role}
-              </span>
-            </div>
-            <p className="text-xs text-muted-foreground leading-relaxed text-center mt-4">
-              To accept this invitation and set up your operator profile, please sign out first.
-            </p>
-
-            <div className="flex flex-col gap-3 mt-6">
-              <Button
-                onClick={handleSignOutAndContinue}
-                variant="teal"
-                className="w-full h-11"
-                disabled={isSigningOut}
-              >
-                {isSigningOut ? "Signing out..." : "Sign Out & Continue"}
-              </Button>
-              <Button
-                variant="outline-gold"
-                onClick={() => (window.location.href = "/")}
-                className="w-full h-11"
-              >
-                Go to Active Dashboard
-              </Button>
+      <Shell>
+        <div className="text-center">
+          <Wordmark />
+          <div className="flex justify-center my-4">
+            <div
+              className="w-12 h-12 rounded-full flex items-center justify-center"
+              style={{ backgroundColor: `${GOLD}1a`, color: GOLD }}
+            >
+              <AlertTriangle size={22} />
             </div>
           </div>
-        </motion.div>
-      </div>
+          <h1 className="text-lg font-bold" style={{ color: NAVY }}>
+            Active session detected
+          </h1>
+          <p className="text-sm text-[#475569] mt-1">You're currently signed in with another account.</p>
+        </div>
+
+        <div className="my-6 h-px bg-black/5" />
+
+        <div className="rounded-2xl p-4 text-center space-y-1.5 bg-[#FAF6EC] border border-black/5">
+          <p className="text-sm font-medium" style={{ color: NAVY }}>
+            Logged in as
+          </p>
+          <p className="text-base font-bold" style={{ color: NAVY }}>
+            {session.user.name}
+          </p>
+          <p className="text-xs text-[#475569]">{session.user.email}</p>
+          <span
+            className="inline-block px-3 py-1 mt-1 text-xs font-semibold uppercase tracking-wider rounded-full"
+            style={{ backgroundColor: `${TEAL}1a`, color: TEAL }}
+          >
+            {(session.user as any).role}
+          </span>
+        </div>
+        <p className="text-xs text-[#475569] leading-relaxed text-center mt-4">
+          To accept this invitation and set up your account, please sign out first.
+        </p>
+
+        <div className="flex flex-col gap-3 mt-6">
+          <button
+            onClick={handleSignOutAndContinue}
+            disabled={isSigningOut}
+            className="w-full py-3.5 rounded-full text-[15px] font-bold text-white transition-colors disabled:opacity-60"
+            style={{ backgroundColor: TEAL }}
+          >
+            {isSigningOut ? "Signing out…" : "Sign Out & Continue"}
+          </button>
+          <button
+            onClick={() => (window.location.href = "/")}
+            className="w-full py-3.5 rounded-full text-[15px] font-bold border transition-colors"
+            style={{ borderColor: `${NAVY}33`, color: NAVY }}
+          >
+            Go to Active Dashboard
+          </button>
+        </div>
+      </Shell>
     );
   }
 
   // 3. Warning Error State Page (Revoked / Expired / Used / Invalid)
   if (tokenError || !token) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="w-full max-w-md"
-        >
-          <div className="card-surface rounded-lg shadow-xl p-8">
-            <div className="text-center">
-              <span className="font-heading text-2xl font-extrabold text-gold tracking-tight">Plokitch</span>
-              <div className="flex justify-center my-4">
-                <div className="w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center border border-destructive/20 text-destructive">
-                  <AlertTriangle size={22} />
-                </div>
-              </div>
-              <h1 className="text-lg font-semibold text-foreground">Invitation inactive</h1>
-              <p className="text-sm text-muted-foreground mt-1">
-                We encountered an issue with your onboarding link.
-              </p>
-            </div>
-
-            <SectionDivider color="gold" className="my-6" />
-
-            <div className="rounded-lg p-4 border border-destructive/20 bg-destructive/5 text-center">
-              <p className="text-sm text-destructive font-medium">
-                {tokenError || "The secure invitation token is missing or malformed."}
-              </p>
-            </div>
-            <p className="text-xs text-muted-foreground text-center mt-4 leading-relaxed">
-              Please contact the platform administrator to generate a new invitation link.
-            </p>
-
-            <div className="mt-6 text-center">
-              <Link
-                to="/auth/login"
-                className="inline-flex items-center gap-1 text-sm text-gold hover:text-gold/80 underline-offset-4 hover:underline font-medium"
-              >
-                Go to Sign In <ArrowRight size={14} />
-              </Link>
+      <Shell>
+        <div className="text-center">
+          <Wordmark />
+          <div className="flex justify-center my-4">
+            <div className="w-12 h-12 rounded-full bg-[#c0392b]/10 flex items-center justify-center text-[#c0392b]">
+              <AlertTriangle size={22} />
             </div>
           </div>
-        </motion.div>
-      </div>
+          <h1 className="text-lg font-bold" style={{ color: NAVY }}>
+            Invitation inactive
+          </h1>
+          <p className="text-sm text-[#475569] mt-1">We encountered an issue with your onboarding link.</p>
+        </div>
+
+        <div className="my-6 h-px bg-black/5" />
+
+        <div className="rounded-2xl p-4 border border-[#c0392b]/20 bg-[#c0392b]/5 text-center">
+          <p className="text-sm text-[#c0392b] font-medium">
+            {tokenError || "The secure invitation token is missing or malformed."}
+          </p>
+        </div>
+        <p className="text-xs text-[#475569] text-center mt-4 leading-relaxed">
+          Please contact the Plokitch team to generate a new invitation link.
+        </p>
+
+        <div className="mt-6 text-center">
+          <Link
+            to="/auth/login"
+            className="inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline"
+            style={{ color: TEAL }}
+          >
+            Go to Sign In <ArrowRight size={14} />
+          </Link>
+        </div>
+      </Shell>
     );
   }
 
@@ -274,116 +305,118 @@ const AcceptInvite = () => {
   const meta = getRoleMeta(inviteRole);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="w-full max-w-md"
-      >
-        <div className="card-surface rounded-lg shadow-xl p-8">
-          {/* Wordmark + invitation header */}
-          <div className="text-center">
-            <span className="font-heading text-2xl font-extrabold text-gold tracking-tight">Plokitch</span>
-            <div className="flex justify-center my-4">
-              <div className="w-12 h-12 rounded-full bg-teal/10 flex items-center justify-center border border-teal/30 text-teal">
-                <ShieldCheck size={22} />
-              </div>
-            </div>
-            <h1 className="text-lg font-semibold text-foreground">You've been invited to join Plokitch</h1>
-            <div className="mt-3 flex justify-center">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal/10 text-teal border border-teal/30 text-xs font-semibold uppercase tracking-wide">
-                {meta.badge}
-              </span>
-            </div>
-            <p className="text-sm text-muted-foreground mt-3">{meta.subtitle}</p>
-            {inviteEmail && (
-              <p className="text-xs text-muted-foreground mt-1">{inviteEmail}</p>
-            )}
-          </div>
-
-          <SectionDivider color="gold" className="my-6" />
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.05 }}
-              className="space-y-2"
-            >
-              <Label htmlFor="name" className="text-sm font-medium text-foreground">Full Name</Label>
-              <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
-                <Input
-                  id="name"
-                  type="text"
-                  placeholder="John Doe"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.1 }}
-              className="space-y-2"
-            >
-              <Label htmlFor="password" className="text-sm font-medium text-foreground">Password</Label>
-              <PasswordInput
-                id="password"
-                placeholder="••••••••"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <p className="text-[11px] text-muted-foreground leading-relaxed mt-1">
-                At least 8 characters, including numbers or symbols.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.15 }}
-              className="space-y-2"
-            >
-              <Label htmlFor="confirmPassword" className="text-sm font-medium text-foreground">Confirm Password</Label>
-              <PasswordInput
-                id="confirmPassword"
-                placeholder="••••••••"
-                required
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.2 }}
-            >
-              <Button type="submit" variant="teal" className="w-full h-11" disabled={isLoading}>
-                {isLoading ? "Setting up account..." : "Complete Setup & Sign In"}
-              </Button>
-            </motion.div>
-          </form>
-
-          <div className="mt-6 text-center text-sm text-muted-foreground">
-            Already accepted?{" "}
-            <Link
-              to="/auth/login"
-              className="text-gold hover:text-gold/80 underline-offset-4 hover:underline font-medium"
-            >
-              Sign in instead
-            </Link>
+    <Shell>
+      {/* Wordmark + invitation header */}
+      <div className="text-center">
+        <Wordmark />
+        <div className="flex justify-center my-4">
+          <div
+            className="w-12 h-12 rounded-full flex items-center justify-center"
+            style={{ backgroundColor: `${TEAL}1a`, color: TEAL }}
+          >
+            <ShieldCheck size={22} />
           </div>
         </div>
-      </motion.div>
-    </div>
+        <h1 className="text-lg font-bold" style={{ color: NAVY }}>
+          You've been invited to join Plokitch
+        </h1>
+        <div className="mt-3 flex justify-center">
+          <span
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide"
+            style={{ backgroundColor: `${TEAL}1a`, color: TEAL }}
+          >
+            {meta.badge}
+          </span>
+        </div>
+        <p className="text-sm text-[#475569] mt-3">{meta.subtitle}</p>
+        {inviteEmail && <p className="text-xs text-[#475569] mt-1">{inviteEmail}</p>}
+      </div>
+
+      <div className="my-6 h-px bg-black/5" />
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-1.5">
+          <label htmlFor="name" className={labelCls}>
+            Full Name
+          </label>
+          <div className="relative">
+            <User className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94a3b8]" size={18} />
+            <input
+              id="name"
+              type="text"
+              placeholder="John Doe"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className={`${fieldCls} pl-10`}
+            />
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor="password" className={labelCls}>
+            Password
+          </label>
+          <div className="relative">
+            <input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="••••••••"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={`${fieldCls} pr-10`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94a3b8] hover:text-[#1B6B72] transition-colors"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+          <p className="text-[11px] text-[#475569] leading-relaxed mt-1">
+            At least 8 characters, including numbers or symbols.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor="confirmPassword" className={labelCls}>
+            Confirm Password
+          </label>
+          <input
+            id="confirmPassword"
+            type={showPassword ? "text" : "password"}
+            placeholder="••••••••"
+            required
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            className={fieldCls}
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full py-3.5 rounded-full text-[15px] font-bold transition-colors disabled:opacity-60"
+          style={{ backgroundColor: GOLD, color: NAVY }}
+        >
+          {isLoading ? "Setting up account…" : "Complete Setup & Sign In"}
+        </button>
+      </form>
+
+      <div className="mt-6 text-center text-sm text-[#475569]">
+        Already accepted?{" "}
+        <Link
+          to="/auth/login"
+          className="font-semibold underline-offset-4 hover:underline"
+          style={{ color: TEAL }}
+        >
+          Sign in instead
+        </Link>
+      </div>
+    </Shell>
   );
 };
 
