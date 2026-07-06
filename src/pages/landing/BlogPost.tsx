@@ -33,30 +33,35 @@ export default function BlogPost() {
 
   return (
     <LandingShell>
-      <PageHero title={post.title} align="left" compact>
-        <Link to={ROUTES.blog} className="pk-link inline-flex items-center gap-2 mb-6" style={{ color: "rgba(255,246,217,0.65)" }}>
+      <PageHero
+        className="pk-article-detail-hero"
+        title={post.title}
+        description={post.excerpt}
+        align="left"
+        compact
+      >
+        <Link
+          to={ROUTES.blog}
+          className="pk-link inline-flex items-center gap-2 mb-4"
+          style={{ color: "rgba(255,246,217,0.65)" }}
+        >
           <ArrowLeft size={18} strokeWidth={2} />
           Back to Blog
         </Link>
       </PageHero>
 
-      <section className="pk-blog-page pk-blog-post-body">
-        <div className="pk-page-wrap-full pk-page-stack">
+      <section className="pk-blog-page pk-blog-post-body pk-article-detail">
+        <div className="pk-page-wrap-full pk-article-detail-content">
           <div className="pk-blog-post-grid">
             <Reveal className="pk-blog-post-grid-image">
               <div className="pk-blog-post-image-wrap">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="pk-blog-post-image"
-                />
-                <span className="pk-blog-card-tag">{post.category}</span>
+                <img src={post.image} alt={post.title} className="pk-blog-post-image" />
+                <span className="pk-blog-post-tag">{post.category}</span>
               </div>
             </Reveal>
 
             <Reveal className="pk-blog-post-grid-lead" delay={0.05}>
               <div className="pk-blog-post-lead">
-                <p className="pk-blog-post-dek">{post.excerpt}</p>
                 {leadParagraphs.map((paragraph, i) => (
                   <p key={i} className="pk-body pk-blog-page-body pk-blog-post-lead-text">
                     {paragraph}
@@ -77,7 +82,7 @@ export default function BlogPost() {
           )}
 
           <Reveal delay={0.1}>
-            <div className="text-center">
+            <div className="pk-article-detail-cta text-center">
               <Link to={ROUTES.join} className="pk-btn-secondary">
                 Join Plokitch as a Vendor
               </Link>

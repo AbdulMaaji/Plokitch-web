@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
+import NewsletterSection from "@/components/landing/NewsletterSection";
 import { FOOTER, SITE_TAGLINE } from "@/components/landing/plokitchHomeSpec";
 
 export function Footer() {
   return (
-    <footer className="pk-footer">
+    <>
+      <NewsletterSection />
+      <footer className="pk-footer">
       <img src={FOOTER.decorLeft} alt="" className="pk-footer-decor pk-footer-decor-left" aria-hidden="true" />
       <img src={FOOTER.decorRight} alt="" className="pk-footer-decor pk-footer-decor-right" aria-hidden="true" />
 
@@ -61,6 +64,7 @@ export function Footer() {
         <span>plokitch.app</span>
       </div>
     </footer>
+    </>
   );
 }
 

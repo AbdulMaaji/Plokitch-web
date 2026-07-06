@@ -6,7 +6,8 @@ import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import ProductCard from "@/components/landing/ProductCard";
 import { useLandingBody } from "@/components/landing/useLandingBody";
-import { API_URL } from "@/components/landing/constants";
+import { API_URL, VENDORS } from "@/components/landing/constants";
+import VendorCard from "@/components/landing/VendorCard";
 import {
   HERO,
   CATEGORY_SECTION,
@@ -16,7 +17,6 @@ import {
   GALLERY_IMAGES,
   ORDER_SECTION,
   BLOG_SECTION,
-  NEWSLETTER_SECTION,
 } from "@/components/landing/plokitchHomeSpec";
 
 function WaveTop() {
@@ -129,9 +129,6 @@ type OrderStatus = "idle" | "submitting" | "success" | "error";
 export default function Home() {
   useLandingBody();
 
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterDone, setNewsletterDone] = useState(false);
-
   const [orderForm, setOrderForm] = useState({ name: "", phone: "", email: "", message: "" });
   const [orderStatus, setOrderStatus] = useState<OrderStatus>("idle");
   const [orderError, setOrderError] = useState("");
@@ -162,12 +159,6 @@ export default function Home() {
       setOrderError(err instanceof Error ? err.message : "Something went wrong.");
       setOrderStatus("error");
     }
-  }
-
-  function handleNewsletter(e: React.FormEvent) {
-    e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setNewsletterDone(true);
   }
 
   return (
@@ -234,15 +225,9 @@ export default function Home() {
           <h2 className="pk-section-title">{VENDORS_SECTION.title}</h2>
         </div>
 
-        <div className="pk-vendors-grid">
-          {VENDORS_SECTION.items.map((vendor) => (
-            <Link key={vendor.name} to={vendor.href} className="pk-vendor-card">
-              <p className="pk-vendor-name">{vendor.name}</p>
-              <p className="pk-vendor-role">{vendor.role}</p>
-              <div className="pk-vendor-image-wrap">
-                <img src={vendor.image} alt={vendor.name} className="pk-vendor-image" loading="lazy" />
-              </div>
-            </Link>
+        <div className="pk-dark-card-grid">
+          {VENDORS.slice(0, 3).map((vendor) => (
+            <VendorCard key={vendor.slug} vendor={vendor} />
           ))}
         </div>
 
@@ -362,42 +347,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 9 — NEWSLETTER */}
-      <section className="pk-newsletter" aria-label="Newsletter">
-        <div className="pk-newsletter-inner">
-          <div className="pk-newsletter-badges" aria-hidden="true">
-            <span className="pk-newsletter-badge pk-newsletter-badge-tips">TIPS</span>
-            <span className="pk-newsletter-badge pk-newsletter-badge-offers">OFFERS</span>
-            <span className="pk-newsletter-badge pk-newsletter-badge-stories">STORIES</span>
-          </div>
-          <h2 className="pk-newsletter-title">
-            {NEWSLETTER_SECTION.title[0]}
-            <br />
-            {NEWSLETTER_SECTION.title[1]}
-          </h2>
-          <p className="pk-newsletter-desc">{NEWSLETTER_SECTION.description}</p>
-          {newsletterDone ? (
-            <p className="pk-newsletter-desc">You&apos;re subscribed.</p>
-          ) : (
-            <form className="pk-newsletter-form" onSubmit={handleNewsletter}>
-              <input
-                type="email"
-                required
-                placeholder={NEWSLETTER_SECTION.placeholder}
-                className="pk-newsletter-input"
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                aria-label="Email address"
-              />
-              <button type="submit" className="pk-newsletter-btn">
-                {NEWSLETTER_SECTION.submitLabel}
-              </button>
-            </form>
-          )}
-        </div>
-      </section>
-
-      {/* SECTION 10 — FOOTER */}
       <Footer />
     </LandingShell>
   );

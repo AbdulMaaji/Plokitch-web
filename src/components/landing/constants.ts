@@ -129,6 +129,7 @@ export const ROUTES = {
   category: "/category",
   menu: "/category",
   vendors: "/vendors",
+  vendorProfile: (slug: string) => `/vendors/${slug}`,
   blog: "/blog",
   blogPost: (slug: string) => `/blog/${slug}`,
   categoryFilter: (slug: string) => `/category?category=${encodeURIComponent(slug)}`,
@@ -220,6 +221,30 @@ export type VendorItem = {
   image: string;
 };
 
+export type VendorTestimonial = {
+  quote: string;
+  name: string;
+  location: string;
+  rating: number;
+};
+
+export type VendorProfile = {
+  slug: string;
+  id: string;
+  name: string;
+  cuisine: string;
+  cuisineTypes: string[];
+  category: MenuCategory;
+  rating: number;
+  ordersCompleted: number;
+  dishes: string[];
+  story: string[];
+  image: string;
+  location: string;
+  priceRange: string;
+  testimonials: VendorTestimonial[];
+};
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -249,16 +274,202 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: "d12", name: "Masa & Miyan Taushe", vendor: "Halima's Hearth", category: "Nigerian", price: "₦1,200 – ₦2,800", image: unsplash.dish(12) },
 ];
 
-export const VENDOR_KITCHENS: VendorItem[] = [
-  { id: "v1", name: "Mama Halima's Kitchen", cuisine: "Northern Nigerian", category: "Nigerian", price: "₦1,800 – ₦8,000", image: unsplash.kitchen(1) },
-  { id: "v2", name: "Gombe Grill House", cuisine: "Grills & Suya", category: "Grills", price: "₦2,000 – ₦7,500", image: unsplash.kitchen(2) },
-  { id: "v3", name: "Sweet Crumbs Patisserie", cuisine: "Pastries & Cakes", category: "Pastries", price: "₦800 – ₦5,500", image: unsplash.kitchen(3) },
-  { id: "v4", name: "Rice Bowl Express", cuisine: "Rice Dishes", category: "Rice Dishes", price: "₦1,500 – ₦4,500", image: unsplash.kitchen(4) },
-  { id: "v5", name: "Snack Street Gombe", cuisine: "Snacks & Small Chops", category: "Snacks", price: "₦500 – ₦3,000", image: unsplash.kitchen(5) },
-  { id: "v6", name: "Fresh Sip Co.", cuisine: "Drinks & Smoothies", category: "Drinks", price: "₦600 – ₦2,500", image: unsplash.kitchen(6) },
-  { id: "v7", name: "Halima's Hearth", cuisine: "Home Chef", category: "Nigerian", price: "₦1,200 – ₦5,000", image: unsplash.kitchen(7) },
-  { id: "v8", name: "Spice Route Kitchen", cuisine: "Continental Fusion", category: "Grills", price: "₦2,500 – ₦9,000", image: unsplash.kitchen(8) },
+export const VENDORS: VendorProfile[] = [
+  {
+    slug: "mama-halimas-kitchen",
+    id: "v1",
+    name: "Mama Halima's Kitchen",
+    cuisine: "Northern Nigerian",
+    cuisineTypes: ["Nigerian", "Northern Specials"],
+    category: "Nigerian",
+    rating: 4.9,
+    ordersCompleted: 312,
+    dishes: ["Party Jollof Tray", "Tuwo & Miyan Kuka", "Pepper Soup Bowl", "Masa & Miyan Taushe"],
+    story: [
+      "Mama Halima has been cooking for Gombe families for over fifteen years — first from her compound in Jekadafari, then for weddings, naming ceremonies, and office lunch runs across the city.",
+      "Her kitchen is known for honest portions, slow-cooked stews, and tuwo that holds together without turning to paste. Every tray is prepared the morning of delivery.",
+      "On Plokitch, Mama Halima was one of our first partner kitchens. She joined because she wanted customers outside her WhatsApp contacts to find her food without haggling over delivery.",
+    ],
+    image: PLOKITCH_IMAGES.vendorKitchen1,
+    location: "Jekadafari, Gombe",
+    priceRange: "₦1,800 – ₦8,000",
+    testimonials: [
+      { quote: "The tuwo arrived still warm and the miyan kuka tasted like my grandmother's — I ordered again the same week.", name: "Fatima A.", location: "Gombe Central", rating: 5 },
+      { quote: "Party jollof for twenty people, delivered on time. No wahala at all.", name: "Yusuf B.", location: "Tal'udu", rating: 5 },
+    ],
+  },
+  {
+    slug: "gombe-grill-house",
+    id: "v2",
+    name: "Gombe Grill House",
+    cuisine: "Grills & Suya",
+    cuisineTypes: ["Grills", "Suya", "Barbecue"],
+    category: "Grills",
+    rating: 4.8,
+    ordersCompleted: 248,
+    dishes: ["Mixed Suya Platter", "Grilled Fish & Plantain", "Beef Skewers (10)", "Chicken Suya Wrap"],
+    story: [
+      "Hassan started grilling suya after Maghrib outside his shop in Gombe Central. Word spread fast — the spice blend, the charcoal heat, the pepper level you choose yourself.",
+      "Gombe Grill House now runs a proper kitchen with fixed hours, but the suya still comes off the grill to order. No reheating, no shortcuts.",
+      "Match days and Friday nights are busy. Order early on those days and Hassan will have your platter ready when the rider arrives.",
+    ],
+    image: PLOKITCH_IMAGES.vendorKitchen2,
+    location: "Gombe Central",
+    priceRange: "₦2,000 – ₦7,500",
+    testimonials: [
+      { quote: "Best suya platter in Gombe — the pepper level was exactly what I asked for.", name: "Ibrahim S.", location: "Gombe", rating: 5 },
+      { quote: "Grilled fish with plantain for the family. Everyone fought over the last piece.", name: "Amina K.", location: "Jekadafari", rating: 4 },
+    ],
+  },
+  {
+    slug: "sweet-crumbs-patisserie",
+    id: "v3",
+    name: "Sweet Crumbs Patisserie",
+    cuisine: "Pastries & Cakes",
+    cuisineTypes: ["Pastries", "Cakes", "Desserts"],
+    category: "Pastries",
+    rating: 4.9,
+    ordersCompleted: 186,
+    dishes: ["Meat Pie Box (6)", "Birthday Cake (8-inch)", "Puff Puff Tray", "Cupcake Dozen"],
+    story: [
+      "Aisha bakes from a small patisserie off the main road — meat pies with flaky crust, birthday cakes with buttercream that actually tastes like butter, and puff puff that stays crisp for an hour.",
+      "She takes custom cake orders with three days' notice and keeps a daily menu of pies and small chops for walk-in and delivery customers.",
+      "Sweet Crumbs joined Plokitch to reach birthday planners and office admins who need reliable pastry boxes without driving across town.",
+    ],
+    image: PLOKITCH_IMAGES.vendorPastry,
+    location: "Gombe Central",
+    priceRange: "₦800 – ₦5,500",
+    testimonials: [
+      { quote: "Ordered a birthday cake for my daughter — it looked exactly like the photo I sent and tasted even better.", name: "Hauwa K.", location: "Gombe", rating: 5 },
+      { quote: "Meat pies for the office meeting. Gone in ten minutes.", name: "David M.", location: "GSTu", rating: 5 },
+    ],
+  },
+  {
+    slug: "rice-bowl-express",
+    id: "v4",
+    name: "Rice Bowl Express",
+    cuisine: "Rice Dishes",
+    cuisineTypes: ["Rice Dishes", "Nigerian", "Combo Meals"],
+    category: "Rice Dishes",
+    rating: 4.7,
+    ordersCompleted: 204,
+    dishes: ["Jollof & Moi Moi Combo", "Fried Rice & Chicken", "Coconut Rice Bowl", "White Rice & Stew"],
+    story: [
+      "Rice Bowl Express does one thing well: rice plates that travel. Jollof with smoky bottom, fried rice with visible vegetables, moi moi on the side when you want the full combo.",
+      "The kitchen opens at 10 AM and runs through dinner service. Lunch rush is real — order before noon for the fastest turnaround.",
+      "They keep prices straightforward so students and office workers can order daily without doing maths first.",
+    ],
+    image: PLOKITCH_IMAGES.vendorRice,
+    location: "Tal'udu, Gombe",
+    priceRange: "₦1,500 – ₦4,500",
+    testimonials: [
+      { quote: "Jollof and moi moi combo is my go-to lunch now. Always consistent.", name: "Aisha M.", location: "GSTu", rating: 5 },
+      { quote: "Fried rice portion is generous. Good value for the price.", name: "Musa T.", location: "Gombe", rating: 4 },
+    ],
+  },
+  {
+    slug: "snack-street-gombe",
+    id: "v5",
+    name: "Snack Street Gombe",
+    cuisine: "Snacks & Small Chops",
+    cuisineTypes: ["Snacks", "Small Chops", "Finger Food"],
+    category: "Snacks",
+    rating: 4.6,
+    ordersCompleted: 142,
+    dishes: ["Small Chops Platter", "Spring Roll Box", "Samosa Pack", "Puff Puff & Chin Chin Mix"],
+    story: [
+      "Snack Street started as a weekend small-chops stand for events. Now they run a kitchen that supplies party trays, office snack boxes, and late-night munchies across Gombe.",
+      "Everything is fried or baked fresh the day you order — no freezer stock sitting around from last week.",
+      "Perfect for birthdays, bridal showers, and those evenings when you want something crunchy delivered to your door.",
+    ],
+    image: PLOKITCH_IMAGES.smallChops,
+    location: "Jekadafari, Gombe",
+    priceRange: "₦500 – ₦3,000",
+    testimonials: [
+      { quote: "Small chops platter for my sister's party — finished before the DJ even started.", name: "Zainab L.", location: "Gombe", rating: 5 },
+      { quote: "Spring rolls still crispy when they arrived. Will order again.", name: "John P.", location: "Gombe Central", rating: 4 },
+    ],
+  },
+  {
+    slug: "fresh-sip-co",
+    id: "v6",
+    name: "Fresh Sip Co.",
+    cuisine: "Drinks & Smoothies",
+    cuisineTypes: ["Drinks", "Smoothies", "Fresh Juice"],
+    category: "Drinks",
+    rating: 4.8,
+    ordersCompleted: 98,
+    dishes: ["Fresh Mango Smoothie", "Watermelon Juice (1L)", "Mixed Fruit Punch", "Zobo & Chapman Combo"],
+    story: [
+      "Fresh Sip Co. blends fruit the same day — no syrup concentrates, no powdered mixes. Mango season means real mango. Off-season means they tell you what's available instead of faking it.",
+      "They pair well with food orders from other Plokitch kitchens. Add a litre of zobo to your jollof tray and the rider brings both.",
+      "A small team, fast prep, and drinks that actually taste like the fruit on the label.",
+    ],
+    image: PLOKITCH_IMAGES.mangoSmoothie,
+    location: "Gombe Central",
+    priceRange: "₦600 – ₦2,500",
+    testimonials: [
+      { quote: "Mango smoothie tasted like fresh fruit, not ice and sugar.", name: "Blessing O.", location: "Gombe", rating: 5 },
+      { quote: "Zobo and chapman combo saved our family gathering.", name: "Emmanuel R.", location: "Tal'udu", rating: 5 },
+    ],
+  },
+  {
+    slug: "halimas-hearth",
+    id: "v7",
+    name: "Halima's Hearth",
+    cuisine: "Home Chef",
+    cuisineTypes: ["Nigerian", "Home-style", "Northern"],
+    category: "Nigerian",
+    rating: 4.9,
+    ordersCompleted: 167,
+    dishes: ["Masa & Miyan Taushe", "Waina & Miyan Taushe", "Fura da Nono Bowl", "Groundnut Soup & Tuwo"],
+    story: [
+      "Halima cooks from home — literally. Her hearth is a compact kitchen where she prepares northern staples the way her mother taught her: masa with the right tang, miyan taushe with pumpkin leaves that still have colour.",
+      "She keeps the menu small on purpose. What she lists is what she can cook well that day.",
+      "Halima's Hearth is for customers who want home food, not restaurant food — the kind you'd get if your auntie sent a plate across the compound.",
+    ],
+    image: PLOKITCH_IMAGES.tuwoKuka,
+    location: "North-Eastern University area",
+    priceRange: "₦1,200 – ₦5,000",
+    testimonials: [
+      { quote: "Masa and miyan taushe reminded me of home in Maiduguri. Proper northern cooking.", name: "Khadija S.", location: "GSTu", rating: 5 },
+      { quote: "Small menu but everything on it is excellent.", name: "Aliyu M.", location: "Gombe", rating: 5 },
+    ],
+  },
+  {
+    slug: "spice-route-kitchen",
+    id: "v8",
+    name: "Spice Route Kitchen",
+    cuisine: "Continental Fusion",
+    cuisineTypes: ["Grills", "Continental", "Fusion"],
+    category: "Grills",
+    rating: 4.7,
+    ordersCompleted: 121,
+    dishes: ["Grilled Steak Plate", "Shawarma Wrap", "Chicken Caesar Salad", "Pasta Alfredo"],
+    story: [
+      "Spice Route sits between Nigerian comfort and continental plates — grilled steak with local pepper rub, shawarma with house sauce, pasta that doesn't arrive glued together.",
+      "The kitchen targets professionals and students who want something different from jollof and suya without paying Abuja hotel prices.",
+      "Weekend brunch orders are popular. Steak and salad combos travel well when the rider picks up straight from the grill.",
+    ],
+    image: PLOKITCH_IMAGES.grilledSteak,
+    location: "Gombe Central",
+    priceRange: "₦2,500 – ₦9,000",
+    testimonials: [
+      { quote: "Shawarma wrap was stuffed properly — not half empty like most places.", name: "Daniel E.", location: "Gombe", rating: 5 },
+      { quote: "Grilled steak plate for date night at home. Surprisingly good.", name: "Sarah N.", location: "Jekadafari", rating: 4 },
+    ],
+  },
 ];
+
+/** @deprecated use VENDORS */
+export const VENDOR_KITCHENS: VendorItem[] = VENDORS.map((v) => ({
+  id: v.id,
+  name: v.name,
+  cuisine: v.cuisine,
+  category: v.category,
+  price: v.priceRange,
+  image: v.image,
+}));
 
 export const BLOG_POSTS: BlogPost[] = [
   {

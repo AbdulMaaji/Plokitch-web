@@ -1,8 +1,8 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import PageHero from "@/components/landing/PageHero";
+import BlogCard from "@/components/landing/BlogCard";
 import { Reveal } from "@/components/landing/Reveal";
 import {
   BLOG_CATEGORIES,
@@ -32,7 +32,7 @@ export default function Blog() {
       />
 
       <section className="pk-blog-page" aria-label="Blog posts">
-        <div className="pk-page-wrap-full pk-page-stack">
+        <div className="pk-page-wrap-full pk-dark-listing-content">
           <Reveal>
             <div className="pk-shop-filters" role="tablist" aria-label="Filter by category">
               <Link
@@ -70,22 +70,10 @@ export default function Blog() {
               </div>
             </Reveal>
           ) : (
-            <div className="pk-page-grid-3">
+            <div className="pk-dark-card-grid">
               {filtered.map((post, i) => (
                 <Reveal key={post.slug} delay={i * 0.06}>
-                  <Link to={ROUTES.blogPost(post.slug)} className="pk-blog-card pk-blog-card-page">
-                    <div className="pk-blog-card-image-wrap">
-                      <img src={post.image} alt={post.title} className="pk-blog-card-image" loading="lazy" />
-                      <span className="pk-blog-card-tag">{post.category}</span>
-                    </div>
-                    <div className="pk-blog-card-content">
-                      <h2>{post.title}</h2>
-                      <p className="line-clamp-2">{post.excerpt}</p>
-                      <span className="pk-link inline-flex items-center gap-1 mt-4" style={{ fontSize: "14px" }}>
-                        Read more <ArrowRight size={14} />
-                      </span>
-                    </div>
-                  </Link>
+                  <BlogCard post={post} />
                 </Reveal>
               ))}
             </div>

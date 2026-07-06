@@ -11,6 +11,7 @@ import Category from "./pages/landing/Category.tsx";
 import CategoryProduct from "./pages/landing/CategoryProduct.tsx";
 import Menu from "./pages/landing/Menu.tsx";
 import Vendors from "./pages/landing/Vendors.tsx";
+import VendorProfile from "./pages/landing/VendorProfile.tsx";
 import Blog from "./pages/landing/Blog.tsx";
 import BlogPost from "./pages/landing/BlogPost.tsx";
 import Terms from "./pages/landing/Terms.tsx";
@@ -74,6 +75,7 @@ const App = () => (
           <Route path="/signup" element={<Navigate to="/auth/register" replace />} />
           <Route path="/menu" element={<Menu />} />
           <Route path="/vendors" element={<Vendors />} />
+          <Route path="/vendors/:slug" element={<VendorProfile />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/terms" element={<Terms />} />
