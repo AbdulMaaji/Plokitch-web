@@ -68,11 +68,16 @@
     @apply border-border;
   }
 
-  body {
+  body:not(.plokitch-landing-active) {
     @apply bg-background text-foreground font-body;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  body:not(.plokitch-landing-active) h1,
+  body:not(.plokitch-landing-active) h2,
+  body:not(.plokitch-landing-active) h3,
+  body:not(.plokitch-landing-active) h4,
+  body:not(.plokitch-landing-active) h5,
+  body:not(.plokitch-landing-active) h6 {
     @apply font-heading;
   }
 }
@@ -226,27 +231,2070 @@ html {
   scrollbar-color: rgba(156, 163, 175, 0.25) transparent;
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Public landing site (Plokitch brand: navy / teal / gold + Inter)
-   Scoped so it overrides the app-wide dark theme + Playfair headings
-   without affecting the customer / chef / rider product surfaces.
-   ────────────────────────────────────────────────────────────── */
-.plokitch-landing,
-.plokitch-landing h1,
-.plokitch-landing h2,
-.plokitch-landing h3,
-.plokitch-landing h4,
-.plokitch-landing h5,
-.plokitch-landing h6,
-.plokitch-landing button,
-.plokitch-landing input,
-.plokitch-landing select,
-.plokitch-landing textarea {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+/* Plokitch landing — legacy tokens (other landing pages) */
+
+/* Reset app theme when landing is mounted */
+html.plokitch-landing-active,
+html.plokitch-landing-active body {
+  background-color: #150702 !important;
+  color: #fff6d9 !important;
+  min-height: 100%;
 }
 
-.plokitch-landing {
-  background-color: #ffffff;
-  color: #0D1B2A;
+.plokitch-landing:not(.pk-home-page) {
+  /* Legacy tokens — only non-Loafly landing pages */
+  --landing-navy: #0D1B2A;
+  --landing-navy-deep: #091320;
+  --landing-teal: #1B6B72;
+  --landing-teal-dark: #155257;
+  --landing-gold: #B8962E;
+  --landing-gold-dark: #9c7e26;
+  --landing-gold-tint: #D4B872;
+  --landing-cream: #FAF6EC;
+  --landing-cream-text: #FAF6EC;
+  --landing-white: #ffffff;
+  --landing-text-dark: #0D1B2A;
+  --landing-text-black: #111111;
+  --landing-text-muted: rgba(255, 255, 255, 0.65);
+  --landing-text-footer: rgba(227, 216, 213, 0.85);
+  --landing-divider-light: rgba(13, 27, 42, 0.15);
+  --landing-divider-dark: rgba(255, 255, 255, 0.12);
+  --landing-divider-card: #835243;
+  --landing-input-bg: rgba(255, 255, 255, 0.08);
+  --landing-input-border: rgba(255, 255, 255, 0.08);
+  --landing-input-placeholder: rgba(255, 255, 255, 0.45);
+  --landing-scrim: rgba(0, 0, 0, 0.25);
+
+  --landing-container: 1200px;
+  --landing-content-max: 1040px;
+  --landing-content-wide: 1080px;
+
+  --landing-radius-btn: 50px;
+  --landing-radius-btn-hero: 40px;
+  --landing-radius-card: 24px;
+  --landing-radius-input: 8px;
+
+  --landing-font-headline: 'Lilita One';
+  --landing-font-body: 'Inter';
+
+  background-color: var(--landing-navy);
+  color: var(--landing-cream);
+  font-family: var(--landing-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Typography scale ── */
+.plokitch-landing .landing-headline,
+.plokitch-landing h1,
+.plokitch-landing h2,
+.plokitch-landing h3 {
+  font-family: var(--landing-font-headline);
+  font-weight: 400;
+  margin: 0;
+}
+
+.plokitch-landing .landing-h1 {
+  font-size: 56px;
+  line-height: 80%;
+  letter-spacing: -0.04em;
+  color: var(--landing-cream-text);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.plokitch-landing .landing-h2 {
+  font-size: 42px;
+  line-height: 80%;
+  letter-spacing: -0.04em;
+  color: var(--landing-navy);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.plokitch-landing .landing-h3 {
+  font-size: 22px;
+  line-height: 100%;
+  letter-spacing: -0.04em;
+}
+
+.plokitch-landing .landing-split-title {
+  font-family: var(--landing-font-headline);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 80%;
+  margin: 0;
+  text-align: center;
+}
+
+.plokitch-landing .landing-split-title-hero {
+  font-size: 56px;
+  color: var(--landing-cream-text);
+}
+
+.plokitch-landing .landing-split-title-section {
+  font-size: 42px;
+  color: var(--landing-navy);
+}
+
+.plokitch-landing .landing-section-label {
+  font-family: var(--landing-font-headline);
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--landing-gold);
+  margin: 0 0 16px;
+}
+
+.plokitch-landing .landing-nav-link {
+  font-family: var(--landing-font-headline);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--landing-text-black);
+}
+
+.plokitch-landing .landing-body {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: -0.04em;
+}
+
+.plokitch-landing .landing-body-medium {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: -0.04em;
+}
+
+.plokitch-landing .landing-price {
+  font-family: var(--landing-font-headline);
+  color: var(--landing-gold);
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-h1 { font-size: 96px; }
+  .plokitch-landing .landing-h2 { font-size: 72px; }
+  .plokitch-landing .landing-h3 { font-size: 22px; }
+  .plokitch-landing .landing-split-title-hero { font-size: 96px; }
+  .plokitch-landing .landing-split-title-section { font-size: 72px; }
+  .plokitch-landing .landing-nav-link { font-size: 18px; }
+  .plokitch-landing .landing-body,
+  .plokitch-landing .landing-body-medium { font-size: 16px; }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-h1 { font-size: 136px; }
+  .plokitch-landing .landing-h2 { font-size: 96px; }
+  .plokitch-landing .landing-h3 { font-size: 32px; }
+  .plokitch-landing .landing-split-title-hero { font-size: 136px; }
+  .plokitch-landing .landing-split-title-section { font-size: 96px; }
+  .plokitch-landing .landing-body-medium { font-size: 20px; }
+}
+
+/* ── Layout containers ── */
+.plokitch-landing .landing-container {
+  width: 100%;
+  max-width: var(--landing-container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.plokitch-landing .landing-content {
+  width: 100%;
+  max-width: var(--landing-content-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.plokitch-landing .landing-content-wide {
+  width: 100%;
+  max-width: var(--landing-content-wide);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Section backgrounds & padding (literal Loafly) ── */
+.plokitch-landing .landing-section-dark {
+  background-color: var(--landing-navy);
+  color: var(--landing-white);
+}
+
+.plokitch-landing .landing-section-cream {
+  background-color: var(--landing-cream);
+  color: var(--landing-navy);
+}
+
+.plokitch-landing .landing-hero {
+  background-color: var(--landing-navy);
+  min-height: 110vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 20px 0;
+  overflow: hidden;
+}
+
+.plokitch-landing .landing-hero-inner {
+  width: 100%;
+  max-width: var(--landing-content-max);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.plokitch-landing .landing-hero-art {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.plokitch-landing .landing-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  margin-top: -80px;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-hero { padding: 140px 40px 0; }
+  .plokitch-landing .landing-hero-copy { margin-top: -120px; }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-hero { padding: 160px 80px 0; }
+  .plokitch-landing .landing-hero-inner { gap: 72px; }
+  .plokitch-landing .landing-hero-copy { margin-top: -160px; }
+}
+
+.plokitch-landing .landing-section-cream-pad {
+  background-color: var(--landing-cream);
+  padding: 80px 20px 0;
+}
+
+.plokitch-landing .landing-inner-page {
+  background-color: var(--landing-cream);
+  padding: 80px 20px 40px;
+}
+
+.plokitch-landing .landing-scroll-band {
+  background-color: var(--landing-gold-tint);
+  color: var(--landing-navy);
+  padding: 144px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.plokitch-landing .landing-marquee-item {
+  flex-shrink: 0;
+  padding: 0 3rem;
+  font-family: var(--landing-font-headline);
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--landing-navy);
+  white-space: nowrap;
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-marquee-item { font-size: 32px; }
+}
+
+/* ── Buttons — 50px pill, opacity hover (no lift) ── */
+.plokitch-landing .landing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 24px;
+  border-radius: var(--landing-radius-btn);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--landing-font-body);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  transition: opacity 0.4s ease-out;
+}
+
+.plokitch-landing .landing-btn:hover {
+  opacity: 0.85;
+}
+
+.plokitch-landing .landing-btn-primary {
+  background-color: var(--landing-gold);
+  color: var(--landing-navy);
+}
+
+.plokitch-landing .landing-btn-hero {
+  padding: 18px 30px;
+  border-radius: var(--landing-radius-btn-hero);
+  font-family: var(--landing-font-headline);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  min-width: 248px;
+}
+
+.plokitch-landing .landing-btn-card {
+  padding: 16px 24px;
+  border-radius: var(--landing-radius-btn);
+  font-family: var(--landing-font-headline);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  background-color: var(--landing-gold);
+  color: var(--landing-navy);
+  width: calc(100% - 48px);
+  max-width: 248px;
+}
+
+.plokitch-landing .landing-btn-primary-wide {
+  min-width: 248px;
+}
+
+.plokitch-landing .landing-btn-secondary {
+  background-color: var(--landing-teal);
+  color: var(--landing-white);
+}
+
+.plokitch-landing .landing-btn-outline {
+  background-color: transparent;
+  color: var(--landing-white);
+  border: 1.5px solid var(--landing-gold);
+}
+
+.plokitch-landing .landing-btn-outline-dark {
+  background-color: transparent;
+  color: var(--landing-navy);
+  border: 1.5px solid var(--landing-teal);
+}
+
+.plokitch-landing .landing-btn-submit {
+  width: 110px;
+  height: 54px;
+  padding: 0;
+}
+
+.plokitch-landing .landing-btn-large {
+  padding: 20px 30px;
+}
+
+/* ── Cards — 24px radius, flat (no shadow, no lift) ── */
+.plokitch-landing .landing-card {
+  border-radius: var(--landing-radius-card);
+  overflow: hidden;
+  transition: opacity 0.4s ease-out;
+}
+
+.plokitch-landing .landing-card:hover {
+  opacity: 0.92;
+}
+
+.plokitch-landing .landing-card-teal {
+  background-color: var(--landing-teal);
+  color: var(--landing-white);
+  padding: 48px 40px 40px;
+  border-radius: var(--landing-radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.plokitch-landing .landing-card-overlay {
+  background-color: var(--landing-navy);
+  border-radius: var(--landing-radius-card);
+  width: calc(100% - 16px);
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  padding: 32px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Loafly product card — exact overlay structure */
+.plokitch-landing .landing-product-card {
+  position: relative;
+  border-radius: var(--landing-radius-card);
+  overflow: hidden;
+}
+
+.plokitch-landing .landing-product-card-image {
+  width: 100%;
+  aspect-ratio: 992 / 1256;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--landing-radius-card);
+}
+
+.plokitch-landing .landing-product-card-panel {
+  background-color: var(--landing-navy);
+  border-radius: var(--landing-radius-card);
+  width: calc(100% - 16px);
+  margin: -80px auto 8px;
+  position: relative;
+  z-index: 2;
+  padding: 32px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.plokitch-landing .landing-product-card-name {
+  font-family: var(--landing-font-headline);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: var(--landing-white);
+  text-align: center;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.plokitch-landing .landing-product-card-price {
+  font-family: var(--landing-font-headline);
+  font-size: 18px;
+  color: var(--landing-gold);
+  text-align: center;
+  margin: 0;
+}
+
+.plokitch-landing .landing-product-card-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--landing-teal);
+  opacity: 0.5;
+}
+
+.plokitch-landing .landing-category-card {
+  display: block;
+  border-radius: var(--landing-radius-card);
+  overflow: hidden;
+  transition: opacity 0.4s ease-out;
+}
+
+.plokitch-landing .landing-category-card:hover {
+  opacity: 0.9;
+}
+
+.plokitch-landing .landing-category-card img {
+  width: 100%;
+  aspect-ratio: 535 / 392;
+  object-fit: cover;
+  display: block;
+}
+
+.plokitch-landing .landing-category-card-label {
+  background-color: var(--landing-teal);
+  color: var(--landing-white);
+  font-family: var(--landing-font-headline);
+  font-size: 19px;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  text-align: center;
+  padding: 20px;
+}
+
+.plokitch-landing .landing-wave {
+  width: 100%;
+  display: block;
+  line-height: 0;
+}
+
+.plokitch-landing .landing-wave img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-section-cream-pad { padding: 100px 40px 80px; }
+  .plokitch-landing .landing-inner-page { padding: 100px 20px 40px; }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-section-cream-pad { padding: 144px 80px 100px; }
+  .plokitch-landing .landing-inner-page { padding: 120px 20px 60px; }
+}
+
+/* ── Grids — literal column/gap values ── */
+.plokitch-landing .landing-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.plokitch-landing .landing-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .plokitch-landing .landing-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .plokitch-landing .landing-grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ── Filter chips — 6px 18px ── */
+.plokitch-landing .landing-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 18px;
+  gap: 10px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: var(--landing-font-headline);
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--landing-text-black);
+  transition: opacity 0.4s ease-out;
+}
+
+.plokitch-landing .landing-chip:hover {
+  opacity: 0.7;
+}
+
+.plokitch-landing .landing-chip-active {
+  color: var(--landing-gold);
+}
+
+/* ── Marquee track (horizontal scroll text inside band) ── */
+.plokitch-landing .landing-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: landing-marquee 28s linear infinite;
+}
+
+@keyframes landing-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Nav ── */
+.plokitch-landing .landing-nav {
+  padding: 26px 0;
+}
+
+.plokitch-landing .landing-nav-scrolled {
+  background-color: rgba(13, 27, 42, 0.95);
+  border-bottom: 1px solid var(--landing-divider-dark);
+}
+
+.plokitch-landing .landing-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 16px 24px;
+  list-style: none;
+  margin: 0;
+}
+
+/* ── Footer — literal Loafly padding ── */
+.plokitch-landing .landing-footer {
+  background-color: var(--landing-navy);
+  color: var(--landing-white);
+  padding: 80px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-footer {
+    padding: 120px 40px 190px;
+    gap: 80px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-footer {
+    padding: 160px 168px 266px;
+    gap: 164px;
+  }
+}
+
+/* ── Forms — literal Loafly input spec ── */
+.plokitch-landing .landing-field {
+  width: 100%;
+  padding: 18px 12px 18px 20px;
+  border-radius: var(--landing-radius-input);
+  border: 1px solid var(--landing-input-border);
+  background-color: var(--landing-input-bg);
+  color: var(--landing-white);
+  font-family: var(--landing-font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2em;
+  letter-spacing: 0;
+  outline: none;
+  transition: border-color 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+.plokitch-landing .landing-field::placeholder {
+  color: var(--landing-input-placeholder);
+}
+
+.plokitch-landing .landing-field:focus {
+  border-color: var(--landing-teal);
+}
+
+.plokitch-landing .landing-field-light {
+  background-color: var(--landing-white);
+  border: 1px solid var(--landing-divider-light);
+  color: var(--landing-navy);
+}
+
+.plokitch-landing .landing-field-light::placeholder {
+  color: var(--landing-text-muted);
+}
+
+.plokitch-landing .landing-field-light:focus {
+  border-color: var(--landing-teal);
+}
+
+.plokitch-landing .landing-field-error {
+  border-color: var(--landing-gold);
+}
+
+/* Cream-section form variant */
+.plokitch-landing .landing-section-cream .landing-field,
+.plokitch-landing .landing-inner-page .landing-field-light {
+  background-color: var(--landing-white);
+  border: 1px solid var(--landing-divider-light);
+  color: var(--landing-navy);
+}
+
+/* ── Divider rule ── */
+.plokitch-landing .landing-divider {
+  border-bottom: 1px solid var(--landing-divider-light);
+  width: 100%;
+  max-width: var(--landing-content-max);
+  padding-bottom: 32px;
+}
+
+.plokitch-landing .landing-section-dark .landing-divider {
+  border-bottom-color: var(--landing-divider-dark);
+}
+
+/* ── Carousel ── */
+.plokitch-landing .landing-carousel-title {
+  height: 98px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plokitch-landing .landing-carousel-main {
+  height: 450px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-carousel-main { height: 490px; }
+}
+
+.plokitch-landing .landing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: rgba(13, 27, 42, 0.2);
+  cursor: pointer;
+  transition: background-color 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.plokitch-landing .landing-dot-active {
+  background-color: var(--landing-gold);
+  transform: scale(1.25);
+}
+
+.plokitch-landing .landing-section-dark .landing-dot {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.plokitch-landing .landing-section-dark .landing-dot-active {
+  background-color: var(--landing-gold);
+}
+
+/* ── Newsletter block ── */
+.plokitch-landing .landing-newsletter {
+  width: 100%;
+  max-width: 336px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Section vertical gaps ── */
+.plokitch-landing .landing-stack-72 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-stack-72 { gap: 72px; }
+}
+
+.plokitch-landing .landing-stack-32 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ── Inner page hero (not 110vh) ── */
+.plokitch-landing .landing-page-hero {
+  background-color: var(--landing-navy);
+  color: var(--landing-white);
+  padding: 100px 20px 48px;
+  text-align: center;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-page-hero { padding: 120px 40px 64px; }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-page-hero { padding: 144px 80px 72px; }
+}
+
+.plokitch-landing .landing-form-panel {
+  background-color: var(--landing-white);
+  border-radius: var(--landing-radius-card);
+  padding: 40px 32px;
+}
+
+.plokitch-landing .landing-label {
+  display: block;
+  font-family: var(--landing-font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--landing-navy);
+  margin-bottom: 8px;
+}
+
+.plokitch-landing .landing-team-card {
+  background-color: var(--landing-white);
+  border-radius: var(--landing-radius-card);
+  padding: 40px 32px;
+  text-align: center;
+  transition: opacity 0.4s ease-out;
+}
+
+.plokitch-landing .landing-team-card:hover {
+  opacity: 0.92;
+}
+
+.plokitch-landing .landing-stat-value {
+  font-family: var(--landing-font-headline);
+  font-size: 32px;
+  letter-spacing: -0.04em;
+  color: var(--landing-gold);
+  line-height: 1;
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-stat-value { font-size: 40px; }
+}
+
+.plokitch-landing .landing-join-option {
+  text-align: left;
+  width: 100%;
+  border-radius: var(--landing-radius-card);
+  padding: 40px 32px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.4s ease-out;
+  background-color: var(--landing-white);
+  color: var(--landing-navy);
+}
+
+.plokitch-landing .landing-join-option:hover {
+  opacity: 0.9;
+}
+
+.plokitch-landing .landing-join-option-active {
+  background-color: var(--landing-teal);
+  color: var(--landing-white);
+}
+
+.plokitch-landing .landing-step-card {
+  background-color: var(--landing-white);
+  border-radius: var(--landing-radius-card);
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.plokitch-landing .landing-step-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--landing-gold);
+  color: var(--landing-navy);
+  font-family: var(--landing-font-headline);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* ── Page enter fade ── */
+.plokitch-landing .landing-page-enter {
+  animation: landing-page-fade 0.25s ease forwards;
+}
+
+@keyframes landing-page-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Mobile drawer scrim ── */
+.plokitch-landing .landing-drawer-scrim {
+  background-color: var(--landing-scrim);
+}
+
+/* ── Phase 1: exact Loafly extraction palette ── */
+.plokitch-landing.loafly-extraction {
+  --landing-navy: #150702;
+  --landing-navy-deep: #150702;
+  --landing-teal: #642714;
+  --landing-teal-dark: #642714;
+  --landing-gold: #ff9b04;
+  --landing-gold-dark: #e88a00;
+  --landing-gold-tint: #fecb7d;
+  --landing-cream: #fff6d9;
+  --landing-cream-text: #fff6d9;
+  --landing-text-dark: #150702;
+  --landing-divider-card: #835243;
+}
+
+html.plokitch-landing-active.loafly-extraction-active,
+html.plokitch-landing-active.loafly-extraction-active body {
+  background-color: #150702 !important;
+  color: #fff6d9 !important;
+}
+
+/* ── Hero full-bleed (Loafly) ── */
+.plokitch-landing .landing-hero-fullbleed {
+  position: relative;
+  min-height: 110vh;
+  background-color: var(--landing-navy);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.plokitch-landing .landing-hero-fullbleed-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.plokitch-landing .landing-hero-fullbleed-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 70px;
+  padding: 365px 20px 64px;
+}
+
+.plokitch-landing .landing-hero-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.plokitch-landing .landing-hero-title {
+  font-family: var(--landing-font-headline);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 80%;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--landing-cream);
+  margin: 0;
+  max-width: 1200px;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-hero-fullbleed-content {
+    padding: 300px 40px 64px;
+  }
+  .plokitch-landing .landing-hero-title {
+    font-size: 96px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-hero-fullbleed-content {
+    padding: 365px 0 64px;
+  }
+  .plokitch-landing .landing-hero-title {
+    font-size: 136px;
+  }
+}
+
+/* ── Loafly nav — hero (small) + sticky (dark bar) ── */
+.plokitch-landing .loafly-nav {
+  width: 100%;
+}
+
+.plokitch-landing .loafly-nav-inner {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 26px 20px;
+}
+
+.plokitch-landing .loafly-nav-logo {
+  display: block;
+  flex-shrink: 0;
+  width: 132px;
+  height: 33px;
+}
+
+.plokitch-landing .loafly-nav-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.plokitch-landing .loafly-nav-pill {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  list-style: none;
+  background-color: var(--landing-cream);
+  border-radius: 56px;
+  width: min-content;
+  max-width: 100%;
+}
+
+.plokitch-landing .loafly-nav-pill li {
+  margin: 0;
+  padding: 0;
+}
+
+.plokitch-landing .loafly-nav-link {
+  display: inline-block;
+  font-family: var(--landing-font-headline);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: capitalize;
+  text-decoration: none;
+  color: #111111;
+  white-space: nowrap;
+  padding: 10px 16px;
+  border-radius: 56px;
+  transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+.plokitch-landing .loafly-nav-link:hover {
+  opacity: 0.75;
+}
+
+.plokitch-landing .loafly-nav-link-active {
+  background-color: var(--landing-gold);
+  color: #111111;
+  opacity: 1;
+}
+
+/* Hero: logo + pill centered together inside the hero */
+.plokitch-landing .loafly-nav-hero .loafly-nav-inner {
+  background-color: transparent;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .loafly-nav-link {
+    font-size: 18px;
+    padding: 10px 20px;
+  }
+
+  .plokitch-landing .loafly-nav-pill {
+    gap: 12px;
+    padding: 10px 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing.loafly-extraction .loafly-nav-hero .loafly-nav-inner {
+    justify-content: center;
+  }
+}
+
+/* Sticky shell — floating dark pill, fades in after hero scrolls out */
+.plokitch-landing .loafly-sticky-nav-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 24px 20px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-16px);
+  transition:
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.45s ease,
+    visibility 0.45s ease;
+}
+
+.plokitch-landing .loafly-sticky-nav-shell-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.plokitch-landing .loafly-nav-sticky {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #150702;
+  border-radius: 999px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.plokitch-landing .loafly-nav-sticky .loafly-nav-inner {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 32px;
+  padding: 14px 20px 14px 28px;
+}
+
+.plokitch-landing .loafly-nav-sticky .loafly-nav-logo {
+  flex-shrink: 0;
+}
+
+.plokitch-landing .loafly-nav-sticky .loafly-nav-pill {
+  margin-left: auto;
+  margin-right: auto;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.plokitch-landing .loafly-nav-sticky .loafly-nav-inner {
+  position: relative;
+}
+
+@media (max-width: 809px) {
+  .plokitch-landing .loafly-nav-sticky {
+    border-radius: 24px;
+  }
+
+  .plokitch-landing .loafly-nav-sticky .loafly-nav-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .plokitch-landing .loafly-nav-sticky .loafly-nav-pill {
+    position: static;
+    transform: none;
+    margin: 0;
+  }
+}
+
+/* Hero nav — logo left, cream pill beside it */
+.plokitch-landing .loafly-nav-hero .loafly-nav-inner {
+  justify-content: center;
+  gap: 32px;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .loafly-nav-hero .loafly-nav-inner {
+    justify-content: center;
+  }
+}
+
+.plokitch-landing .landing-category-slideshow {
+  width: 100%;
+  border-bottom: 1px solid #d0c6ae;
+  padding-bottom: 32px;
+}
+
+/* ── Loafly section padding (144px template default) ── */
+.plokitch-landing .landing-section-loafly {
+  background-color: var(--landing-cream);
+  color: var(--landing-navy);
+  padding: 80px 20px;
+}
+
+.plokitch-landing .landing-section-loafly-tight {
+  padding-top: 0;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-section-loafly {
+    padding: 100px 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-section-loafly {
+    padding: 144px 80px;
+  }
+  .plokitch-landing .landing-section-loafly-tight {
+    padding-top: 0;
+  }
+}
+
+/* ── Rotated section badge ── */
+.plokitch-landing .landing-rotated-badge-wrap {
+  position: relative;
+  left: 50%;
+  z-index: 2;
+  margin-bottom: -12px;
+}
+
+.plokitch-landing .landing-rotated-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: var(--landing-font-headline);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.plokitch-landing .landing-rotated-badge-gold {
+  background-color: var(--landing-gold);
+  color: var(--landing-navy);
+}
+
+.plokitch-landing .landing-rotated-badge-cream {
+  background-color: var(--landing-cream);
+  color: var(--landing-navy);
+}
+
+.plokitch-landing .landing-section-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  width: 100%;
+}
+
+/* ── Category section ── */
+.plokitch-landing .landing-section-category {
+  background-color: var(--landing-cream);
+  color: var(--landing-navy);
+  padding: 80px 20px 100px;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-section-category {
+    padding: 100px 40px 100px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-section-category {
+    padding: 144px 80px 100px;
+  }
+}
+
+.plokitch-landing .landing-section-category-inner {
+  width: 100%;
+  max-width: var(--landing-content-wide);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.plokitch-landing .landing-category-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.plokitch-landing .landing-category-slide-figure {
+  margin: 0;
+  width: 100%;
+}
+
+.plokitch-landing .landing-category-slide-figure img {
+  width: 100%;
+  aspect-ratio: 535 / 392;
+  object-fit: contain;
+  display: block;
+}
+
+.plokitch-landing .landing-category-slide-pill {
+  background-color: var(--landing-navy);
+  border-radius: 999px;
+  padding: 12px 28px;
+  width: fit-content;
+}
+
+.plokitch-landing .landing-category-slide-pill span {
+  font-family: var(--landing-font-headline);
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  text-transform: capitalize;
+  color: var(--landing-gold);
+  white-space: nowrap;
+}
+
+.plokitch-landing .landing-category-carousel .landing-carousel-main {
+  margin: 0 -8px;
+}
+
+/* ── Product cards — per-theme colors ── */
+.plokitch-landing .landing-product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  width: 100%;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+.plokitch-landing .landing-product-card {
+  border-radius: 32px;
+  padding: 48px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 520px;
+}
+
+.plokitch-landing .landing-product-card-sourdough {
+  background-color: #835243;
+}
+
+.plokitch-landing .landing-product-card-baguettes {
+  background-color: #ff9b04;
+}
+
+.plokitch-landing .landing-product-card-multigrain {
+  background-color: #111111;
+}
+
+.plokitch-landing .landing-product-card-figure {
+  margin: 0 0 32px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.plokitch-landing .landing-product-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.plokitch-landing .landing-product-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.plokitch-landing .landing-product-card-name {
+  font-family: var(--landing-font-headline);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-product-card-name {
+    font-size: 48px;
+  }
+}
+
+.plokitch-landing .landing-product-card-sourdough .landing-product-card-price,
+.plokitch-landing .landing-product-card-multigrain .landing-product-card-price {
+  font-family: var(--landing-font-headline);
+  font-size: 24px;
+  color: #ff9b04;
+  margin: 0;
+}
+
+.plokitch-landing .landing-product-card-baguettes .landing-product-card-price {
+  font-family: var(--landing-font-headline);
+  font-size: 24px;
+  color: #150702;
+  margin: 0;
+}
+
+.plokitch-landing .landing-product-card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  border-radius: 999px;
+  font-family: var(--landing-font-headline);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+  margin-top: 8px;
+}
+
+.plokitch-landing .landing-product-card-cta:hover {
+  opacity: 0.85;
+}
+
+.plokitch-landing .landing-product-card-sourdough .landing-product-card-cta,
+.plokitch-landing .landing-product-card-multigrain .landing-product-card-cta {
+  background-color: #ff9b04;
+  color: #150702;
+}
+
+.plokitch-landing .landing-product-card-baguettes .landing-product-card-cta {
+  background-color: #150702;
+  color: #ff9b04;
+}
+
+/* ── Testimonial ── */
+.plokitch-landing .landing-testimonial-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.plokitch-landing .landing-testimonial-carousel-viewport {
+  overflow: hidden;
+}
+
+.plokitch-landing .landing-testimonial-carousel-track {
+  display: flex;
+}
+
+.plokitch-landing .landing-testimonial-carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 0 48px;
+}
+
+.plokitch-landing .landing-testimonial-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.plokitch-landing .landing-testimonial-carousel-btn:hover {
+  opacity: 0.8;
+}
+
+.plokitch-landing .landing-testimonial-carousel-btn-prev {
+  left: 0;
+}
+
+.plokitch-landing .landing-testimonial-carousel-btn-next {
+  right: 0;
+}
+
+.plokitch-landing .landing-testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.plokitch-landing .landing-testimonial-card {
+  background-color: #150702;
+  border-radius: 32px;
+  padding: 48px 40px 40px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.plokitch-landing .landing-testimonial-quote-icon {
+  color: #ff9b04;
+  flex-shrink: 0;
+}
+
+.plokitch-landing .landing-testimonial-quote {
+  font-size: 18px;
+  line-height: 160%;
+  text-align: center;
+  color: #ffffff;
+  margin: 0;
+  max-width: 640px;
+}
+
+.plokitch-landing .landing-testimonial-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.plokitch-landing .landing-testimonial-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.plokitch-landing .landing-testimonial-name {
+  font-family: var(--landing-font-headline);
+  font-size: 18px;
+  color: #ff9b04;
+  margin: 0;
+  text-align: center;
+}
+
+.plokitch-landing .landing-testimonial-role {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  text-align: center;
+}
+
+/* ── Bakers grid ── */
+.plokitch-landing .landing-bakers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-bakers-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.plokitch-landing .landing-bakers-all {
+  text-align: center;
+  margin: 32px 0 0;
+}
+
+.plokitch-landing .landing-bakers-all a {
+  font-family: var(--landing-font-headline);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--landing-navy);
+  text-decoration: none;
+}
+
+.plokitch-landing .landing-bakers-all a:hover {
+  opacity: 0.7;
+}
+
+/* ── Baker card — pill 144px radius, name above image ── */
+.plokitch-landing .landing-baker-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.plokitch-landing .landing-baker-card-inner {
+  background-color: #111111;
+  border: 1px solid var(--landing-navy);
+  border-radius: 144px;
+  overflow: hidden;
+  padding: 32px 24px 0;
+  text-align: center;
+}
+
+.plokitch-landing .landing-baker-card-head {
+  margin-bottom: 16px;
+}
+
+.plokitch-landing .landing-baker-card-figure {
+  margin: 0;
+  border-radius: 0 0 144px 144px;
+  overflow: hidden;
+}
+
+.plokitch-landing .landing-baker-card-figure img {
+  width: 100%;
+  aspect-ratio: 992 / 1140;
+  object-fit: cover;
+  display: block;
+}
+
+.plokitch-landing .landing-baker-name {
+  font-family: var(--landing-font-headline);
+  font-size: 19px;
+  color: var(--landing-gold);
+  margin: 0 0 4px;
+}
+
+.plokitch-landing .landing-baker-role {
+  font-size: 15px;
+  color: var(--landing-white);
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* ── Foods section — peach band + masonry grid ── */
+.plokitch-landing .landing-foods-section {
+  position: relative;
+  background-color: #fecb7d;
+  overflow: hidden;
+}
+
+.plokitch-landing .landing-foods-wave-top-edge,
+.plokitch-landing .landing-foods-wave-bottom-edge {
+  line-height: 0;
+  width: 100%;
+}
+
+.plokitch-landing .landing-foods-wave-top-edge img,
+.plokitch-landing .landing-foods-wave-bottom-edge img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.plokitch-landing .landing-foods-grid-wrap {
+  padding: 48px 20px 64px;
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-foods-grid-wrap {
+    padding: 64px 80px 80px;
+  }
+}
+
+.plokitch-landing .landing-foods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 180px;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-foods-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 200px;
+  }
+}
+
+.plokitch-landing .landing-foods-grid-item {
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.plokitch-landing .landing-foods-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.plokitch-landing .landing-foods-span-tall {
+  grid-row: span 2;
+}
+
+.plokitch-landing .landing-foods-span-short {
+  grid-row: span 1;
+}
+
+/* Legacy ticker (unused) */
+.plokitch-landing .landing-foods-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  line-height: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.plokitch-landing .landing-foods-ticker {
+  overflow: hidden;
+  padding: 24px 0;
+}
+
+.plokitch-landing .landing-foods-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  animation: landing-foods-scroll 40s linear infinite;
+}
+
+.plokitch-landing .landing-foods-ticker-img {
+  height: 280px;
+  width: auto;
+  border-radius: 24px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+@keyframes landing-foods-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes landing-wave-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Schedule section ── */
+.plokitch-landing .landing-section-schedule {
+  background-color: var(--landing-cream);
+  padding: 80px 20px;
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-section-schedule {
+    padding: 144px 158px;
+  }
+}
+
+.plokitch-landing .landing-section-schedule-inner {
+  max-width: 864px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.plokitch-landing .landing-schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-schedule-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+.plokitch-landing .landing-schedule-form,
+.plokitch-landing .landing-schedule-hours {
+  background-color: var(--landing-teal);
+  border-radius: 24px;
+  padding: 48px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.plokitch-landing.loafly-extraction .landing-schedule-form {
+  background-color: #642714;
+}
+
+.plokitch-landing.loafly-extraction .landing-schedule-hours {
+  background-color: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.plokitch-landing .landing-schedule-hours-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.plokitch-landing .landing-schedule-hours-panel {
+  background-color: #642714;
+  padding: 32px 24px 40px;
+  text-align: center;
+}
+
+.plokitch-landing .landing-schedule-form-title {
+  font-family: var(--landing-font-headline);
+  font-size: 22px;
+  color: var(--landing-gold);
+  margin: 0 0 24px;
+}
+
+.plokitch-landing .landing-schedule-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.plokitch-landing .landing-schedule-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.plokitch-landing .landing-schedule-hours-day {
+  font-size: 16px;
+  color: var(--landing-gold);
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.plokitch-landing .landing-schedule-hours-time {
+  font-size: 18px;
+  color: var(--landing-white);
+  text-align: center;
+  margin: 0;
+}
+
+.plokitch-landing .landing-schedule-hours-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.plokitch-landing .landing-schedule-hours > *:not(.landing-schedule-hours-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.plokitch-landing .landing-btn-submit-wide {
+  width: 100%;
+  border-radius: 84px;
+  padding: 16px 24px;
+}
+
+/* ── Blog card ── */
+.plokitch-landing .landing-blog-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--landing-cream);
+  border-radius: 32px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+
+.plokitch-landing .landing-blog-card-image-wrap {
+  padding: 0;
+  background-color: #f5f0e0;
+}
+
+.plokitch-landing .landing-blog-card-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  padding: 24px;
+}
+
+.plokitch-landing .landing-blog-card-body {
+  margin: 0 16px 16px;
+  padding: 24px 20px 20px;
+  background-color: #150702;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.plokitch-landing .landing-blog-card-title {
+  font-family: var(--landing-font-body);
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: left;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.plokitch-landing .landing-blog-card-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background-color: #ff9b04;
+  color: #150702;
+  font-family: var(--landing-font-headline);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.plokitch-landing .landing-newsletter-title-accent {
+  color: var(--landing-gold);
+}
+
+/* ── Newsletter / pre-footer ── */
+.plokitch-landing .landing-newsletter-section {
+  position: relative;
+  background-color: var(--landing-navy);
+  padding: 100px 20px 80px;
+  overflow: hidden;
+}
+
+.plokitch-landing .landing-newsletter-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.plokitch-landing .landing-newsletter-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.plokitch-landing .landing-newsletter-badges {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 24px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.plokitch-landing .landing-newsletter-badges .landing-rotated-badge-wrap {
+  position: static;
+  left: auto;
+  transform: none;
+  margin-bottom: 0;
+}
+
+.plokitch-landing .landing-newsletter-badges .landing-rotated-badge-wrap:nth-child(1) {
+  transform: rotate(-18deg);
+}
+
+.plokitch-landing .landing-newsletter-badges .landing-rotated-badge-wrap:nth-child(2) {
+  transform: rotate(0deg);
+}
+
+.plokitch-landing .landing-newsletter-badges .landing-rotated-badge-wrap:nth-child(3) {
+  transform: rotate(18deg);
+}
+
+.plokitch-landing .landing-newsletter-title {
+  font-family: var(--landing-font-headline);
+  font-size: 42px;
+  line-height: 80%;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--landing-gold);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (min-width: 1200px) {
+  .plokitch-landing .landing-newsletter-title {
+    font-size: 56px;
+  }
+}
+
+.plokitch-landing .landing-newsletter-desc {
+  font-size: 16px;
+  line-height: 140%;
+  color: var(--landing-white);
+  margin: 0;
+}
+
+.plokitch-landing .landing-newsletter-form {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 16px;
+  background-color: rgba(0, 0, 0, 0.35);
+  border-radius: 999px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.plokitch-landing .landing-newsletter-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff6d9;
+  padding: 16px 24px;
+  border-radius: 999px;
+}
+
+.plokitch-landing .landing-newsletter-input::placeholder {
+  color: rgba(255, 246, 217, 0.55);
+}
+
+.plokitch-landing .landing-btn-newsletter {
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 16px 28px;
+  min-width: 140px;
+}
+
+.plokitch-landing .landing-newsletter-success {
+  color: var(--landing-gold);
+  font-size: 16px;
+}
+
+/* ── Loafly extraction footer ── */
+.plokitch-landing .landing-footer-extraction {
+  background-color: var(--landing-navy);
+  padding: 60px 20px 40px;
+}
+
+.plokitch-landing .landing-footer-extraction-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+@media (min-width: 810px) {
+  .plokitch-landing .landing-footer-extraction-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.plokitch-landing .landing-footer-extraction-heading {
+  font-family: var(--landing-font-headline);
+  font-size: 16px;
+  color: var(--landing-gold);
+  margin: 0;
+}
+
+.plokitch-landing .landing-footer-extraction-text,
+.plokitch-landing .landing-footer-extraction-link {
+  font-size: 16px;
+  line-height: 140%;
+  color: #e3d8d5;
+  text-decoration: none;
+}
+
+.plokitch-landing .landing-footer-extraction-link:hover {
+  opacity: 0.7;
+}
+
+.plokitch-landing .landing-footer-extraction-copy {
+  text-align: center;
+  font-size: 16px;
+  color: #e3d8d5;
+  opacity: 0.85;
 }
 

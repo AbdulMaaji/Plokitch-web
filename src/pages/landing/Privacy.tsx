@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
 import LegalLayout, {
   LegalSection,
+  LegalLink,
   P,
   Sub,
   List,
@@ -226,13 +226,13 @@ const sections: LegalSection[] = [
           items={[
             <>
               Email:{" "}
-              <a href="mailto:support@plokitch.app" className="text-[#1B6B72] font-semibold hover:underline">
+              <a href="mailto:support@plokitch.app" className="pk-link">
                 support@plokitch.app
               </a>
             </>,
             <>
               Website:{" "}
-              <a href="https://www.plokitch.app" className="text-[#1B6B72] font-semibold hover:underline">
+              <a href="https://www.plokitch.app" className="pk-link">
                 www.plokitch.app
               </a>
             </>,
@@ -260,9 +260,9 @@ export default function Privacy() {
           This Privacy Policy explains how Plokitch ("we", "our", "us") collects, uses, stores, and
           protects your personal information when you use the Plokitch platform — including its
           website, mobile application, and related services. It should be read alongside the{" "}
-          <Link to="/terms" className="text-[#1B6B72] font-semibold hover:underline">
+          <LegalLink to="/terms">
             Plokitch Customer Terms of Use
-          </Link>
+          </LegalLink>
           , which govern your use of the Platform. By using Plokitch, you agree to this Privacy
           Policy.
         </>

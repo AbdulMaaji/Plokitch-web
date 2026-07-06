@@ -16,8 +16,18 @@ export default {
       fontFamily: {
         heading: ['"Playfair Display"', 'Georgia', 'serif'],
         body: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        lilita: ['"Lilita One"', 'cursive'],
+        inter: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       colors: {
+        pk: {
+          dark: "#150702",
+          orange: "#ff9b04",
+          cream: "#fff6d9",
+          brown: "#642714",
+          amber: "#fecb7d",
+          divider: "#d0c6ae",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

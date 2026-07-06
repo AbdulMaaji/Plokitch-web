@@ -7,6 +7,12 @@ import Home from "./pages/landing/Home.tsx";
 import About from "./pages/landing/About.tsx";
 import Contact from "./pages/landing/Contact.tsx";
 import JoinUs from "./pages/landing/JoinUs.tsx";
+import Category from "./pages/landing/Category.tsx";
+import CategoryProduct from "./pages/landing/CategoryProduct.tsx";
+import Menu from "./pages/landing/Menu.tsx";
+import Vendors from "./pages/landing/Vendors.tsx";
+import Blog from "./pages/landing/Blog.tsx";
+import BlogPost from "./pages/landing/BlogPost.tsx";
 import Terms from "./pages/landing/Terms.tsx";
 import Privacy from "./pages/landing/Privacy.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -63,6 +69,13 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/join" element={<JoinUs />} />
+          <Route path="/category" element={<Category />} />
+          <Route path="/category/:productId" element={<CategoryProduct />} />
+          <Route path="/signup" element={<Navigate to="/auth/register" replace />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/vendors" element={<Vendors />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
 

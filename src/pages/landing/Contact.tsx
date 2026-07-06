@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { Mail, Globe, MapPin, Check } from "lucide-react";
-import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
+import LandingShell from "@/components/landing/LandingShell";
+import PageHero from "@/components/landing/PageHero";
 import { Reveal } from "@/components/landing/Reveal";
-import { API_URL, CONTACT_SUBJECTS } from "@/components/landing/constants";
+import { API_URL, CONTACT_INFO, CONTACT_SUBJECTS } from "@/components/landing/constants";
 
 const DETAILS = [
-  { icon: Mail, label: "Email", value: "support@plokitch.app", href: "mailto:support@plokitch.app" },
+  { icon: Mail, label: "Email", value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
   { icon: Globe, label: "Website", value: "www.plokitch.app", href: "https://www.plokitch.app" },
-  { icon: MapPin, label: "Location", value: "Gombe State, Nigeria", href: undefined },
+  { icon: MapPin, label: "Location", value: CONTACT_INFO.location, href: undefined },
 ];
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -25,9 +26,7 @@ export default function Contact() {
     setForm((prev) => ({ ...prev, [key]: value }));
 
   const fieldClass = (key: keyof typeof form) =>
-    `w-full rounded-xl border bg-white px-4 py-3 text-[15px] text-[#0D1B2A] outline-none transition-colors focus:border-[#1B6B72] ${
-      missing(key) ? "border-[#B8962E] ring-1 ring-[#B8962E]" : "border-black/10"
-    }`;
+    `pk-field ${missing(key) ? "pk-field-error" : ""}`;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -50,57 +49,48 @@ export default function Contact() {
         throw new Error(data.error || "Something went wrong. Please try again.");
       }
       setStatus("success");
-    } catch (err: any) {
-      setErrorMsg(err.message || "Something went wrong. Please try again.");
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      setErrorMsg(message);
       setStatus("error");
     }
   }
 
   return (
-    <div className="plokitch-landing min-h-screen">
-      <Navbar />
+    <LandingShell>
+      <PageHero
+        title="Get in Touch"
+        description="Questions, partnership ideas, or feedback? We'd love to hear from you."
+      />
 
-      {/* HERO */}
-      <section className="bg-[#0D1B2A] py-16 md:py-24">
-        <div className="max-w-3xl mx-auto px-5 md:px-8 text-center">
-          <Reveal>
-            <h1 className="text-[#1B6B72] font-extrabold text-[36px] md:text-[52px]">Get in Touch</h1>
-            <p className="text-white/60 text-[16px] md:text-[18px] mt-5 leading-relaxed">
-              Questions, partnership ideas, or feedback? We'd love to hear from you.
-            </p>
-          </Reveal>
-        </div>
-        <div className="h-1.5 w-full bg-[#B8962E] mt-2" />
-      </section>
-
-      {/* SPLIT */}
-      <section className="bg-white py-12 md:py-20">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-10 md:gap-16">
-          {/* Left — details */}
+      <section className="pk-page-inner">
+        <div className="pk-page-wrap-full pk-page-grid-2">
           <Reveal>
             <div>
-              <h2 className="text-[#0D1B2A] font-extrabold text-[26px] md:text-[32px]">
+              <h2 className="pk-section-title" style={{ fontSize: "clamp(28px, 4vw, 40px)" }}>
                 Talk to the Plokitch team
               </h2>
-              <p className="text-[#475569] text-[15px] leading-relaxed mt-3">
-                Reach us directly, or send a message and we'll get back to you.
+              <p className="pk-body mt-4">
+                Reach us directly, or send a message and we&apos;ll get back to you.
               </p>
 
-              <div className="flex flex-col gap-5 mt-9">
+              <div className="flex flex-col gap-6 mt-9">
                 {DETAILS.map((d) => {
                   const content = (
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#B8962E]/10 flex items-center justify-center shrink-0">
-                        <d.icon size={22} className="text-[#B8962E]" />
+                      <div className="pk-icon-circle shrink-0">
+                        <d.icon size={22} strokeWidth={2} />
                       </div>
                       <div>
-                        <p className="text-[#475569] text-[12px] font-semibold uppercase tracking-wide">{d.label}</p>
-                        <p className="text-[#0D1B2A] text-[16px] font-semibold">{d.value}</p>
+                        <p className="pk-caption">{d.label}</p>
+                        <p className="pk-body" style={{ color: "var(--pk-dark)", fontWeight: 500 }}>
+                          {d.value}
+                        </p>
                       </div>
                     </div>
                   );
                   return d.href ? (
-                    <a key={d.label} href={d.href} className="block hover:opacity-80 transition-opacity">
+                    <a key={d.label} href={d.href} className="block pk-link" style={{ color: "inherit" }}>
                       {content}
                     </a>
                   ) : (
@@ -108,24 +98,29 @@ export default function Contact() {
                   );
                 })}
               </div>
+
+              <p className="pk-body-muted mt-8" style={{ fontSize: "14px" }}>
+                {CONTACT_INFO.hours}
+              </p>
             </div>
           </Reveal>
 
-          {/* Right — form */}
           <Reveal delay={0.1}>
-            <div className="bg-[#FAF6EC] rounded-3xl p-7 md:p-9 border border-black/5">
+            <div className="pk-form-panel">
               {status === "success" ? (
-                <div className="text-center py-10">
-                  <div className="w-14 h-14 rounded-full bg-[#1B6B72] flex items-center justify-center mx-auto">
-                    <Check size={28} className="text-white" />
+                <div className="text-center py-8">
+                  <div className="pk-success-icon">
+                    <Check size={28} strokeWidth={2} />
                   </div>
-                  <h3 className="text-[#0D1B2A] font-bold text-[20px] mt-5">Message received.</h3>
-                  <p className="text-[#475569] text-[15px] mt-2">We'll be in touch within 24 hours.</p>
+                  <h3 className="pk-section-title mt-5" style={{ fontSize: "28px" }}>
+                    Message received.
+                  </h3>
+                  <p className="pk-body mt-2">We&apos;ll be in touch within 24 hours.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
                   <div>
-                    <label className="block text-[13px] font-medium text-[#0D1B2A] mb-1.5">Name</label>
+                    <label className="pk-label">Name</label>
                     <input
                       type="text"
                       value={form.name}
@@ -135,7 +130,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-medium text-[#0D1B2A] mb-1.5">Email</label>
+                    <label className="pk-label">Email</label>
                     <input
                       type="email"
                       value={form.email}
@@ -145,7 +140,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-medium text-[#0D1B2A] mb-1.5">Subject</label>
+                    <label className="pk-label">Subject</label>
                     <select
                       value={form.subject}
                       onChange={(e) => update("subject", e.target.value)}
@@ -153,12 +148,14 @@ export default function Contact() {
                     >
                       <option value="">Select a subject…</option>
                       {CONTACT_SUBJECTS.map((s) => (
-                        <option key={s} value={s}>{s}</option>
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
                       ))}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[13px] font-medium text-[#0D1B2A] mb-1.5">Message</label>
+                    <label className="pk-label">Message</label>
                     <textarea
                       value={form.message}
                       onChange={(e) => update("message", e.target.value)}
@@ -169,13 +166,15 @@ export default function Contact() {
                   </div>
 
                   {status === "error" && (
-                    <p className="text-[#c0392b] text-[14px] font-medium">{errorMsg}</p>
+                    <p className="pk-body" style={{ color: "#c0392b", fontSize: "14px" }}>
+                      {errorMsg}
+                    </p>
                   )}
 
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="mt-2 w-full py-3.5 rounded-full bg-[#B8962E] text-[#0D1B2A] text-[15px] font-bold hover:bg-[#9c7e26] transition-colors disabled:opacity-60"
+                    className="pk-btn-primary w-full mt-2"
                   >
                     {status === "submitting" ? "Sending…" : "Send Message"}
                   </button>
@@ -187,6 +186,6 @@ export default function Contact() {
       </section>
 
       <Footer />
-    </div>
+    </LandingShell>
   );
 }

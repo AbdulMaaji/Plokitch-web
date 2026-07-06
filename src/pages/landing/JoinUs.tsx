@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check } from "lucide-react";
-import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
+import LandingShell from "@/components/landing/LandingShell";
+import PageHero from "@/components/landing/PageHero";
 import { Reveal } from "@/components/landing/Reveal";
 import { API_URL, DELIVERY_ZONES, CUISINE_TYPES } from "@/components/landing/constants";
 
@@ -18,7 +19,6 @@ const OPTIONS: { type: JoinType; emoji: string; title: string; desc: string }[] 
 const ZONE_NAMES = DELIVERY_ZONES.map((z) => z.name);
 const VEHICLE_TYPES = ["Motorcycle", "Bicycle", "Car"];
 
-// Display-only zone labels (option values are unchanged).
 const zoneLabel = (zone: string) =>
   zone === "North-Eastern University" ? "North-Eastern University Area" : zone;
 
@@ -35,19 +35,15 @@ async function postApplication(path: string, body: Record<string, unknown>) {
   return res.json();
 }
 
-// ── shared field styling ──────────────────────────────────────
-const labelCls = "block text-[13px] font-medium text-[#0D1B2A] mb-1.5";
-const fieldCls = (error: boolean) =>
-  `w-full rounded-xl border bg-white px-4 py-3 text-[15px] text-[#0D1B2A] outline-none transition-colors focus:border-[#1B6B72] ${
-    error ? "border-[#B8962E] ring-1 ring-[#B8962E]" : "border-black/10"
-  }`;
+const labelCls = "pk-label";
+const fieldCls = (error: boolean) => `pk-field ${error ? "pk-field-error" : ""}`;
 
 function SubmitButton({ loading }: { loading: boolean }) {
   return (
     <button
       type="submit"
       disabled={loading}
-      className="mt-2 w-full py-3.5 rounded-full bg-[#B8962E] text-[#0D1B2A] text-[15px] font-bold hover:bg-[#9c7e26] transition-colors disabled:opacity-60"
+      className="pk-btn-primary w-full mt-2"
     >
       {loading ? "Submitting…" : "Submit Application"}
     </button>
@@ -56,12 +52,12 @@ function SubmitButton({ loading }: { loading: boolean }) {
 
 function SuccessBlock() {
   return (
-    <div className="text-center py-10">
-      <div className="w-14 h-14 rounded-full bg-[#1B6B72] flex items-center justify-center mx-auto">
-        <Check size={28} className="text-white" />
+    <div className="text-center py-8">
+      <div className="pk-success-icon">
+        <Check size={28} strokeWidth={2} />
       </div>
-      <h3 className="text-[#0D1B2A] font-bold text-[20px] mt-5">Application submitted!</h3>
-      <p className="text-[#475569] text-[15px] mt-2 max-w-md mx-auto">
+      <h3 className="pk-section-title mt-5" style={{ fontSize: "28px" }}>Application submitted!</h3>
+      <p className="pk-body mt-2 max-w-md mx-auto">
         Our team will review and reach out within 2–3 business days.
       </p>
     </div>
@@ -82,7 +78,10 @@ function ChipMultiSelect({
   labelFor?: (value: string) => string;
 }) {
   return (
-    <div className={`flex flex-wrap gap-2 ${error ? "ring-1 ring-[#B8962E] rounded-xl p-2" : ""}`}>
+    <div
+      className={`flex flex-wrap gap-2 ${error ? "rounded-lg p-2" : ""}`}
+      style={error ? { outline: "1px solid var(--pk-orange)", borderRadius: "8px", padding: "8px" } : undefined}
+    >
       {options.map((opt) => {
         const active = selected.includes(opt);
         return (
@@ -90,11 +89,8 @@ function ChipMultiSelect({
             key={opt}
             type="button"
             onClick={() => onToggle(opt)}
-            className={`px-3.5 py-2 rounded-full text-[13px] font-medium border transition-colors ${
-              active
-                ? "bg-[#1B6B72] text-white border-[#1B6B72]"
-                : "bg-white text-[#475569] border-black/10 hover:border-[#1B6B72]/50"
-            }`}
+            className={`pk-shop-filter-tab${active ? " pk-shop-filter-tab-active" : ""}`}
+            style={{ fontSize: "13px", textTransform: "none" }}
           >
             {labelFor ? labelFor(opt) : opt}
           </button>
@@ -104,7 +100,6 @@ function ChipMultiSelect({
   );
 }
 
-// ── Vendor / Home Chef form ───────────────────────────────────
 function VendorForm({ isHomeChef }: { isHomeChef: boolean }) {
   const [form, setForm] = useState({
     businessName: "",
@@ -185,13 +180,12 @@ function VendorForm({ isHomeChef }: { isHomeChef: boolean }) {
         <label className={labelCls}>Tell us about your kitchen</label>
         <textarea rows={4} className={`${fieldCls(false)} resize-none`} value={form.kitchenBio} onChange={(e) => set("kitchenBio", e.target.value)} placeholder="What do you cook best? How long have you been cooking?" />
       </div>
-      {error && <p className="sm:col-span-2 text-[#c0392b] text-[14px] font-medium">{error}</p>}
+      {error && <p className="sm:col-span-2 pk-body" style={{ color: "#c0392b", fontSize: "14px" }}>{error}</p>}
       <div className="sm:col-span-2"><SubmitButton loading={loading} /></div>
     </form>
   );
 }
 
-// ── Single rider form ─────────────────────────────────────────
 function RiderForm() {
   const [form, setForm] = useState({
     contactName: "",
@@ -261,13 +255,12 @@ function RiderForm() {
           {ZONE_NAMES.map((z) => <option key={z} value={z}>{zoneLabel(z)}</option>)}
         </select>
       </div>
-      {error && <p className="sm:col-span-2 text-[#c0392b] text-[14px] font-medium">{error}</p>}
+      {error && <p className="sm:col-span-2 pk-body" style={{ color: "#c0392b", fontSize: "14px" }}>{error}</p>}
       <div className="sm:col-span-2"><SubmitButton loading={loading} /></div>
     </form>
   );
 }
 
-// ── Delivery company form ─────────────────────────────────────
 function FleetForm() {
   const [form, setForm] = useState({
     companyName: "",
@@ -336,7 +329,9 @@ function FleetForm() {
       <div>
         <label className={labelCls}>RC Number</label>
         <input className={fieldCls(false)} value={form.rcNumber} onChange={(e) => set("rcNumber", e.target.value)} placeholder="CAC registration number" />
-        <p className="text-[12px] text-[#475569] mt-1.5">Required for formal partnership agreements.</p>
+        <p className="pk-body-muted mt-1.5" style={{ fontSize: "12px" }}>
+          Required for formal partnership agreements.
+        </p>
       </div>
       <div>
         <label className={labelCls}>Estimated Fleet Size</label>
@@ -346,7 +341,7 @@ function FleetForm() {
         <label className={labelCls}>Operating Zones</label>
         <ChipMultiSelect options={ZONE_NAMES} selected={operatingZones} error={false} labelFor={zoneLabel} onToggle={(v) => setOperatingZones((p) => p.includes(v) ? p.filter((x) => x !== v) : [...p, v])} />
       </div>
-      {error && <p className="sm:col-span-2 text-[#c0392b] text-[14px] font-medium">{error}</p>}
+      {error && <p className="sm:col-span-2 pk-body" style={{ color: "#c0392b", fontSize: "14px" }}>{error}</p>}
       <div className="sm:col-span-2"><SubmitButton loading={loading} /></div>
     </form>
   );
@@ -374,44 +369,27 @@ export default function JoinUs() {
   const activeTitle = OPTIONS.find((o) => o.type === selected)?.title;
 
   return (
-    <div className="plokitch-landing min-h-screen">
-      <Navbar />
+    <LandingShell>
+      <PageHero
+        title="Join the Plokitch Movement"
+        description="Whether you're a home chef, a restaurant, a rider, or a delivery company — there's a place for you on Plokitch."
+      />
 
-      {/* HERO */}
-      <section className="bg-[#0D1B2A] py-16 md:py-24">
-        <div className="max-w-3xl mx-auto px-5 md:px-8 text-center">
-          <Reveal>
-            <h1 className="text-white font-extrabold text-[34px] md:text-[50px] leading-[1.1]">
-              Join the Plokitch Movement
-            </h1>
-            <p className="text-white/60 text-[16px] md:text-[18px] mt-5 leading-relaxed">
-              Whether you're a home chef, a restaurant, a rider, or a delivery company —
-              there's a place for you on Plokitch.
-            </p>
-          </Reveal>
-        </div>
-        <div className="h-1.5 w-full bg-[#B8962E] mt-2" />
-      </section>
-
-      {/* OPTION CARDS + INLINE FORM */}
-      <section className="bg-white py-12 md:py-20">
-        <div className="max-w-5xl mx-auto px-5 md:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <section className="pk-page-inner">
+        <div className="pk-page-wrap-full pk-page-stack">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full">
             {OPTIONS.map((opt) => {
               const active = selected === opt.type;
               return (
                 <button
                   key={opt.type}
+                  type="button"
                   onClick={() => setSelected(active ? null : opt.type)}
-                  className={`text-left rounded-2xl border-2 p-6 transition-all duration-200 ${
-                    active
-                      ? "border-[#0D1B2A] bg-[#0D1B2A] shadow-[0_20px_50px_-15px_rgba(13,27,42,0.5)]"
-                      : "border-[#1B6B72]/40 bg-white hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_rgba(13,27,42,0.35)] hover:border-[#1B6B72]"
-                  }`}
+                  className={`pk-join-option${active ? " pk-join-option-active" : ""}`}
                 >
                   <div className="text-[32px] leading-none">{opt.emoji}</div>
-                  <h3 className={`font-bold text-[19px] mt-4 ${active ? "text-white" : "text-[#0D1B2A]"}`}>{opt.title}</h3>
-                  <p className={`text-[14px] mt-1.5 leading-relaxed ${active ? "text-white/65" : "text-[#475569]"}`}>{opt.desc}</p>
+                  <h3>{opt.title}</h3>
+                  <p>{opt.desc}</p>
                 </button>
               );
             })}
@@ -425,9 +403,9 @@ export default function JoinUs() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
-                className="mt-8 bg-[#FAF6EC] rounded-3xl p-7 md:p-9 border border-black/5"
+                className="pk-form-panel w-full"
               >
-                <h2 className="text-[#0D1B2A] font-extrabold text-[22px] md:text-[26px] mb-6">
+                <h2 className="pk-section-title mb-6" style={{ fontSize: "28px" }}>
                   {activeTitle} Application
                 </h2>
                 {renderForm()}
@@ -437,23 +415,19 @@ export default function JoinUs() {
         </div>
       </section>
 
-      {/* WHAT HAPPENS NEXT */}
-      <section className="bg-[#FAF6EC] py-12 md:py-20">
-        <div className="max-w-7xl mx-auto px-5 md:px-8">
+      <section className="pk-section">
+        <div className="pk-page-wrap-full pk-page-stack">
           <Reveal>
-            <h2 className="text-[#0D1B2A] font-extrabold text-[30px] md:text-[40px] text-center">
-              What Happens Next
-            </h2>
+            <h2 className="pk-section-title text-center">What Happens Next</h2>
           </Reveal>
-          <div className="grid md:grid-cols-3 gap-6 mt-12">
+
+          <div className="pk-page-grid-3">
             {STEPS.map((step, i) => (
               <Reveal key={step.n} delay={i * 0.1}>
-                <div className="bg-white rounded-2xl p-7 h-full border border-black/5 text-center">
-                  <div className="w-12 h-12 rounded-full bg-[#B8962E] text-[#0D1B2A] font-extrabold text-[18px] flex items-center justify-center mx-auto">
-                    {step.n}
-                  </div>
-                  <h3 className="text-[#0D1B2A] font-bold text-[18px] mt-5">{step.title}</h3>
-                  <p className="text-[#475569] text-[15px] leading-relaxed mt-2">{step.body}</p>
+                <div className="pk-step-card">
+                  <div className="pk-step-num">{step.n}</div>
+                  <h3>{step.title}</h3>
+                  <p className="pk-body mt-2">{step.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -462,6 +436,6 @@ export default function JoinUs() {
       </section>
 
       <Footer />
-    </div>
+    </LandingShell>
   );
 }
