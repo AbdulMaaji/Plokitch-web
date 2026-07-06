@@ -1,223 +1,404 @@
+import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Store, ShoppingBag, Bike, MapPin } from "lucide-react";
-import Navbar from "@/components/landing/Navbar";
+import useEmblaCarousel from "embla-carousel-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Footer from "@/components/landing/Footer";
-import { Reveal } from "@/components/landing/Reveal";
-import heroFood from "@/assets/landing/hero-food.jpg";
-import kitchenVendor from "@/assets/landing/kitchen-vendor.jpg";
-import deliveryRider from "@/assets/landing/delivery-rider.jpg";
-import communityNorth from "@/assets/landing/community-north.jpg";
-import vendorCard1 from "@/assets/landing/vendor-card-1.jpg";
-import vendorCard2 from "@/assets/landing/vendor-card-2.jpg";
-import vendorCard3 from "@/assets/landing/vendor-card-3.jpg";
+import LandingShell from "@/components/landing/LandingShell";
+import ProductCard from "@/components/landing/ProductCard";
+import { useLandingBody } from "@/components/landing/useLandingBody";
+import { API_URL } from "@/components/landing/constants";
+import {
+  HERO,
+  CATEGORY_SECTION,
+  PRODUCT_CARDS,
+  TESTIMONIAL_SECTION,
+  VENDORS_SECTION,
+  GALLERY_IMAGES,
+  ORDER_SECTION,
+  BLOG_SECTION,
+  NEWSLETTER_SECTION,
+} from "@/components/landing/plokitchHomeSpec";
 
-const hideOnError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-  e.currentTarget.style.display = "none";
-};
-
-const HOW_IT_WORKS = [
-  {
-    icon: Store,
-    title: "Browse Local Kitchens",
-    body: "Find verified home chefs and restaurants near you, all in one clean feed.",
-  },
-  {
-    icon: ShoppingBag,
-    title: "Place Your Order",
-    body: "Choose your dishes and pay securely via Paystack — no haggling, no stress.",
-  },
-  {
-    icon: Bike,
-    title: "Track Your Delivery",
-    body: "Follow your rider live, from the kitchen door all the way to yours.",
-  },
-];
-
-const VENDORS = [
-  {
-    name: "Mama Halima's Kitchen",
-    cuisine: "Northern Nigerian · Tuwo & Miyan",
-    image: vendorCard1,
-  },
-  {
-    name: "Gombe Grill House",
-    cuisine: "Suya, Asun & Open-Flame Grills",
-    image: vendorCard2,
-  },
-  {
-    name: "Sweet Crumbs Patisserie",
-    cuisine: "Pastries, Cakes & Small Chops",
-    image: vendorCard3,
-  },
-];
-
-const WHY = [
-  {
-    title: "Built for Gombe",
-    body: "Plokitch is rooted in the food culture we grew up on — tuwo, miyan kuka, suya nights and pots of jollof. We put the kitchens of real home cooks and local entrepreneurs in front of the people who already love their food.",
-    image: communityNorth,
-  },
-  {
-    title: "Delivery You Can Count On",
-    body: "Fixed delivery rates by zone — no surge pricing, no hidden fees. You always know what to expect before you confirm your order.",
-    image: deliveryRider,
-  },
-  {
-    title: "Earn as a Partner",
-    body: "Vendors keep more of every sale, and riders earn on every delivery they complete. Plokitch is built so the people doing the work are the people who get paid.",
-    image: kitchenVendor,
-  },
-];
-
-const GoldRule = () => <div className="h-px w-full bg-[#B8962E]/25" />;
-
-export default function Home() {
+function WaveTop() {
   return (
-    <div className="plokitch-landing min-h-screen">
-      <Navbar />
+    <div className="pk-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,0 L0,0 Z"
+          fill="#fff6d9"
+        />
+        <path
+          d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"
+          fill="#fecb7d"
+        />
+      </svg>
+    </div>
+  );
+}
 
-      {/* HERO */}
-      <section className="relative bg-[#0D1B2A] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 py-14 md:py-24 grid md:grid-cols-2 gap-10 md:gap-12 items-center">
-          <Reveal>
-            <div>
-              <h1 className="text-white font-extrabold leading-[1.05] text-[40px] sm:text-[48px] lg:text-[56px]">
-                Real Food. Real Kitchens. Delivered.
-              </h1>
-              <p className="text-[#1B6B72] text-[18px] md:text-[20px] font-medium mt-5 leading-relaxed">
-                Discover home chefs and local restaurants in Gombe — order fresh,
-                support local, eat well.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                <Link
-                  to="/customer/discover"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#B8962E] text-[#0D1B2A] text-[15px] font-bold hover:bg-[#9c7e26] transition-colors"
-                >
-                  Order Now <ArrowRight size={18} />
-                </Link>
-                <Link
-                  to="/join"
-                  className="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-[#1B6B72] text-white text-[15px] font-semibold hover:bg-[#1B6B72] transition-colors"
-                >
-                  Become a Vendor
-                </Link>
+function WaveBottom() {
+  return (
+    <div className="pk-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0,40 C240,0 480,80 720,40 C960,0 1200,80 1440,40 L1440,80 L0,80 Z"
+          fill="#fecb7d"
+        />
+        <path
+          d="M0,40 C240,0 480,80 720,40 C960,0 1200,80 1440,40 L1440,0 L0,0 Z"
+          fill="#fff6d9"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function SectionTag({ label, rotation }: { label: string; rotation: number }) {
+  return (
+    <span className="pk-tag" style={{ transform: `rotate(${rotation}deg)` }}>
+      {label}
+    </span>
+  );
+}
+
+function CategoryCarousel() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: true });
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+
+  return (
+    <div className="pk-category-carousel">
+      <button type="button" className="pk-carousel-arrow pk-carousel-arrow-prev" onClick={scrollPrev} aria-label="Previous">
+        &lt;
+      </button>
+      <div className="pk-category-track-wrap" ref={emblaRef}>
+        <div className="pk-category-track">
+          {CATEGORY_SECTION.categories.map((cat) => (
+            <Link key={cat.name} to={cat.href} className="pk-category-item">
+              <div className="pk-category-image-wrap">
+                <img src={cat.image} alt={cat.name} loading="lazy" />
               </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <div className="relative">
-              <div className="rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10">
-                <img
-                  src={heroFood}
-                  alt="Freshly prepared local food"
-                  onError={hideOnError}
-                  className="w-full h-[280px] sm:h-[360px] md:h-[440px] object-cover"
-                  loading="eager"
-                />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Gold accent stripe at bottom of hero */}
-        <div className="h-1.5 w-full bg-[#B8962E]" />
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="bg-[#0D1B2A] py-12 md:py-20">
-        <div className="max-w-7xl mx-auto px-5 md:px-8">
-          <Reveal>
-            <h2 className="text-white font-extrabold text-[30px] md:text-[40px] text-center">
-              How Plokitch Works
-            </h2>
-            <p className="text-white/55 text-center max-w-xl mx-auto mt-3 text-[15px]">
-              From browsing to your front door — three simple steps.
-            </p>
-          </Reveal>
-
-          <div className="grid md:grid-cols-3 gap-6 mt-12">
-            {HOW_IT_WORKS.map((step, i) => (
-              <Reveal key={step.title} delay={i * 0.1}>
-                <div className="bg-white rounded-2xl p-7 border-l-4 border-[#B8962E] h-full shadow-[0_10px_40px_-12px_rgba(0,0,0,0.5)]">
-                  <div className="w-12 h-12 rounded-xl bg-[#1B6B72]/10 flex items-center justify-center">
-                    <step.icon size={24} className="text-[#1B6B72]" />
-                  </div>
-                  <h3 className="text-[#0D1B2A] font-bold text-[19px] mt-5">{step.title}</h3>
-                  <p className="text-[#475569] text-[15px] leading-relaxed mt-2">{step.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* VENDOR SPOTLIGHT */}
-      <section className="bg-[#FAF6EC] py-12 md:py-20">
-        <div className="max-w-7xl mx-auto px-5 md:px-8">
-          <Reveal>
-            <h2 className="text-[#0D1B2A] font-extrabold text-[30px] md:text-[40px] text-center">
-              Kitchens You Can Trust
-            </h2>
-            <p className="text-[#475569] text-center max-w-xl mx-auto mt-3 text-[15px]">
-              A taste of the local kitchens cooking on Plokitch.
-            </p>
-          </Reveal>
-
-          <div className="grid md:grid-cols-3 gap-6 mt-12">
-            {VENDORS.map((v, i) => (
-              <Reveal key={v.name} delay={i * 0.1}>
-                <div className="bg-white rounded-2xl overflow-hidden border border-black/5 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] h-full flex flex-col">
-                  <img src={v.image} alt={v.name} onError={hideOnError} className="w-full h-48 object-cover" loading="lazy" />
-                  <div className="p-6 flex flex-col flex-1">
-                    <h3 className="text-[#0D1B2A] font-bold text-[18px]">{v.name}</h3>
-                    <p className="text-[#475569] text-[14px] mt-1 flex items-center gap-1.5">
-                      <MapPin size={14} className="text-[#1B6B72]" /> {v.cuisine}
-                    </p>
-                    <Link
-                      to="/customer/discover"
-                      className="mt-5 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1B6B72] text-white text-[14px] font-semibold hover:bg-[#155257] transition-colors"
-                    >
-                      Order Now <ArrowRight size={16} />
-                    </Link>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="bg-white">
-        <div className="max-w-7xl mx-auto px-5 md:px-8">
-          <GoldRule />
+              <span className="pk-category-label">{cat.name}</span>
+            </Link>
+          ))}
         </div>
       </div>
+      <button type="button" className="pk-carousel-arrow pk-carousel-arrow-next" onClick={scrollNext} aria-label="Next">
+        &gt;
+      </button>
+    </div>
+  );
+}
 
-      {/* WHY PLOKITCH */}
-      <section className="bg-white py-12 md:py-20">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-16 md:gap-24">
-          {WHY.map((row, i) => {
-            const imageFirst = i % 2 === 0;
-            return (
-              <Reveal key={row.title}>
-                <div className="grid md:grid-cols-2 gap-8 md:gap-14 items-center">
-                  <div className={`rounded-3xl overflow-hidden shadow-xl ${imageFirst ? "md:order-1" : "md:order-2"}`}>
-                    <img src={row.image} alt={row.title} onError={hideOnError} className="w-full h-[260px] md:h-[360px] object-cover" loading="lazy" />
-                  </div>
-                  <div className={imageFirst ? "md:order-2" : "md:order-1"}>
-                    <div className="w-12 h-1 bg-[#B8962E] rounded-full mb-5" />
-                    <h3 className="text-[#0D1B2A] font-extrabold text-[26px] md:text-[32px]">{row.title}</h3>
-                    <p className="text-[#475569] text-[16px] leading-relaxed mt-4">{row.body}</p>
-                  </div>
+function TestimonialCarousel() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "center", loop: true });
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+
+  return (
+    <div className="pk-testimonial-wrap">
+      <button type="button" className="pk-testimonial-arrow pk-testimonial-arrow-prev" onClick={scrollPrev} aria-label="Previous">
+        <ChevronLeft size={20} strokeWidth={2.5} />
+      </button>
+      <div className="pk-testimonial-viewport" ref={emblaRef}>
+        <div className="pk-testimonial-track">
+          {TESTIMONIAL_SECTION.items.map((item) => (
+            <div key={item.name} className="pk-testimonial-slide">
+              <div className="pk-testimonial-card">
+                <div className="pk-testimonial-quote-mark">&ldquo;</div>
+                <p className="pk-testimonial-text">{item.quote}</p>
+                <div className="pk-testimonial-author">
+                  <img src={item.image} alt={item.name} className="pk-testimonial-avatar" loading="lazy" />
+                  <p className="pk-testimonial-name">{item.name}</p>
+                  <p className="pk-testimonial-role">{item.role}</p>
                 </div>
-              </Reveal>
-            );
-          })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <button type="button" className="pk-testimonial-arrow pk-testimonial-arrow-next" onClick={scrollNext} aria-label="Next">
+        <ChevronRight size={20} strokeWidth={2.5} />
+      </button>
+    </div>
+  );
+}
+
+type OrderStatus = "idle" | "submitting" | "success" | "error";
+
+export default function Home() {
+  useLandingBody();
+
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterDone, setNewsletterDone] = useState(false);
+
+  const [orderForm, setOrderForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [orderStatus, setOrderStatus] = useState<OrderStatus>("idle");
+  const [orderError, setOrderError] = useState("");
+
+  async function handleOrderSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!orderForm.name.trim() || !orderForm.email.trim()) return;
+
+    setOrderStatus("submitting");
+    setOrderError("");
+    try {
+      const res = await fetch(`${API_URL}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: orderForm.name,
+          email: orderForm.email,
+          subject: "Order Request",
+          message: `Phone: ${orderForm.phone || "N/A"}\n\n${orderForm.message}`,
+        }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Something went wrong. Please try again.");
+      }
+      setOrderStatus("success");
+    } catch (err: unknown) {
+      setOrderError(err instanceof Error ? err.message : "Something went wrong.");
+      setOrderStatus("error");
+    }
+  }
+
+  function handleNewsletter(e: React.FormEvent) {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    setNewsletterDone(true);
+  }
+
+  return (
+    <LandingShell>
+
+      {/* SECTION 2 — HERO */}
+      <section className="pk-hero" aria-label="Hero">
+        <div className="pk-hero-images" aria-hidden="true">
+          <div className="pk-hero-image-wrap pk-hero-image-side">
+            <img src={HERO.images[0]} alt="" loading="eager" />
+          </div>
+          <div className="pk-hero-image-wrap pk-hero-image-center">
+            <img src={HERO.images[1]} alt="" loading="eager" />
+          </div>
+          <div className="pk-hero-image-wrap pk-hero-image-side">
+            <img src={HERO.images[2]} alt="" loading="lazy" />
+          </div>
+        </div>
+        <div className="pk-hero-content">
+          <h1 className="pk-hero-title">{HERO.title}</h1>
+          <Link to={HERO.ctaHref} className="pk-hero-cta">
+            {HERO.cta}
+          </Link>
         </div>
       </section>
 
+      {/* SECTION 3 — CATEGORY + PRODUCTS */}
+      <section className="pk-section pk-category-section" aria-label="Category">
+        <div className="pk-section-header">
+          <SectionTag label={CATEGORY_SECTION.badge} rotation={CATEGORY_SECTION.badgeRotation} />
+          <h2 className="pk-section-title">{CATEGORY_SECTION.title}</h2>
+        </div>
+
+        <CategoryCarousel />
+        <hr className="pk-category-divider" />
+
+        <div className="pk-product-grid">
+          {PRODUCT_CARDS.map((product) => (
+            <ProductCard
+              key={product.name}
+              name={product.name}
+              price={product.price}
+              image={product.image}
+              href={product.href}
+              theme={product.theme}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 4 — TESTIMONIALS */}
+      <section className="pk-section" aria-label="Testimonials">
+        <div className="pk-section-header">
+          <SectionTag label={TESTIMONIAL_SECTION.badge} rotation={TESTIMONIAL_SECTION.badgeRotation} />
+          <h2 className="pk-section-title">{TESTIMONIAL_SECTION.title}</h2>
+        </div>
+        <TestimonialCarousel />
+      </section>
+
+      {/* SECTION 5 — VENDORS */}
+      <section className="pk-section" aria-label="Vendors">
+        <div className="pk-section-header">
+          <SectionTag label={VENDORS_SECTION.badge} rotation={VENDORS_SECTION.badgeRotation} />
+          <h2 className="pk-section-title">{VENDORS_SECTION.title}</h2>
+        </div>
+
+        <div className="pk-vendors-grid">
+          {VENDORS_SECTION.items.map((vendor) => (
+            <Link key={vendor.name} to={vendor.href} className="pk-vendor-card">
+              <p className="pk-vendor-name">{vendor.name}</p>
+              <p className="pk-vendor-role">{vendor.role}</p>
+              <div className="pk-vendor-image-wrap">
+                <img src={vendor.image} alt={vendor.name} className="pk-vendor-image" loading="lazy" />
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <p className="pk-vendors-all">
+          <Link to="/vendors">All Vendors &gt;</Link>
+        </p>
+      </section>
+
+      {/* SECTION 6 — GALLERY */}
+      <section className="pk-gallery-section" aria-label="Gallery">
+        <WaveTop />
+        <div className="pk-gallery-grid-wrap">
+          <div className="pk-gallery-grid">
+            {GALLERY_IMAGES.map((item) => (
+              <div key={item.src} className={`pk-gallery-item ${item.span}`}>
+                <img src={item.src} alt={item.alt} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <WaveBottom />
+      </section>
+
+      {/* SECTION 7 — ORDER */}
+      <section className="pk-section" aria-label="Order">
+        <div className="pk-section-header">
+          <SectionTag label={ORDER_SECTION.badge} rotation={ORDER_SECTION.badgeRotation} />
+          <h2 className="pk-section-title">{ORDER_SECTION.title}</h2>
+        </div>
+
+        <div className="pk-order-grid">
+          {orderStatus === "success" ? (
+            <div className="pk-order-form-card">
+              <p className="pk-form-success">Order request received. We&apos;ll be in touch shortly.</p>
+            </div>
+          ) : (
+            <form className="pk-order-form-card" onSubmit={handleOrderSubmit}>
+              <h3 className="pk-order-form-title">{ORDER_SECTION.formTitle}</h3>
+              <input
+                type="text"
+                required
+                placeholder={ORDER_SECTION.fields.name}
+                className="pk-field"
+                value={orderForm.name}
+                onChange={(e) => setOrderForm((f) => ({ ...f, name: e.target.value }))}
+              />
+              <input
+                type="tel"
+                placeholder={ORDER_SECTION.fields.phone}
+                className="pk-field"
+                value={orderForm.phone}
+                onChange={(e) => setOrderForm((f) => ({ ...f, phone: e.target.value }))}
+              />
+              <input
+                type="email"
+                required
+                placeholder={ORDER_SECTION.fields.email}
+                className="pk-field"
+                value={orderForm.email}
+                onChange={(e) => setOrderForm((f) => ({ ...f, email: e.target.value }))}
+              />
+              <textarea
+                placeholder={ORDER_SECTION.fields.message}
+                className="pk-field"
+                rows={4}
+                value={orderForm.message}
+                onChange={(e) => setOrderForm((f) => ({ ...f, message: e.target.value }))}
+              />
+              {orderStatus === "error" && (
+                <p className="pk-footer-text" style={{ color: "#ff9b04" }}>
+                  {orderError}
+                </p>
+              )}
+              <button type="submit" className="pk-order-submit" disabled={orderStatus === "submitting"}>
+                {orderStatus === "submitting" ? "Sending…" : ORDER_SECTION.submitLabel}
+              </button>
+            </form>
+          )}
+
+          <div className="pk-order-info-card">
+            <img src={ORDER_SECTION.infoImage} alt="" className="pk-order-info-photo" loading="lazy" />
+            <div className="pk-order-info-panel">
+              <h3 className="pk-order-info-title">{ORDER_SECTION.infoTitle}</h3>
+              <p className="pk-order-info-lines">
+                {ORDER_SECTION.infoLines.map((line) => (
+                  <span key={line}>
+                    {line}
+                    <br />
+                  </span>
+                ))}
+              </p>
+              <p className="pk-order-info-hours">{ORDER_SECTION.hours}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8 — BLOG */}
+      <section className="pk-section" style={{ paddingBottom: 100 }} aria-label="Blog">
+        <div className="pk-section-header">
+          <SectionTag label={BLOG_SECTION.badge} rotation={BLOG_SECTION.badgeRotation} />
+          <h2 className="pk-section-title">{BLOG_SECTION.title}</h2>
+        </div>
+
+        <div className="pk-blog-grid">
+          {BLOG_SECTION.posts.map((post) => (
+            <Link key={post.slug} to={`/blog/${post.slug}`} className="pk-blog-card">
+              <div className="pk-blog-image-wrap">
+                <img src={post.image} alt={post.title} className="pk-blog-image" loading="lazy" />
+              </div>
+              <div className="pk-blog-body">
+                <h3 className="pk-blog-title">{post.title}</h3>
+                <span className="pk-blog-cta">View Details &gt;</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 9 — NEWSLETTER */}
+      <section className="pk-newsletter" aria-label="Newsletter">
+        <div className="pk-newsletter-inner">
+          <div className="pk-newsletter-badges" aria-hidden="true">
+            <span className="pk-newsletter-badge pk-newsletter-badge-tips">TIPS</span>
+            <span className="pk-newsletter-badge pk-newsletter-badge-offers">OFFERS</span>
+            <span className="pk-newsletter-badge pk-newsletter-badge-stories">STORIES</span>
+          </div>
+          <h2 className="pk-newsletter-title">
+            {NEWSLETTER_SECTION.title[0]}
+            <br />
+            {NEWSLETTER_SECTION.title[1]}
+          </h2>
+          <p className="pk-newsletter-desc">{NEWSLETTER_SECTION.description}</p>
+          {newsletterDone ? (
+            <p className="pk-newsletter-desc">You&apos;re subscribed.</p>
+          ) : (
+            <form className="pk-newsletter-form" onSubmit={handleNewsletter}>
+              <input
+                type="email"
+                required
+                placeholder={NEWSLETTER_SECTION.placeholder}
+                className="pk-newsletter-input"
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                aria-label="Email address"
+              />
+              <button type="submit" className="pk-newsletter-btn">
+                {NEWSLETTER_SECTION.submitLabel}
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+
+      {/* SECTION 10 — FOOTER */}
       <Footer />
-    </div>
+    </LandingShell>
   );
 }

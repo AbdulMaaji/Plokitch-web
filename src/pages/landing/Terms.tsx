@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
 import LegalLayout, {
   LegalSection,
+  LegalLink,
   P,
   Sub,
   List,
@@ -424,9 +424,9 @@ const sections: LegalSection[] = [
     content: (
       <P>
         Your use of Plokitch is also governed by the{" "}
-        <Link to="/privacy" className="text-[#1B6B72] font-semibold hover:underline">
+        <LegalLink to="/privacy">
           Plokitch Privacy Policy
-        </Link>
+        </LegalLink>
         . By using the Platform, you consent to the collection, use, and processing of your personal
         data in accordance with the Privacy Policy and applicable Nigerian data protection laws.
       </P>
@@ -505,13 +505,13 @@ const sections: LegalSection[] = [
           items={[
             <>
               Email:{" "}
-              <a href="mailto:support@plokitch.app" className="text-[#1B6B72] font-semibold hover:underline">
+              <a href="mailto:support@plokitch.app" className="pk-link">
                 support@plokitch.app
               </a>
             </>,
             <>
               Website:{" "}
-              <a href="https://www.plokitch.app" className="text-[#1B6B72] font-semibold hover:underline">
+              <a href="https://www.plokitch.app" className="pk-link">
                 www.plokitch.app
               </a>
             </>,
