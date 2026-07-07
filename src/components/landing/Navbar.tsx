@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/components/landing/plokitchHomeSpec";
+import { ROUTES } from "@/lib/routes";
 import { useLandingBody } from "@/components/landing/useLandingBody";
 
 export function Navbar() {
@@ -36,7 +37,13 @@ export function Navbar() {
     >
       <div className="pk-nav-inner">
         <Link to="/" className="pk-nav-logo">
-          &lt; Plokitch &gt;
+          <img
+            src="/brand/plokitch-logo.svg"
+            alt="Plokitch"
+            width={180}
+            height={32}
+            className="pk-nav-logo-img"
+          />
         </Link>
 
         <ul className="pk-nav-pill">
@@ -56,8 +63,8 @@ export function Navbar() {
           <Link to="/join" className="pk-btn-join">
             Join Us
           </Link>
-          <Link to="/auth/login" className="pk-btn-signin">
-            Sign In
+          <Link to={ROUTES.download} className="pk-btn-signin">
+            Get the App
           </Link>
         </div>
 
@@ -83,7 +90,7 @@ export function Navbar() {
               </Link>
             ))}
             <Link to="/join">Join Us</Link>
-            <Link to="/auth/login">Sign In</Link>
+            <Link to={ROUTES.download}>Get the App</Link>
           </div>
         </div>
       )}

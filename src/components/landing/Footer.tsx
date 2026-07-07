@@ -1,16 +1,25 @@
 import { Link } from "react-router-dom";
+import NewsletterSection from "@/components/landing/NewsletterSection";
 import { FOOTER, SITE_TAGLINE } from "@/components/landing/plokitchHomeSpec";
 
 export function Footer() {
   return (
-    <footer className="pk-footer">
+    <>
+      <NewsletterSection />
+      <footer className="pk-footer">
       <img src={FOOTER.decorLeft} alt="" className="pk-footer-decor pk-footer-decor-left" aria-hidden="true" />
       <img src={FOOTER.decorRight} alt="" className="pk-footer-decor pk-footer-decor-right" aria-hidden="true" />
 
       <div className="pk-footer-grid">
         <div>
           <Link to="/" className="pk-footer-logo">
-            &lt; Plokitch &gt;
+            <img
+              src="/brand/plokitch-logo.svg"
+              alt="Plokitch"
+              width={160}
+              height={32}
+              className="pk-footer-logo-img"
+            />
           </Link>
           <p className="pk-footer-tagline">{SITE_TAGLINE}</p>
           <p className="pk-footer-text">{FOOTER.address}</p>
@@ -61,6 +70,7 @@ export function Footer() {
         <span>plokitch.app</span>
       </div>
     </footer>
+    </>
   );
 }
 

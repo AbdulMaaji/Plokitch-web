@@ -24,8 +24,8 @@ export const SITE_TAGLINE = "Discover. Order. Enjoy." as const;
 
 export const HERO = {
   title: "Where Flavour Finds You",
-  cta: "Explore Our Menu",
-  ctaHref: "/category",
+  cta: "Get the App",
+  ctaHref: "/download",
   images: [
     PLOKITCH_IMAGES.pancakes,
     PLOKITCH_IMAGES.grilledSteak,
@@ -108,25 +108,25 @@ export const VENDORS_SECTION = {
       name: "Mama Binta's Kitchen",
       role: "Nigerian",
       image: PLOKITCH_IMAGES.vendorKitchen1,
-      href: "/vendors",
+      href: "/vendors/mama-halimas-kitchen",
     },
     {
       name: "Hassan Grill House",
       role: "Grills",
       image: PLOKITCH_IMAGES.vendorKitchen2,
-      href: "/vendors",
+      href: "/vendors/gombe-grill-house",
     },
     {
       name: "Gombe Pastries",
       role: "Pastries",
       image: PLOKITCH_IMAGES.vendorPastry,
-      href: "/vendors",
+      href: "/vendors/sweet-crumbs-patisserie",
     },
     {
       name: "Rice & Stew Palace",
       role: "Rice Dishes",
       image: PLOKITCH_IMAGES.vendorRice,
-      href: "/vendors",
+      href: "/vendors/rice-bowl-express",
     },
   ],
 } as const;
@@ -243,6 +243,7 @@ export const FOOTER = {
     { label: "Vendors", to: "/vendors" },
   ],
   otherLinks: [
+    { label: "Get the App", to: "/download" },
     { label: "Contact", to: "/contact" },
     { label: "About", to: "/about" },
     { label: "Join Us", to: "/join" },

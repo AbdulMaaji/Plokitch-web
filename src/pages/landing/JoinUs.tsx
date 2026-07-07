@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check } from "lucide-react";
 import Footer from "@/components/landing/Footer";
@@ -58,8 +59,12 @@ function SuccessBlock() {
       </div>
       <h3 className="pk-section-title mt-5" style={{ fontSize: "28px" }}>Application submitted!</h3>
       <p className="pk-body mt-2 max-w-md mx-auto">
-        Our team will review and reach out within 2–3 business days.
+        Our team will review and reach out within 2–3 business days. Once approved, you&apos;ll receive an invite
+        email and can sign in through the Plokitch Android app.
       </p>
+      <Link to="/download" className="pk-btn-primary inline-flex mt-6">
+        Get the App
+      </Link>
     </div>
   );
 }

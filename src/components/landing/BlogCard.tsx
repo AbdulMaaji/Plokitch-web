@@ -1,25 +1,27 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { ROUTES, type BlogPost } from "./constants";
 
 type BlogCardProps = {
-  title: string;
-  slug: string;
-  image: string;
-  cta?: string;
+  post: BlogPost;
 };
 
-/** Loafly blog card — image top, dark panel bottom, orange View Details */
-export function BlogCard({ title, slug, image, cta = "View Details" }: BlogCardProps) {
+export default function BlogCard({ post }: BlogCardProps) {
   return (
-    <Link to={`/blog/${slug}`} className="landing-blog-card">
-      <div className="landing-blog-card-image-wrap">
-        <img src={image} alt={title} className="landing-blog-card-image" loading="lazy" />
+    <Link to={ROUTES.blogPost(post.slug)} className="pk-dark-listing-card">
+      <div className="pk-dark-listing-card-image-wrap">
+        <img src={post.image} alt={post.title} className="pk-dark-listing-card-image" loading="lazy" />
+        <span className="pk-dark-listing-card-tag">{post.category}</span>
       </div>
-      <div className="landing-blog-card-body">
-        <h4 className="landing-blog-card-title">{title}</h4>
-        <span className="landing-blog-card-cta">{cta} &gt;</span>
+      <div className="pk-dark-listing-card-body">
+        <h2 className="pk-dark-listing-card-title">{post.title}</h2>
+        <p className="pk-dark-listing-card-excerpt line-clamp-2">{post.excerpt}</p>
+      </div>
+      <div className="pk-dark-listing-card-footer">
+        <span className="pk-dark-listing-card-cta">
+          Read more <ArrowRight size={14} />
+        </span>
       </div>
     </Link>
   );
 }
-
-export default BlogCard;
