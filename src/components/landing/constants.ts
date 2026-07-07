@@ -140,8 +140,9 @@ export const ROUTES = {
   join: "/join",
   terms: "/terms",
   privacy: "/privacy",
-  signIn: "/auth/login",
-  signUp: "/auth/register",
+  signIn: "/download",
+  signUp: "/download",
+  download: "/download",
 } as const;
 
 export const NAV_LINKS = [

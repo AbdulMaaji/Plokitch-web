@@ -1,37 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<!-- Creator: CorelDRAW -->
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="5.09679in" height="3.57252in" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
-viewBox="0 0 6029.79 4226.49"
- xmlns:xlink="http://www.w3.org/1999/xlink"
- xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
- <defs>
-  <style type="text/css">
-   <![CDATA[
-    .str0 {stroke:#D3A655;stroke-width:65.72;stroke-miterlimit:2.61313}
-    .str2 {stroke:#D3A655;stroke-width:8.22;stroke-miterlimit:2.61313}
-    .str1 {stroke:#D3A655;stroke-width:3.55;stroke-miterlimit:2.61313}
-    .fil1 {fill:none}
-    .fil0 {fill:#D3A655}
-    .fil2 {fill:#D3A655}
-   ]]>
-  </style>
- </defs>
- <g id="Layer_x0020_1">
-  <metadata id="CorelCorpID_0Corel-Layer"/>
-  <path class="fil0" d="M3011.61 3357.42c-3792.26,-3955.55 3805.4,-4003.29 0,0zm2.94 -2802.49c508.62,0 920.93,405.53 920.93,905.75 0,500.23 -412.31,905.76 -920.93,905.76 -508.62,0 -920.93,-405.53 -920.93,-905.76 0,-500.22 412.31,-905.75 920.93,-905.75zm-14.38 1988.26c90.83,0 164.45,71.68 164.45,160.13 0,88.44 -73.63,160.12 -164.45,160.12 -90.83,0 -164.46,-71.68 -164.46,-160.12 0,-88.45 73.63,-160.13 164.46,-160.13z"/>
-  <path class="fil1 str0" d="M3456.14 3088.45c261.5,42.93 421.75,120.66 421.75,204.62 0,131.49 -386.37,238.1 -863,238.1 -476.63,0 -863,-106.61 -863,-238.1 0,-82.18 153.62,-158.55 406.39,-202.04"/>
-  <g id="_2055285581648">
-   <path class="fil2" d="M2845.63 1069.51c-49.27,147.57 221.95,392.46 -23.41,435.24 100.79,-67.12 -184.33,-344.92 23.41,-435.24z"/>
-   <path class="fil2" d="M3181.17 1069.51c-49.27,147.57 221.95,392.46 -23.41,435.24 100.79,-67.12 -184.33,-344.92 23.41,-435.24z"/>
-   <path class="fil2" d="M3048.5 874.44c-86.68,215.24 181.01,621.52 -64.36,690.14 167.41,-211.31 -289.7,-578.47 64.36,-690.14z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Plokitch" shape-rendering="geometricPrecision">
+  <rect width="100" height="100" rx="22" fill="#150702"/>
+  <g fill="#ff9b04" transform="translate(50 50) scale(0.62) translate(-50 -50)">
+    <path d="M50 35.5C50 16.5 29.5 7.5 15.5 19.5C7.5 27 9 41.5 25 47.5C37 51 46.5 45 50 35.5Z"/>
+    <path d="M50 64.5C50 83.5 29.5 92.5 15.5 80.5C7.5 73 9 58.5 25 52.5C37 49 46.5 55 50 64.5Z"/>
+    <path d="M50 35.5C50 16.5 70.5 7.5 84.5 19.5C92.5 27 91 41.5 75 47.5C63 51 53.5 45 50 35.5Z"/>
+    <path d="M50 64.5C50 83.5 70.5 92.5 84.5 80.5C92.5 73 91 58.5 75 52.5C63 49 53.5 55 50 64.5Z"/>
   </g>
-  <g id="_2055285587504">
-   <path class="fil2 str1" d="M2483.1 1710.7l488.78 12.53 27.96 336.61 -234.47 137.93c-155.12,-61.28 -261.18,-196.52 -306.88,-422.84l24.61 -64.23zm65.72 112.88c0.9,-105.14 39.29,-103.59 86.22,-42.35 -15.51,51.72 2.41,117.59 45.46,169.31l-39.19 0 -92.5 -126.96z"/>
-   <path class="fil2 str1" d="M3558.36 1710.7l-488.78 12.53 -27.96 336.61 234.47 137.93c155.12,-61.28 261.18,-196.52 306.88,-422.84l-24.61 -64.23z"/>
-   <rect class="fil2 str2" x="2763.48" y="1750.99" width="508.6" height="507.99" rx="13.98" ry="15.88"/>
-   <rect class="fil2 str2" x="2386.36" y="1672.37" width="1257.04" height="117.04" rx="23.12" ry="23.12"/>
-  </g>
-  <rect class="fil1" x="-0" y="-0" width="6029.79" height="4226.49"/>
- </g>
 </svg>

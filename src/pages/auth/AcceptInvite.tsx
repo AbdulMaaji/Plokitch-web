@@ -5,6 +5,7 @@ import { User, AlertTriangle, ArrowRight, ShieldCheck, Eye, EyeOff } from "lucid
 import { toast } from "sonner";
 
 import { authClient, useSession } from "@/lib/auth-client";
+import { ROUTES } from "@/lib/routes";
 
 const baseURL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
@@ -44,17 +45,8 @@ const getRoleMeta = (role: string | null) => {
   }
 };
 
-/** Resolve where a freshly-authenticated user should land, by role. */
-const dashboardForRole = (role: string | null | undefined) => {
-  switch (role) {
-    case "chef":
-      return "/chef";
-    case "company_rider":
-      return "/fleet";
-    default:
-      return "/rider";
-  }
-};
+/** After invite acceptance, users install and sign in via the Android app. */
+const postInviteDestination = () => `${ROUTES.download}?onboarded=1`;
 
 /** Light-themed page shell — beige background, centered white card. */
 const Shell = ({ children }: { children: React.ReactNode }) => (
@@ -124,7 +116,7 @@ const AcceptInvite = () => {
   // Auto-redirect if active session email matches the invite target email
   useEffect(() => {
     if (session && inviteEmail && session.user.email === inviteEmail) {
-      window.location.href = dashboardForRole((session.user as any).role);
+      window.location.href = postInviteDestination();
     }
   }, [session, inviteEmail]);
 
@@ -178,7 +170,7 @@ const AcceptInvite = () => {
       toast.success("Welcome to Plokitch! Your account is ready.");
 
       setTimeout(() => {
-        window.location.href = result.redirectTo || "/";
+        window.location.href = result.redirectTo || postInviteDestination();
       }, 800);
     } catch {
       setIsLoading(false);
@@ -249,11 +241,11 @@ const AcceptInvite = () => {
             {isSigningOut ? "Signing out…" : "Sign Out & Continue"}
           </button>
           <button
-            onClick={() => (window.location.href = "/")}
+            onClick={() => (window.location.href = ROUTES.download)}
             className="w-full py-3.5 rounded-full text-[15px] font-bold border transition-colors"
             style={{ borderColor: `${NAVY}33`, color: NAVY }}
           >
-            Go to Active Dashboard
+            Get the App
           </button>
         </div>
       </Shell>
@@ -290,11 +282,11 @@ const AcceptInvite = () => {
 
         <div className="mt-6 text-center">
           <Link
-            to="/auth/login"
+            to={ROUTES.download}
             className="inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline"
             style={{ color: TEAL }}
           >
-            Go to Sign In <ArrowRight size={14} />
+            Get the App <ArrowRight size={14} />
           </Link>
         </div>
       </Shell>
@@ -409,11 +401,11 @@ const AcceptInvite = () => {
       <div className="mt-6 text-center text-sm text-[#475569]">
         Already accepted?{" "}
         <Link
-          to="/auth/login"
+          to={ROUTES.download}
           className="font-semibold underline-offset-4 hover:underline"
           style={{ color: TEAL }}
         >
-          Sign in instead
+          Get the app
         </Link>
       </div>
     </Shell>

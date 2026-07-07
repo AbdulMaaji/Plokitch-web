@@ -4,13 +4,12 @@ import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import { getProductCardTheme } from "@/components/landing/ProductCard";
 import { useLandingBody } from "@/components/landing/useLandingBody";
-import { useSession } from "@/lib/auth-client";
+import { ROUTES } from "@/lib/routes";
 import { SHOP_PRODUCTS, getProductById } from "@/components/landing/plokitchCategorySpec";
 
 export default function CategoryProduct() {
   useLandingBody();
   const { productId } = useParams<{ productId: string }>();
-  const { data: session } = useSession();
   const product = productId ? getProductById(productId) : undefined;
 
   if (!product) {
@@ -19,7 +18,6 @@ export default function CategoryProduct() {
 
   const productIndex = SHOP_PRODUCTS.findIndex((p) => p.id === product.id);
   const theme = getProductCardTheme(productIndex >= 0 ? productIndex : 0);
-  const orderHref = session?.user ? "/discover" : "/auth/register";
   const starCount = Math.min(5, Math.round(parseFloat(product.rating)));
 
   return (
@@ -72,8 +70,8 @@ export default function CategoryProduct() {
 
               <p className="pk-product-detail-price">{product.price}</p>
 
-              <Link to={orderHref} className="pk-product-cta pk-product-detail-order">
-                Order Now
+              <Link to={ROUTES.download} className="pk-product-cta pk-product-detail-order">
+                Order in App
               </Link>
             </div>
           </div>

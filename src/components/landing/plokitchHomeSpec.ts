@@ -24,8 +24,8 @@ export const SITE_TAGLINE = "Discover. Order. Enjoy." as const;
 
 export const HERO = {
   title: "Where Flavour Finds You",
-  cta: "Explore Our Menu",
-  ctaHref: "/category",
+  cta: "Get the App",
+  ctaHref: "/download",
   images: [
     PLOKITCH_IMAGES.pancakes,
     PLOKITCH_IMAGES.grilledSteak,
@@ -243,6 +243,7 @@ export const FOOTER = {
     { label: "Vendors", to: "/vendors" },
   ],
   otherLinks: [
+    { label: "Get the App", to: "/download" },
     { label: "Contact", to: "/contact" },
     { label: "About", to: "/about" },
     { label: "Join Us", to: "/join" },

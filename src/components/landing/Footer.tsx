@@ -13,7 +13,13 @@ export function Footer() {
       <div className="pk-footer-grid">
         <div>
           <Link to="/" className="pk-footer-logo">
-            &lt; Plokitch &gt;
+            <img
+              src="/brand/plokitch-logo.svg"
+              alt="Plokitch"
+              width={160}
+              height={32}
+              className="pk-footer-logo-img"
+            />
           </Link>
           <p className="pk-footer-tagline">{SITE_TAGLINE}</p>
           <p className="pk-footer-text">{FOOTER.address}</p>
