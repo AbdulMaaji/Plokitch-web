@@ -217,40 +217,302 @@ html.plokitch-landing-active body {
   overflow: hidden;
 }
 
-.pk-hero-images {
+/* ── 3D coverflow carousel (WOLFOOD-style perspective strip) ── */
+.pk-hero-coverflow {
   position: absolute;
-  top: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-  gap: 8px;
-  pointer-events: none;
+  top: 20px;
+  left: 0;
+  right: 0;
+  height: 260px;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
   z-index: 1;
+  pointer-events: none;
+  overflow: visible;
 }
 
-.pk-hero-image-wrap {
+.pk-hero-coverflow-track {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.pk-hero-coverflow-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(42vw, 240px);
+  height: 92%;
   overflow: hidden;
   border-radius: 24px;
-  flex-shrink: 0;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+  opacity: 1;
+  filter: saturate(1) brightness(1);
 }
 
-.pk-hero-image-wrap img {
+.pk-hero-coverflow-card.pk-hero-cover-instant {
+  transition: none !important;
+}
+
+.pk-hero-coverflow-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
+  user-select: none;
 }
 
-.pk-hero-image-center {
-  width: 340px;
-  height: 380px;
+/* Center card: flat + foremost */
+.pk-hero-cover-o0 {
+  z-index: 40;
+  opacity: 1;
+  filter: saturate(1.05) brightness(1.02);
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%) translateZ(140px) rotateY(0deg) scale(1);
 }
 
-.pk-hero-image-side {
-  width: 280px;
-  height: 320px;
+/* Left side — rotate so left edge comes forward (coverflow) */
+.pk-hero-cover-o-1 {
+  z-index: 30;
+  opacity: 0.96;
+  filter: saturate(0.98) brightness(0.96);
+  transform: translate(-50%, -50%) translateX(-52%) translateZ(40px) rotateY(38deg) scale(0.96);
+}
+
+.pk-hero-cover-o-2 {
+  z-index: 20;
+  opacity: 0.88;
+  filter: saturate(0.94) brightness(0.9);
+  transform: translate(-50%, -50%) translateX(-98%) translateZ(-40px) rotateY(48deg) scale(0.9);
+}
+
+.pk-hero-cover-o-3 {
+  z-index: 10;
+  opacity: 0.72;
+  filter: saturate(0.88) brightness(0.82);
+  transform: translate(-50%, -50%) translateX(-138%) translateZ(-110px) rotateY(56deg) scale(0.84);
+}
+
+/* Staging (wrap exit / enter) — fade off the wings, never cross centre */
+.pk-hero-cover-o-4 {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  filter: saturate(0.8) brightness(0.7);
+  transform: translate(-50%, -50%) translateX(-168%) translateZ(-180px) rotateY(62deg) scale(0.78);
+}
+
+/* Right side — mirror */
+.pk-hero-cover-o1 {
+  z-index: 30;
+  opacity: 0.96;
+  filter: saturate(0.98) brightness(0.96);
+  transform: translate(-50%, -50%) translateX(52%) translateZ(40px) rotateY(-38deg) scale(0.96);
+}
+
+.pk-hero-cover-o2 {
+  z-index: 20;
+  opacity: 0.88;
+  filter: saturate(0.94) brightness(0.9);
+  transform: translate(-50%, -50%) translateX(98%) translateZ(-40px) rotateY(-48deg) scale(0.9);
+}
+
+.pk-hero-cover-o3 {
+  z-index: 10;
+  opacity: 0.72;
+  filter: saturate(0.88) brightness(0.82);
+  transform: translate(-50%, -50%) translateX(138%) translateZ(-110px) rotateY(-56deg) scale(0.84);
+}
+
+.pk-hero-cover-o4 {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  filter: saturate(0.8) brightness(0.7);
+  transform: translate(-50%, -50%) translateX(168%) translateZ(-180px) rotateY(-62deg) scale(0.78);
+}
+
+/* Mobile: compact coverflow under the nav, title clears the strip */
+@media (max-width: 809px) {
+  .pk-hero {
+    min-height: 100svh;
+  }
+
+  .pk-hero-coverflow {
+    top: 72px;
+    height: 190px;
+    perspective: 900px;
+    perspective-origin: 50% 35%;
+  }
+
+  .pk-hero-coverflow-card {
+    width: min(52vw, 168px);
+    height: 100%;
+    border-radius: 18px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+  }
+
+  .pk-hero-cover-o0 {
+    transform: translate(-50%, -50%) translateZ(90px) rotateY(0deg) scale(1);
+  }
+
+  .pk-hero-cover-o-1 {
+    transform: translate(-50%, -50%) translateX(-44%) translateZ(24px) rotateY(30deg) scale(0.96);
+  }
+
+  .pk-hero-cover-o-2 {
+    transform: translate(-50%, -50%) translateX(-82%) translateZ(-28px) rotateY(40deg) scale(0.9);
+  }
+
+  .pk-hero-cover-o-3 {
+    opacity: 0.62;
+    transform: translate(-50%, -50%) translateX(-112%) translateZ(-80px) rotateY(48deg) scale(0.84);
+  }
+
+  .pk-hero-cover-o-4 {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateX(-138%) translateZ(-130px) rotateY(54deg) scale(0.78);
+  }
+
+  .pk-hero-cover-o1 {
+    transform: translate(-50%, -50%) translateX(44%) translateZ(24px) rotateY(-30deg) scale(0.96);
+  }
+
+  .pk-hero-cover-o2 {
+    transform: translate(-50%, -50%) translateX(82%) translateZ(-28px) rotateY(-40deg) scale(0.9);
+  }
+
+  .pk-hero-cover-o3 {
+    opacity: 0.62;
+    transform: translate(-50%, -50%) translateX(112%) translateZ(-80px) rotateY(-48deg) scale(0.84);
+  }
+
+  .pk-hero-cover-o4 {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateX(138%) translateZ(-130px) rotateY(-54deg) scale(0.78);
+  }
+
+  .pk-hero-content {
+    justify-content: flex-start;
+    padding: 290px 20px 72px;
+  }
+
+  .pk-hero-title {
+    font-size: clamp(34px, 10.5vw, 52px);
+    margin: 0 0 28px;
+  }
+
+  .pk-hero-cta {
+    padding: 14px 32px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 810px) {
+  .pk-hero-coverflow {
+    top: 28px;
+    height: 340px;
+    perspective: 1500px;
+  }
+
+  .pk-hero-coverflow-card {
+    width: 300px;
+  }
+
+  .pk-hero-cover-o0 {
+    transform: translate(-50%, -50%) translateZ(180px) rotateY(0deg) scale(1);
+  }
+
+  .pk-hero-cover-o-1 {
+    transform: translate(-50%, -50%) translateX(-58%) translateZ(50px) rotateY(40deg) scale(0.96);
+  }
+
+  .pk-hero-cover-o-2 {
+    transform: translate(-50%, -50%) translateX(-108%) translateZ(-50px) rotateY(50deg) scale(0.9);
+  }
+
+  .pk-hero-cover-o-3 {
+    transform: translate(-50%, -50%) translateX(-150%) translateZ(-130px) rotateY(58deg) scale(0.84);
+  }
+
+  .pk-hero-cover-o-4 {
+    transform: translate(-50%, -50%) translateX(-180%) translateZ(-200px) rotateY(64deg) scale(0.78);
+  }
+
+  .pk-hero-cover-o1 {
+    transform: translate(-50%, -50%) translateX(58%) translateZ(50px) rotateY(-40deg) scale(0.96);
+  }
+
+  .pk-hero-cover-o2 {
+    transform: translate(-50%, -50%) translateX(108%) translateZ(-50px) rotateY(-50deg) scale(0.9);
+  }
+
+  .pk-hero-cover-o3 {
+    transform: translate(-50%, -50%) translateX(150%) translateZ(-130px) rotateY(-58deg) scale(0.84);
+  }
+
+  .pk-hero-cover-o4 {
+    transform: translate(-50%, -50%) translateX(180%) translateZ(-200px) rotateY(-64deg) scale(0.78);
+  }
+}
+
+@media (min-width: 1200px) {
+  .pk-hero-coverflow {
+    top: 32px;
+    height: 380px;
+    perspective: 1700px;
+  }
+
+  .pk-hero-coverflow-card {
+    width: 340px;
+  }
+
+  .pk-hero-cover-o0 {
+    transform: translate(-50%, -50%) translateZ(200px) rotateY(0deg) scale(1);
+  }
+
+  .pk-hero-cover-o-1 {
+    transform: translate(-50%, -50%) translateX(-62%) translateZ(60px) rotateY(42deg) scale(0.96);
+  }
+
+  .pk-hero-cover-o-2 {
+    transform: translate(-50%, -50%) translateX(-115%) translateZ(-40px) rotateY(52deg) scale(0.9);
+  }
+
+  .pk-hero-cover-o-3 {
+    transform: translate(-50%, -50%) translateX(-160%) translateZ(-140px) rotateY(60deg) scale(0.84);
+  }
+
+  .pk-hero-cover-o-4 {
+    transform: translate(-50%, -50%) translateX(-192%) translateZ(-220px) rotateY(66deg) scale(0.78);
+  }
+
+  .pk-hero-cover-o1 {
+    transform: translate(-50%, -50%) translateX(62%) translateZ(60px) rotateY(-42deg) scale(0.96);
+  }
+
+  .pk-hero-cover-o2 {
+    transform: translate(-50%, -50%) translateX(115%) translateZ(-40px) rotateY(-52deg) scale(0.9);
+  }
+
+  .pk-hero-cover-o3 {
+    transform: translate(-50%, -50%) translateX(160%) translateZ(-140px) rotateY(-60deg) scale(0.84);
+  }
+
+  .pk-hero-cover-o4 {
+    transform: translate(-50%, -50%) translateX(192%) translateZ(-220px) rotateY(-66deg) scale(0.78);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-hero-coverflow-card {
+    transition: none !important;
+  }
 }
 
 .pk-hero-content {
