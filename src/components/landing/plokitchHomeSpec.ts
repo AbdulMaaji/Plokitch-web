@@ -27,9 +27,13 @@ export const HERO = {
   cta: "Get the App",
   ctaHref: "/download",
   images: [
+    PLOKITCH_IMAGES.jollofRice,
     PLOKITCH_IMAGES.pancakes,
     PLOKITCH_IMAGES.grilledSteak,
+    PLOKITCH_IMAGES.suyaSkewers,
     PLOKITCH_IMAGES.saladBowl,
+    PLOKITCH_IMAGES.kebabPlatter,
+    PLOKITCH_IMAGES.cookies,
   ],
 } as const;
 

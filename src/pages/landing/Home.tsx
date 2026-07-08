@@ -8,6 +8,7 @@ import ProductCard from "@/components/landing/ProductCard";
 import { useLandingBody } from "@/components/landing/useLandingBody";
 import { API_URL, VENDORS } from "@/components/landing/constants";
 import VendorCard from "@/components/landing/VendorCard";
+import HeroCoverflow from "@/components/landing/HeroCoverflow";
 import {
   HERO,
   CATEGORY_SECTION,
@@ -166,17 +167,7 @@ export default function Home() {
 
       {/* SECTION 2 — HERO */}
       <section className="pk-hero" aria-label="Hero">
-        <div className="pk-hero-images" aria-hidden="true">
-          <div className="pk-hero-image-wrap pk-hero-image-side">
-            <img src={HERO.images[0]} alt="" loading="eager" />
-          </div>
-          <div className="pk-hero-image-wrap pk-hero-image-center">
-            <img src={HERO.images[1]} alt="" loading="eager" />
-          </div>
-          <div className="pk-hero-image-wrap pk-hero-image-side">
-            <img src={HERO.images[2]} alt="" loading="lazy" />
-          </div>
-        </div>
+        <HeroCoverflow />
         <div className="pk-hero-content">
           <h1 className="pk-hero-title">{HERO.title}</h1>
           <Link to={HERO.ctaHref} className="pk-hero-cta">
