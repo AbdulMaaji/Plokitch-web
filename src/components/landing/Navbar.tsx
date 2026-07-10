@@ -40,7 +40,7 @@ export function Navbar() {
           <img
             src="/brand/plokitch-logo.svg"
             alt="Plokitch"
-            width={180}
+            width={137}
             height={32}
             className="pk-nav-logo-img"
           />

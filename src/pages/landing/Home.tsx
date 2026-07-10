@@ -92,33 +92,67 @@ function CategoryCarousel() {
 }
 
 function TestimonialCarousel() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "center", loop: true });
-  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
-  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+  const items = TESTIMONIAL_SECTION.items;
+  const [index, setIndex] = useState(0);
+  const [fading, setFading] = useState(false);
+
+  const goTo = useCallback(
+    (next: number) => {
+      if (fading || items.length < 2) return;
+      setFading(true);
+      window.setTimeout(() => {
+        setIndex(((next % items.length) + items.length) % items.length);
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => setFading(false));
+        });
+      }, 220);
+    },
+    [fading, items.length],
+  );
+
+  const scrollPrev = useCallback(() => goTo(index - 1), [goTo, index]);
+  const scrollNext = useCallback(() => goTo(index + 1), [goTo, index]);
+
+  const item = items[index];
 
   return (
     <div className="pk-testimonial-wrap">
-      <button type="button" className="pk-testimonial-arrow pk-testimonial-arrow-prev" onClick={scrollPrev} aria-label="Previous">
+      <button
+        type="button"
+        className="pk-testimonial-arrow pk-testimonial-arrow-prev"
+        onClick={scrollPrev}
+        aria-label="Previous"
+      >
         <ChevronLeft size={20} strokeWidth={2.5} />
       </button>
-      <div className="pk-testimonial-viewport" ref={emblaRef}>
-        <div className="pk-testimonial-track">
-          {TESTIMONIAL_SECTION.items.map((item) => (
-            <div key={item.name} className="pk-testimonial-slide">
-              <div className="pk-testimonial-card">
-                <div className="pk-testimonial-quote-mark">&ldquo;</div>
-                <p className="pk-testimonial-text">{item.quote}</p>
-                <div className="pk-testimonial-author">
-                  <img src={item.image} alt={item.name} className="pk-testimonial-avatar" loading="lazy" />
-                  <p className="pk-testimonial-name">{item.name}</p>
-                  <p className="pk-testimonial-role">{item.role}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+
+      <div className="pk-testimonial-card">
+        <div className="pk-testimonial-quote-mark" aria-hidden="true">
+          &ldquo;
+        </div>
+        <div
+          className={`pk-testimonial-content${fading ? " pk-testimonial-content-fading" : ""}`}
+        >
+          <p className="pk-testimonial-text">{item.quote}</p>
+          <div className="pk-testimonial-author">
+            <img
+              src={item.image}
+              alt={item.name}
+              className="pk-testimonial-avatar"
+              loading="lazy"
+            />
+            <p className="pk-testimonial-name">{item.name}</p>
+            <p className="pk-testimonial-role">{item.role}</p>
+          </div>
         </div>
       </div>
-      <button type="button" className="pk-testimonial-arrow pk-testimonial-arrow-next" onClick={scrollNext} aria-label="Next">
+
+      <button
+        type="button"
+        className="pk-testimonial-arrow pk-testimonial-arrow-next"
+        onClick={scrollNext}
+        aria-label="Next"
+      >
         <ChevronRight size={20} strokeWidth={2.5} />
       </button>
     </div>
