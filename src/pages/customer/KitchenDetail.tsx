@@ -108,10 +108,10 @@ const KitchenDetail = () => {
   return (
     <div className="min-h-screen bg-background pb-32">
       <Helmet>
-        <title>{kitchenData.name} - PlotKitch</title>
-        <meta name="description" content={kitchenData.bio || `Order delicious ${kitchenData.cuisine} from ${kitchenData.name} on PlotKitch.`} />
-        <meta property="og:title" content={`${kitchenData.name} - PlotKitch`} />
-        <meta property="og:description" content={kitchenData.bio || `Order delicious ${kitchenData.cuisine} from ${kitchenData.name} on PlotKitch.`} />
+        <title>{kitchenData.name} - Plokitch</title>
+        <meta name="description" content={kitchenData.bio || `Order delicious ${kitchenData.cuisine} from ${kitchenData.name} on Plokitch.`} />
+        <meta property="og:title" content={`${kitchenData.name} - Plokitch`} />
+        <meta property="og:description" content={kitchenData.bio || `Order delicious ${kitchenData.cuisine} from ${kitchenData.name} on Plokitch.`} />
         {kitchenData.image && <meta property="og:image" content={kitchenData.image} />}
       </Helmet>
       

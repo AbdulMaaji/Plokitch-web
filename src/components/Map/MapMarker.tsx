@@ -24,7 +24,7 @@ const MARKER_CONFIGS: Record<MarkerVariant, { bg: string; border: string; shadow
 };
 
 /**
- * Creates a custom Leaflet DivIcon styled for PlotKitch.
+ * Creates a custom Leaflet DivIcon styled for Plokitch.
  */
 export function createMarkerIcon(variant: MarkerVariant, size: number = 44): L.DivIcon {
   const config = MARKER_CONFIGS[variant];

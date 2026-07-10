@@ -24,11 +24,11 @@ export default function Blog() {
     : BLOG_POSTS;
 
   return (
-    <LandingShell>
+    <LandingShell title="Blog">
       <PageHero
         className="pk-blog-page-hero"
         title="From the Plokitch Kitchen"
-        description="Tips, stories, and updates from the team building food delivery in Gombe."
+        description="Tips, stories, and updates from the team bringing home food to Gombe."
       />
 
       <section className="pk-blog-page" aria-label="Blog posts">

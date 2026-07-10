@@ -31,7 +31,7 @@ export type CategoryCard = {
 };
 
 export const CATEGORY_CARDS: CategoryCard[] = [
-  { name: "Nigerian", slug: "nigerian", image: PLOKITCH_IMAGES.chickenCurry },
+  { name: "Nigerian", slug: "nigerian", image: PLOKITCH_IMAGES.jollofRice },
   { name: "Grills", slug: "grills", image: PLOKITCH_IMAGES.kebabPlatter },
   { name: "Pastries", slug: "pastries", image: PLOKITCH_IMAGES.cookies },
   { name: "Rice Dishes", slug: "rice", image: PLOKITCH_IMAGES.friedRice },
@@ -39,7 +39,7 @@ export const CATEGORY_CARDS: CategoryCard[] = [
   { name: "Drinks", slug: "drinks", image: PLOKITCH_IMAGES.mangoSmoothie },
   { name: "Soups & Stews", slug: "soups", image: PLOKITCH_IMAGES.pepperSoup },
   { name: "Shawarma", slug: "shawarma", image: PLOKITCH_IMAGES.shawarma },
-  { name: "Seasonal", slug: "seasonal", image: PLOKITCH_IMAGES.grilledSteak },
+  { name: "Seasonal", slug: "seasonal", image: PLOKITCH_IMAGES.creamDonuts },
 ];
 
 export type ShopProduct = {
@@ -57,27 +57,27 @@ export type ShopProduct = {
 export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "jollof-rice",
-    name: "Jollof Rice",
+    name: "Rice Meal Box",
     price: "₦1,500",
     image: PLOKITCH_IMAGES.jollofRice,
     category: "nigerian",
     rating: "4.9",
     reviewCount: 186,
     description:
-      "Smoky party-style jollof slow-cooked over charcoal for that deep red colour and rich tomato flavour. Served hot from home kitchens across Gombe.",
-    ingredients: ["Parboiled rice", "Tomato stew", "Scotch bonnet", "Onions", "Bay leaf", "Thyme", "Curry"],
+      "Seasoned yellow rice topped with sauced protein — packed fresh in meal boxes and ready for delivery across Gombe.",
+    ingredients: ["Rice", "Protein", "Pepper sauce", "Onions", "Seasoning"],
   },
   {
-    id: "tuwo-miyan-kuka",
-    name: "Tuwo & Miyan Kuka",
+    id: "tuwon-shinkafa",
+    name: "Tuwon Shinkafa",
     price: "₦1,800",
     image: PLOKITCH_IMAGES.tuwoKuka,
     category: "nigerian",
     rating: "4.8",
     reviewCount: 94,
     description:
-      "Soft tuwo baure paired with thick, earthy miyan kuka — a Northern classic made the traditional way with baobab leaf and smoked fish.",
-    ingredients: ["Baobab leaf", "Smoked fish", "Palm oil", "Cloves", "Locust beans", "Tuwo flour"],
+      "Soft tuwon shinkafa — smooth rice swallow prepared the Northern way, ready to pair with your favourite soup or stew.",
+    ingredients: ["Rice", "Water", "Salt"],
   },
   {
     id: "pepper-soup",
@@ -93,15 +93,15 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
   {
     id: "suya-platter",
-    name: "Suya Platter",
+    name: "Peppered Grill",
     price: "₦2,000",
-    image: PLOKITCH_IMAGES.suyaSkewers,
+    image: PLOKITCH_IMAGES.kebabPlatter,
     category: "grills",
     rating: "4.9",
     reviewCount: 240,
     description:
-      "Charcoal-grilled beef suya rubbed with yaji spice, sliced thin and served with onions, tomatoes, and extra pepper on the side.",
-    ingredients: ["Beef", "Yaji spice", "Groundnut powder", "Onions", "Tomatoes", "Vegetable oil"],
+      "Charcoal-grilled chicken smothered in pepper sauce with onions and peppers — hot, juicy, and made for sharing.",
+    ingredients: ["Chicken", "Pepper sauce", "Onions", "Scotch bonnet", "Vegetable oil", "Spices"],
   },
   {
     id: "grilled-fish",
@@ -117,15 +117,15 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
   {
     id: "meat-pie-box",
-    name: "Meat Pie Box",
+    name: "Donut Box",
     price: "₦3,000",
     image: PLOKITCH_IMAGES.cookies,
     category: "pastries",
     rating: "4.8",
     reviewCount: 156,
     description:
-      "Flaky golden pastry filled with seasoned mince, potatoes, and carrots — baked fresh daily. Box of six, ideal for sharing.",
-    ingredients: ["Wheat flour", "Butter", "Minced beef", "Potatoes", "Carrots", "Seasoning"],
+      "A box of frosted donuts topped with cookies, biscuits, and sprinkles — baked fresh and ready to share.",
+    ingredients: ["Flour", "Sugar", "Butter", "Cream frosting", "Cookies", "Sprinkles"],
   },
   {
     id: "fried-rice",
@@ -153,15 +153,15 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
   {
     id: "mango-smoothie",
-    name: "Mango Smoothie",
+    name: "Fresh Juice",
     price: "₦800",
     image: PLOKITCH_IMAGES.mangoSmoothie,
     category: "drinks",
     rating: "4.5",
     reviewCount: 67,
     description:
-      "Thick, ice-cold mango smoothie blended with yoghurt and a touch of honey — refreshing alongside any meal.",
-    ingredients: ["Fresh mango", "Yoghurt", "Honey", "Ice"],
+      "Cold-pressed fruit juice bottled fresh by local vendors — no added sugar, just real fruit flavour.",
+    ingredients: ["Fresh fruit", "Water", "Ice"],
   },
   {
     id: "chicken-shawarma",
@@ -177,27 +177,27 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
   {
     id: "fried-chicken",
-    name: "Fried Chicken",
+    name: "Peppered Chicken",
     price: "₦1,800",
     image: PLOKITCH_IMAGES.friedChicken,
     category: "seasonal",
     rating: "4.8",
     reviewCount: 145,
     description:
-      "Crispy battered chicken pieces seasoned with a secret spice blend — crunchy outside, juicy inside, served with pepper sauce.",
-    ingredients: ["Chicken", "Flour", "Spice blend", "Eggs", "Vegetable oil", "Pepper sauce"],
+      "Grilled chicken pieces tossed in rich pepper sauce with onions — juicy, spicy, and made to order.",
+    ingredients: ["Chicken", "Pepper sauce", "Onions", "Scotch bonnet", "Vegetable oil", "Spices"],
   },
   {
     id: "masa-miyan-taushe",
-    name: "Masa & Miyan Taushe",
+    name: "Cupcakes",
     price: "₦1,200",
-    image: PLOKITCH_IMAGES.pancakes,
-    category: "seasonal",
+    image: PLOKITCH_IMAGES.cupcakes,
+    category: "pastries",
     rating: "4.9",
     reviewCount: 88,
     description:
-      "Fluffy rice masa served with sweet pumpkin stew — a seasonal Northern pairing loved across Gombe during harvest time.",
-    ingredients: ["Rice", "Pumpkin", "Groundnut", "Spinach", "Palm oil", "Locust beans"],
+      "Soft vanilla cupcakes baked fresh — simple, golden, and perfect with coffee or as a sweet treat.",
+    ingredients: ["Flour", "Eggs", "Sugar", "Butter", "Vanilla"],
   },
 ];
 

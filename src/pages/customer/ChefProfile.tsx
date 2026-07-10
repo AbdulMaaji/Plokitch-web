@@ -117,8 +117,8 @@ const ChefProfile = () => {
       className="h-[100dvh] w-full overflow-y-auto bg-dark-deep/90 backdrop-blur-[3px] pb-32 text-white scrollbar-thin"
     >
       <Helmet>
-        <title>{kitchenData.name} - PlotKitch</title>
-        <meta name="description" content={kitchenData.bio || `Order delicious ${kitchenData.cuisine} from ${kitchenData.name} on PlotKitch.`} />
+        <title>{kitchenData.name} - Plokitch</title>
+        <meta name="description" content={kitchenData.bio || `Order delicious ${kitchenData.cuisine} from ${kitchenData.name} on Plokitch.`} />
       </Helmet>
       
       <div className="w-full space-y-8 pt-20 px-6 md:px-10 lg:px-14">

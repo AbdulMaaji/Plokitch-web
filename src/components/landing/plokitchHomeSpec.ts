@@ -20,29 +20,29 @@ export const NAV_LINKS = [
   { label: "About", to: "/about" },
 ] as const;
 
-export const SITE_TAGLINE = "Discover. Order. Enjoy." as const;
+export const SITE_TAGLINE = "Where Flavour Finds You" as const;
 
 export const HERO = {
   title: "Where Flavour Finds You",
   cta: "Get the App",
   ctaHref: "/download",
   images: [
+    PLOKITCH_IMAGES.shawarma,
     PLOKITCH_IMAGES.jollofRice,
-    PLOKITCH_IMAGES.pancakes,
-    PLOKITCH_IMAGES.grilledSteak,
-    PLOKITCH_IMAGES.suyaSkewers,
-    PLOKITCH_IMAGES.saladBowl,
-    PLOKITCH_IMAGES.kebabPlatter,
     PLOKITCH_IMAGES.cookies,
+    PLOKITCH_IMAGES.kebabPlatter,
+    PLOKITCH_IMAGES.puffPuffs,
+    PLOKITCH_IMAGES.grilledWraps,
+    PLOKITCH_IMAGES.creamDonuts,
   ],
 } as const;
 
 export const CATEGORY_SECTION = {
   badge: "CATEGORY",
   badgeRotation: -6,
-  title: "Fresh Picks of the Season",
+  title: "What's Cooking in Gombe",
   categories: [
-    { name: "Nigerian", image: PLOKITCH_IMAGES.chickenCurry, href: "/category?category=nigerian" },
+    { name: "Nigerian", image: PLOKITCH_IMAGES.jollofRice, href: "/category?category=nigerian" },
     { name: "Grills", image: PLOKITCH_IMAGES.kebabPlatter, href: "/category?category=grills" },
     { name: "Pastries", image: PLOKITCH_IMAGES.cookies, href: "/category?category=pastries" },
     { name: "Rice Dishes", image: PLOKITCH_IMAGES.friedRice, href: "/category?category=rice" },
@@ -53,23 +53,23 @@ export type ProductTheme = "brown" | "orange" | "dark";
 
 export const PRODUCT_CARDS = [
   {
-    name: "Jollof Rice",
+    name: "Rice Meal Box",
     price: "₦1,500",
     image: PLOKITCH_IMAGES.jollofRice,
     href: "/category",
     theme: "brown" as ProductTheme,
   },
   {
-    name: "Suya Platter",
+    name: "Shawarma",
     price: "₦2,000",
-    image: PLOKITCH_IMAGES.suyaSkewers,
+    image: PLOKITCH_IMAGES.shawarma,
     href: "/category",
     theme: "orange" as ProductTheme,
   },
   {
-    name: "Fried Chicken",
+    name: "Peppered Grill",
     price: "₦1,800",
-    image: PLOKITCH_IMAGES.friedChicken,
+    image: PLOKITCH_IMAGES.kebabPlatter,
     href: "/category",
     theme: "dark" as ProductTheme,
   },
@@ -111,25 +111,25 @@ export const VENDORS_SECTION = {
     {
       name: "Mama Binta's Kitchen",
       role: "Nigerian",
-      image: PLOKITCH_IMAGES.vendorKitchen1,
+      image: PLOKITCH_IMAGES.jollofRice,
       href: "/vendors/mama-halimas-kitchen",
     },
     {
-      name: "Hassan Grill House",
-      role: "Grills",
-      image: PLOKITCH_IMAGES.vendorKitchen2,
+      name: "Coffee Haven",
+      role: "Drinks",
+      image: PLOKITCH_IMAGES.coffeeHaven,
       href: "/vendors/gombe-grill-house",
     },
     {
       name: "Gombe Pastries",
       role: "Pastries",
-      image: PLOKITCH_IMAGES.vendorPastry,
+      image: PLOKITCH_IMAGES.cookies,
       href: "/vendors/sweet-crumbs-patisserie",
     },
     {
-      name: "Rice & Stew Palace",
-      role: "Rice Dishes",
-      image: PLOKITCH_IMAGES.vendorRice,
+      name: "Chops & Grill",
+      role: "Snacks",
+      image: PLOKITCH_IMAGES.chopsPack,
       href: "/vendors/rice-bowl-express",
     },
   ],
@@ -137,53 +137,53 @@ export const VENDORS_SECTION = {
 
 export const GALLERY_IMAGES = [
   {
-    src: PLOKITCH_IMAGES.pancakes,
-    alt: "Stack of pancakes with syrup",
+    src: PLOKITCH_IMAGES.blogTips,
+    alt: "Grilled wraps stacked on a plate",
     span: "pk-bento-lg",
   },
   {
-    src: PLOKITCH_IMAGES.grilledSteak,
-    alt: "Grilled steak with fresh greens",
+    src: PLOKITCH_IMAGES.shawarma,
+    alt: "Shawarma cut open on a plate",
     span: "pk-bento-sm",
   },
   {
-    src: PLOKITCH_IMAGES.saladBowl,
-    alt: "Colourful salad bowl with avocado",
+    src: PLOKITCH_IMAGES.puffPuffs,
+    alt: "Fresh puff-puffs in a pot",
     span: "pk-bento-tall",
   },
   {
-    src: PLOKITCH_IMAGES.cookies,
-    alt: "Freshly baked chocolate chip cookies",
+    src: PLOKITCH_IMAGES.creamDonuts,
+    alt: "Cream-filled sugar donuts",
     span: "pk-bento-sm",
   },
   {
     src: PLOKITCH_IMAGES.kebabPlatter,
-    alt: "Grilled kebabs and roasted vegetables",
+    alt: "Peppered grilled meat with onions",
     span: "pk-bento-wide",
   },
   {
-    src: PLOKITCH_IMAGES.chickenCurry,
-    alt: "Spiced chicken curry in a bowl",
+    src: PLOKITCH_IMAGES.smallChops,
+    alt: "Crispy samosa held up fresh from the box",
     span: "pk-bento-sm",
   },
   {
     src: PLOKITCH_IMAGES.jollofRice,
-    alt: "Jollof rice with grilled chicken",
+    alt: "Rice meal box ready for delivery",
     span: "pk-bento-sm",
   },
   {
-    src: PLOKITCH_IMAGES.friedChicken,
-    alt: "Crispy fried chicken pieces",
+    src: PLOKITCH_IMAGES.cupcakes,
+    alt: "Fresh plain cupcakes",
     span: "pk-bento-sm",
   },
   {
-    src: PLOKITCH_IMAGES.suyaSkewers,
-    alt: "Suya skewers on a wooden board",
+    src: PLOKITCH_IMAGES.cookies,
+    alt: "Frosted donuts with cookies and sprinkles",
     span: "pk-bento-sm",
   },
   {
-    src: PLOKITCH_IMAGES.breakfastSpread,
-    alt: "Breakfast spread with eggs and toast",
+    src: PLOKITCH_IMAGES.mangoSmoothie,
+    alt: "Fresh juice bottles from a local vendor",
     span: "pk-bento-wide",
   },
 ] as const;
@@ -191,18 +191,18 @@ export const GALLERY_IMAGES = [
 export const ORDER_SECTION = {
   badge: "ORDER",
   badgeRotation: -4,
-  title: "Time to Get Your Food!",
-  formTitle: "Place Your Order",
+  title: "Ready to Order?",
+  formTitle: "Send a Request",
   submitLabel: "Submit",
   fields: {
     name: "Your Name",
     phone: "Phone Number",
     email: "Email Address",
-    message: "Delivery Address / Special Request",
+    message: "What would you like / delivery notes",
   },
   infoTitle: "Delivery Zones",
   infoLines: ["Central — ₦700", "Inner Areas — ₦800", "Outer Areas — ₦1,000", "University Zone — ₦2,000"],
-  hours: "Mon – Fri, 9:00 AM – 5:00 PM WAT",
+  hours: "Orders in the app · Support Mon – Fri, 9:00 AM – 5:00 PM WAT",
   infoImage: PLOKITCH_IMAGES.kitchenScene,
 } as const;
 

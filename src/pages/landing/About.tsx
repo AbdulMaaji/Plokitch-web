@@ -17,12 +17,12 @@ const VALUES = [
   },
   {
     icon: ShieldCheck,
-    title: "Transparent Platform",
+    title: "Fair & Clear",
     body: "Clear pricing, fair commissions, and no hidden fees. What you see is what you pay — for customers and partners alike.",
   },
   {
     icon: TrendingUp,
-    title: "Built Local, Scaling North",
+    title: "Built Local, Growing North",
     body: "We're starting in Gombe and building outward across northern Nigeria, one city and one kitchen at a time.",
   },
 ];
@@ -83,12 +83,12 @@ const TEAM: TeamMember[] = [
 const STATS = [
   { value: "1 City", label: "Gombe State" },
   { value: "Launching 2026", label: "Our first season" },
-  { value: "3-Sided Marketplace", label: "Customers · Vendors · Riders" },
+  { value: "One App", label: "Customers · Vendors · Riders" },
 ];
 
 export default function About() {
   return (
-    <LandingShell>
+    <LandingShell title="About">
       <PageHero
         title="We're Building the Food Future of Northern Nigeria"
         description="Plokitch started in Gombe with a simple frustration: some of the best food in town comes from home kitchens nobody can find. We set out to connect those home chefs and local restaurants to hungry customers — and to remove the barriers that keep small food entrepreneurs from reaching the people who'd happily pay for their cooking."

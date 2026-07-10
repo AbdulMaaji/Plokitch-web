@@ -40,7 +40,7 @@ export default function Category() {
   );
 
   return (
-    <LandingShell>
+    <LandingShell title="Category">
       <section className="pk-section pk-category-listing" aria-label="Category">
         <div className="pk-section-header">
           <h1 className="pk-section-title">{CATEGORY_PAGE.title}</h1>

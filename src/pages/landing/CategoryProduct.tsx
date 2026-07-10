@@ -21,7 +21,7 @@ export default function CategoryProduct() {
   const starCount = Math.min(5, Math.round(parseFloat(product.rating)));
 
   return (
-    <LandingShell>
+    <LandingShell title={product.name}>
       <section className="pk-section pk-product-detail-section" aria-label={product.name}>
         <div className="pk-page-wrap-full">
           <Link to="/category" className="pk-product-page-back">

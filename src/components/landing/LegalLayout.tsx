@@ -98,10 +98,10 @@ export default function LegalLayout({
   related,
 }: LegalLayoutProps) {
   return (
-    <LandingShell>
+    <LandingShell title={title}>
       <PageHero title={title} align="left" description={`Effective date: ${effectiveDate}`}>
         <p className="pk-caption" style={{ color: "var(--pk-orange)" }}>
-          Plokitch Platform
+          Plokitch
         </p>
       </PageHero>
 

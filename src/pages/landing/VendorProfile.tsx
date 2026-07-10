@@ -29,7 +29,7 @@ export default function VendorProfile() {
 
   if (!vendor) {
     return (
-      <LandingShell>
+      <LandingShell title="Vendor">
         <section className="pk-blog-page">
           <div className="pk-page-wrap text-center">
             <h1 className="pk-section-title pk-blog-page-title">Vendor not found</h1>
@@ -52,7 +52,7 @@ export default function VendorProfile() {
   const heroDescription = `${vendor.cuisine} · ${vendor.rating.toFixed(1)} rating · ${vendor.ordersCompleted}+ orders completed`;
 
   return (
-    <LandingShell>
+    <LandingShell title={vendor.name}>
       <PageHero
         className="pk-article-detail-hero"
         title={vendor.name}

@@ -258,7 +258,7 @@ export type BlogPost = {
 export const FEATURED_DISHES: MenuItem[] = [
   { id: "d1", name: "Party Jollof Tray", vendor: "Mama Halima's Kitchen", category: "Nigerian", price: "₦4,500 – ₦8,000", image: LANDING_IMAGES.product1 },
   { id: "d2", name: "Mixed Suya Platter", vendor: "Gombe Grill House", category: "Grills", price: "₦2,500 – ₦6,000", image: LANDING_IMAGES.product2 },
-  { id: "d3", name: "Tuwo & Miyan Kuka", vendor: "Northern Pot Co.", category: "Nigerian", price: "₦1,800 – ₦3,500", image: LANDING_IMAGES.product3 },
+  { id: "d3", name: "Tuwon Shinkafa", vendor: "Northern Pot Co.", category: "Nigerian", price: "₦1,800 – ₦3,500", image: LANDING_IMAGES.product3 },
   { id: "d4", name: "Meat Pie Box (6)", vendor: "Sweet Crumbs Patisserie", category: "Pastries", price: "₦3,000 – ₦5,500", image: LANDING_IMAGES.product4 },
   { id: "d5", name: "Fried Rice & Chicken", vendor: "City Bites Kitchen", category: "Rice Dishes", price: "₦2,200 – ₦4,800", image: LANDING_IMAGES.product1 },
 ];
@@ -285,17 +285,17 @@ export const VENDORS: VendorProfile[] = [
     category: "Nigerian",
     rating: 4.9,
     ordersCompleted: 312,
-    dishes: ["Party Jollof Tray", "Tuwo & Miyan Kuka", "Pepper Soup Bowl", "Masa & Miyan Taushe"],
+    dishes: ["Party Jollof Tray", "Tuwon Shinkafa", "Pepper Soup Bowl", "Masa & Miyan Taushe"],
     story: [
       "Mama Halima has been cooking for Gombe families for over fifteen years — first from her compound in Jekadafari, then for weddings, naming ceremonies, and office lunch runs across the city.",
-      "Her kitchen is known for honest portions, slow-cooked stews, and tuwo that holds together without turning to paste. Every tray is prepared the morning of delivery.",
+      "Her kitchen is known for honest portions, slow-cooked stews, and tuwon shinkafa that holds together without turning to paste. Every tray is prepared the morning of delivery.",
       "On Plokitch, Mama Halima was one of our first partner kitchens. She joined because she wanted customers outside her WhatsApp contacts to find her food without haggling over delivery.",
     ],
     image: PLOKITCH_IMAGES.vendorKitchen1,
     location: "Jekadafari, Gombe",
     priceRange: "₦1,800 – ₦8,000",
     testimonials: [
-      { quote: "The tuwo arrived still warm and the miyan kuka tasted like my grandmother's — I ordered again the same week.", name: "Fatima A.", location: "Gombe Central", rating: 5 },
+      { quote: "The tuwon shinkafa arrived still warm and soft — just like home. I ordered again the same week.", name: "Fatima A.", location: "Gombe Central", rating: 5 },
       { quote: "Party jollof for twenty people, delivered on time. No wahala at all.", name: "Yusuf B.", location: "Tal'udu", rating: 5 },
     ],
   },
@@ -509,8 +509,8 @@ export const BLOG_POSTS: BlogPost[] = [
     body: [
       "Plokitch started with a frustration we all know in Gombe: the best food comes from home kitchens nobody can find.",
       "Mama Halima's tuwo. The suya spot that only opens after Maghrib. The neighbour who sells the crispiest meat pies — but only if you already know her number.",
-      "We built Plokitch to connect those kitchens to hungry customers, and to give riders and vendors a fair platform where the people doing the work get paid.",
-      "We're starting in Gombe. Manual today. App tomorrow. One city, one kitchen, one delivery at a time.",
+      "We built Plokitch to connect those kitchens to hungry customers, and to give riders and vendors a fair place where the people doing the work get paid.",
+      "We're starting in Gombe — one city, one kitchen, one delivery at a time. Order in the Android app; kitchens and riders apply on the web.",
     ],
   },
 ];
@@ -552,7 +552,7 @@ export const CONTACT_SUBJECTS = [
 export const CONTACT_INFO = {
   email: "support@plokitch.app",
   location: "Gombe State, Nigeria",
-  hours: "Monday – Friday, 9:00 AM – 5:00 PM WAT",
+  hours: "Support: Monday – Friday, 9:00 AM – 5:00 PM WAT",
 } as const;
 
 export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
