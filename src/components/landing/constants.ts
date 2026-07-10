@@ -258,7 +258,7 @@ export type BlogPost = {
 export const FEATURED_DISHES: MenuItem[] = [
   { id: "d1", name: "Party Jollof Tray", vendor: "Mama Halima's Kitchen", category: "Nigerian", price: "₦4,500 – ₦8,000", image: LANDING_IMAGES.product1 },
   { id: "d2", name: "Mixed Suya Platter", vendor: "Gombe Grill House", category: "Grills", price: "₦2,500 – ₦6,000", image: LANDING_IMAGES.product2 },
-  { id: "d3", name: "Tuwo & Miyan Kuka", vendor: "Northern Pot Co.", category: "Nigerian", price: "₦1,800 – ₦3,500", image: LANDING_IMAGES.product3 },
+  { id: "d3", name: "Tuwon Shinkafa", vendor: "Northern Pot Co.", category: "Nigerian", price: "₦1,800 – ₦3,500", image: LANDING_IMAGES.product3 },
   { id: "d4", name: "Meat Pie Box (6)", vendor: "Sweet Crumbs Patisserie", category: "Pastries", price: "₦3,000 – ₦5,500", image: LANDING_IMAGES.product4 },
   { id: "d5", name: "Fried Rice & Chicken", vendor: "City Bites Kitchen", category: "Rice Dishes", price: "₦2,200 – ₦4,800", image: LANDING_IMAGES.product1 },
 ];
@@ -285,17 +285,17 @@ export const VENDORS: VendorProfile[] = [
     category: "Nigerian",
     rating: 4.9,
     ordersCompleted: 312,
-    dishes: ["Party Jollof Tray", "Tuwo & Miyan Kuka", "Pepper Soup Bowl", "Masa & Miyan Taushe"],
+    dishes: ["Party Jollof Tray", "Tuwon Shinkafa", "Pepper Soup Bowl", "Masa & Miyan Taushe"],
     story: [
       "Mama Halima has been cooking for Gombe families for over fifteen years — first from her compound in Jekadafari, then for weddings, naming ceremonies, and office lunch runs across the city.",
-      "Her kitchen is known for honest portions, slow-cooked stews, and tuwo that holds together without turning to paste. Every tray is prepared the morning of delivery.",
+      "Her kitchen is known for honest portions, slow-cooked stews, and tuwon shinkafa that holds together without turning to paste. Every tray is prepared the morning of delivery.",
       "On Plokitch, Mama Halima was one of our first partner kitchens. She joined because she wanted customers outside her WhatsApp contacts to find her food without haggling over delivery.",
     ],
     image: PLOKITCH_IMAGES.vendorKitchen1,
     location: "Jekadafari, Gombe",
     priceRange: "₦1,800 – ₦8,000",
     testimonials: [
-      { quote: "The tuwo arrived still warm and the miyan kuka tasted like my grandmother's — I ordered again the same week.", name: "Fatima A.", location: "Gombe Central", rating: 5 },
+      { quote: "The tuwon shinkafa arrived still warm and soft — just like home. I ordered again the same week.", name: "Fatima A.", location: "Gombe Central", rating: 5 },
       { quote: "Party jollof for twenty people, delivered on time. No wahala at all.", name: "Yusuf B.", location: "Tal'udu", rating: 5 },
     ],
   },

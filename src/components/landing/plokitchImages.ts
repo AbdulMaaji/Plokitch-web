@@ -2,25 +2,35 @@
 const base = "/images/plokitch";
 
 export const PLOKITCH_IMAGES = {
-  pancakes: `${base}/pancakes.jpg`,
-  grilledSteak: `${base}/grilled-steak.jpg`,
-  saladBowl: `${base}/salad-bowl.jpg`,
-  chickenCurry: `${base}/chicken-curry.jpg`,
-  kebabPlatter: `${base}/kebab-platter.jpg`,
-  cookies: `${base}/cookies.jpg`,
-  friedRice: `${base}/fried-rice.jpg`,
-  friedChicken: `${base}/fried-chicken.jpg`,
-  jollofRice: `${base}/jollof-rice.jpg`,
-  suyaSkewers: `${base}/suya-skewers.jpg`,
-  breakfastSpread: `${base}/breakfast-spread.jpg`,
-  smallChops: `${base}/small-chops.jpg`,
-  mangoSmoothie: `${base}/mango-smoothie.jpg`,
-  pepperSoup: `${base}/pepper-soup.jpg`,
+  // Real vendor photography (Jul 2026)
+  pancakes: `${base}/pancakes.jpg`, // cupcakes stand-in
+  grilledSteak: `${base}/grilled-steak.jpg`, // peppered grill
+  saladBowl: `${base}/puff-puffs.jpg`, // no salad yet — puff-puffs
+  chickenCurry: `${base}/chicken-curry.jpg`, // rice meal box
+  kebabPlatter: `${base}/kebab-platter.jpg`, // peppered grill close-up
+  cookies: `${base}/cookies.jpg`, // frosted donuts
+  friedRice: `${base}/fried-rice.jpg`, // rice meal box
+  friedChicken: `${base}/fried-chicken.jpg`, // grilled chicken drumstick
+  jollofRice: `${base}/jollof-rice.jpg`, // rice meal box
+  suyaSkewers: `${base}/suya-skewers.jpg`, // peppered grill (interim)
+  breakfastSpread: `${base}/breakfast-spread.jpg`, // plain donuts
+  smallChops: `${base}/small-chops.jpg`, // samosa hand
+  mangoSmoothie: `${base}/mango-smoothie.jpg`, // Leemahs juice
+  pepperSoup: `${base}/pepper-soup.jpg`, // still stock — needs real shoot
   shawarma: `${base}/shawarma.jpg`,
-  tuwoKuka: `${base}/tuwo-kuka.jpg`,
-  grilledFish: `${base}/grilled-fish.jpg`,
-  vendorKitchen1: `${base}/vendor-kitchen-1.jpg`,
-  vendorKitchen2: `${base}/vendor-kitchen-2.jpg`,
+  grilledWraps: `${base}/grilled-wraps.jpg`,
+  tuwoKuka: `${base}/tuwo-kuka.jpg`, // still stock — needs real shoot
+  grilledFish: `${base}/grilled-fish.jpg`, // still stock — needs real shoot
+  creamDonuts: `${base}/cream-donuts.jpg`,
+  plainDonuts: `${base}/plain-donuts.jpg`,
+  cupcakes: `${base}/cupcakes.jpg`,
+  puffPuffs: `${base}/puff-puffs.jpg`,
+  chopsPack: `${base}/chops-pack.jpg`,
+  smoothieBottles: `${base}/smoothie-bottles.jpg`,
+  coffeeHaven: `${base}/coffee-haven.jpg`,
+  coffeeHavenAlt: `${base}/coffee-haven-alt.jpg`,
+  vendorKitchen1: `${base}/vendor-kitchen-1.jpg`, // chops pack
+  vendorKitchen2: `${base}/vendor-kitchen-2.jpg`, // coffee
   vendorPastry: `${base}/vendor-pastry.jpg`,
   vendorRice: `${base}/vendor-rice.jpg`,
   kitchenScene: `${base}/kitchen-scene.jpg`,
@@ -41,10 +51,11 @@ export const PLOKITCH_FOOTER_DECOR = {
 
 const FOOD_ROTATION = [
   PLOKITCH_IMAGES.jollofRice,
+  PLOKITCH_IMAGES.shawarma,
   PLOKITCH_IMAGES.kebabPlatter,
-  PLOKITCH_IMAGES.friedChicken,
   PLOKITCH_IMAGES.cookies,
-  PLOKITCH_IMAGES.saladBowl,
+  PLOKITCH_IMAGES.puffPuffs,
+  PLOKITCH_IMAGES.smallChops,
 ] as const;
 
 const KITCHEN_ROTATION = [
