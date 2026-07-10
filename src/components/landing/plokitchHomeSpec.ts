@@ -20,7 +20,7 @@ export const NAV_LINKS = [
   { label: "About", to: "/about" },
 ] as const;
 
-export const SITE_TAGLINE = "Discover. Order. Enjoy." as const;
+export const SITE_TAGLINE = "Where Flavour Finds You" as const;
 
 export const HERO = {
   title: "Where Flavour Finds You",
@@ -40,7 +40,7 @@ export const HERO = {
 export const CATEGORY_SECTION = {
   badge: "CATEGORY",
   badgeRotation: -6,
-  title: "Fresh Picks of the Season",
+  title: "What's Cooking in Gombe",
   categories: [
     { name: "Nigerian", image: PLOKITCH_IMAGES.jollofRice, href: "/category?category=nigerian" },
     { name: "Grills", image: PLOKITCH_IMAGES.kebabPlatter, href: "/category?category=grills" },
@@ -191,18 +191,18 @@ export const GALLERY_IMAGES = [
 export const ORDER_SECTION = {
   badge: "ORDER",
   badgeRotation: -4,
-  title: "Time to Get Your Food!",
-  formTitle: "Place Your Order",
+  title: "Ready to Order?",
+  formTitle: "Send a Request",
   submitLabel: "Submit",
   fields: {
     name: "Your Name",
     phone: "Phone Number",
     email: "Email Address",
-    message: "Delivery Address / Special Request",
+    message: "What would you like / delivery notes",
   },
   infoTitle: "Delivery Zones",
   infoLines: ["Central — ₦700", "Inner Areas — ₦800", "Outer Areas — ₦1,000", "University Zone — ₦2,000"],
-  hours: "Mon – Fri, 9:00 AM – 5:00 PM WAT",
+  hours: "Orders in the app · Support Mon – Fri, 9:00 AM – 5:00 PM WAT",
   infoImage: PLOKITCH_IMAGES.kitchenScene,
 } as const;
 

@@ -12,7 +12,7 @@ export default function BlogPost() {
 
   if (!post) {
     return (
-      <LandingShell>
+      <LandingShell title="Blog">
         <section className="pk-blog-page">
           <div className="pk-page-wrap text-center">
             <h1 className="pk-section-title pk-blog-page-title">Post not found</h1>
@@ -32,7 +32,7 @@ export default function BlogPost() {
   const restParagraphs = post.body.slice(leadCount);
 
   return (
-    <LandingShell>
+    <LandingShell title={post.title}>
       <PageHero
         className="pk-article-detail-hero"
         title={post.title}

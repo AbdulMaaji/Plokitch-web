@@ -509,8 +509,8 @@ export const BLOG_POSTS: BlogPost[] = [
     body: [
       "Plokitch started with a frustration we all know in Gombe: the best food comes from home kitchens nobody can find.",
       "Mama Halima's tuwo. The suya spot that only opens after Maghrib. The neighbour who sells the crispiest meat pies — but only if you already know her number.",
-      "We built Plokitch to connect those kitchens to hungry customers, and to give riders and vendors a fair platform where the people doing the work get paid.",
-      "We're starting in Gombe. Manual today. App tomorrow. One city, one kitchen, one delivery at a time.",
+      "We built Plokitch to connect those kitchens to hungry customers, and to give riders and vendors a fair place where the people doing the work get paid.",
+      "We're starting in Gombe — one city, one kitchen, one delivery at a time. Order in the Android app; kitchens and riders apply on the web.",
     ],
   },
 ];
@@ -552,7 +552,7 @@ export const CONTACT_SUBJECTS = [
 export const CONTACT_INFO = {
   email: "support@plokitch.app",
   location: "Gombe State, Nigeria",
-  hours: "Monday – Friday, 9:00 AM – 5:00 PM WAT",
+  hours: "Support: Monday – Friday, 9:00 AM – 5:00 PM WAT",
 } as const;
 
 export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";

@@ -374,10 +374,10 @@ export default function JoinUs() {
   const activeTitle = OPTIONS.find((o) => o.type === selected)?.title;
 
   return (
-    <LandingShell>
+    <LandingShell title="Join Us">
       <PageHero
         title="Join the Plokitch Movement"
-        description="Whether you're a home chef, a restaurant, a rider, or a delivery company — there's a place for you on Plokitch."
+        description="Home chefs, restaurants, riders, and fleets — apply here, then run your work in the Plokitch Android app."
       />
 
       <section className="pk-page-inner">

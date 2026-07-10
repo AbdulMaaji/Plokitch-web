@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { authClient, useSession } from "@/lib/auth-client";
 import { ROUTES } from "@/lib/routes";
+import { usePageTitle } from "@/components/landing/usePageTitle";
 
 const baseURL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
@@ -71,6 +72,7 @@ const Wordmark = () => (
 );
 
 const AcceptInvite = () => {
+  usePageTitle("Accept Invite");
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token");
 

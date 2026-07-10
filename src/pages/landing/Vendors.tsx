@@ -7,7 +7,7 @@ import { VENDORS } from "@/components/landing/constants";
 
 export default function Vendors() {
   return (
-    <LandingShell>
+    <LandingShell title="Vendors">
       <PageHero
         className="pk-blog-page-hero"
         title="Kitchens & Vendors"

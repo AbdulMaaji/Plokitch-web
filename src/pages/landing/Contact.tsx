@@ -57,7 +57,7 @@ export default function Contact() {
   }
 
   return (
-    <LandingShell>
+    <LandingShell title="Contact">
       <PageHero
         title="Get in Touch"
         description="Questions, partnership ideas, or feedback? We'd love to hear from you."

@@ -18,10 +18,10 @@ export default function Download() {
   const onboarded = params.get("onboarded") === "1";
 
   return (
-    <LandingShell>
+    <LandingShell title="Download">
       <PageHero
         title="Get Plokitch on Android"
-        subtitle="Order from verified home kitchens in Gombe. One app for customers, vendors, and riders."
+        description="Order from verified home kitchens in Gombe. One app for customers, vendors, and riders."
       />
 
       <section className="pk-section" aria-label="Download app">
