@@ -16,7 +16,7 @@ export function Footer() {
             <img
               src="/brand/plokitch-logo.svg"
               alt="Plokitch"
-              width={160}
+              width={137}
               height={32}
               className="pk-footer-logo-img"
             />
