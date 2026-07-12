@@ -1,6 +1,7 @@
 /** Plokitch Category+Shop page — Loafly category.html + shop.html hybrid */
 
 import { PLOKITCH_IMAGES } from "@/components/landing/plokitchImages";
+import { PRICE_PLACEHOLDER } from "@/components/landing/plokitchHomeSpec";
 
 export const CATEGORY_PAGE = {
   title: "Category",
@@ -58,7 +59,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "jollof-rice",
     name: "Rice Meal Box",
-    price: "₦1,500",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.jollofRice,
     category: "nigerian",
     rating: "4.9",
@@ -70,7 +71,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "tuwon-shinkafa",
     name: "Tuwon Shinkafa",
-    price: "₦1,800",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.tuwoKuka,
     category: "nigerian",
     rating: "4.8",
@@ -82,7 +83,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "pepper-soup",
     name: "Pepper Soup",
-    price: "₦1,500",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.pepperSoup,
     category: "soups",
     rating: "4.7",
@@ -94,7 +95,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "suya-platter",
     name: "Peppered Grill",
-    price: "₦2,000",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.kebabPlatter,
     category: "grills",
     rating: "4.9",
@@ -106,7 +107,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "grilled-fish",
     name: "Grilled Fish",
-    price: "₦3,500",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.grilledFish,
     category: "grills",
     rating: "4.6",
@@ -118,7 +119,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "meat-pie-box",
     name: "Donut Box",
-    price: "₦3,000",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.cookies,
     category: "pastries",
     rating: "4.8",
@@ -130,7 +131,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "fried-rice",
     name: "Fried Rice",
-    price: "₦1,800",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.friedRice,
     category: "rice",
     rating: "4.7",
@@ -142,7 +143,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "small-chops",
     name: "Small Chops",
-    price: "₦2,000",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.smallChops,
     category: "snacks",
     rating: "4.8",
@@ -154,7 +155,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "mango-smoothie",
     name: "Fresh Juice",
-    price: "₦800",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.mangoSmoothie,
     category: "drinks",
     rating: "4.5",
@@ -166,7 +167,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "chicken-shawarma",
     name: "Chicken Shawarma",
-    price: "₦1,200",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.shawarma,
     category: "shawarma",
     rating: "4.7",
@@ -178,7 +179,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "fried-chicken",
     name: "Peppered Chicken",
-    price: "₦1,800",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.friedChicken,
     category: "seasonal",
     rating: "4.8",
@@ -190,7 +191,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "masa-miyan-taushe",
     name: "Cupcakes",
-    price: "₦1,200",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.cupcakes,
     category: "pastries",
     rating: "4.9",
