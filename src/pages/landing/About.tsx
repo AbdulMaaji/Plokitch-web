@@ -44,7 +44,7 @@ const TEAM: TeamMember[] = [
       { platform: "x", href: "https://x.com/abmaajiofficial" },
       { platform: "linkedin", href: "https://www.linkedin.com/in/abdulmaajiofficial" },
       { platform: "facebook", href: "https://www.facebook.com/abdulmaajiofficial" },
-      { platform: "tiktok", href: "https://www.tiktok.com/@abdulmaajiofficial" },
+      { platform: "github", href: "https://github.com/AbdulMaaji" },
       { platform: "youtube", href: "https://www.youtube.com/@abmaaji" },
     ],
   },
@@ -57,6 +57,7 @@ const TEAM: TeamMember[] = [
       { platform: "x", href: "https://x.com/_Adam_Alee" },
       { platform: "facebook", href: "https://www.facebook.com/muhammad.adamualiyu.311" },
       { platform: "linkedin", href: "https://www.linkedin.com/in/mohammed-aliyu-853a7a254" },
+      { platform: "github", href: "https://github.com/Adams-404" },
     ],
   },
   {
@@ -68,6 +69,7 @@ const TEAM: TeamMember[] = [
       { platform: "x", href: "https://x.com/D_Saleem60" },
       { platform: "facebook", href: "https://www.facebook.com/DMSaleem10" },
       { platform: "linkedin", href: "https://www.linkedin.com/in/saleem-usman-115214202" },
+      { platform: "github", href: "https://github.com/saleemu1409" },
     ],
   },
   {
@@ -78,7 +80,7 @@ const TEAM: TeamMember[] = [
       { platform: "instagram", href: "https://www.instagram.com/icedmist_" },
       { platform: "x", href: "https://x.com/icedmist0" },
       { platform: "facebook", href: "https://www.facebook.com/Icedmist" },
-      { platform: "tiktok", href: "https://www.tiktok.com/@iced.mist" },
+      { platform: "github", href: "https://github.com/Icedmist" },
       { platform: "linkedin", href: "https://www.linkedin.com/in/nasir-ibrahim-imam-403ba523b" },
     ],
   },
