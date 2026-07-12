@@ -53,9 +53,10 @@ const TEAM: TeamMember[] = [
     role: "Head of Engineering",
     initials: "MA",
     socials: [
-      { platform: "instagram", href: "#" },
-      { platform: "x", href: "#" },
-      { platform: "linkedin", href: "#" },
+      { platform: "instagram", href: "https://www.instagram.com/_adam_alee" },
+      { platform: "x", href: "https://x.com/_Adam_Alee" },
+      { platform: "facebook", href: "https://www.facebook.com/muhammad.adamualiyu.311" },
+      { platform: "linkedin", href: "https://www.linkedin.com/in/mohammed-aliyu-853a7a254" },
     ],
   },
   {
@@ -63,19 +64,21 @@ const TEAM: TeamMember[] = [
     role: "Operations Lead",
     initials: "DU",
     socials: [
-      { platform: "instagram", href: "#" },
-      { platform: "x", href: "#" },
-      { platform: "linkedin", href: "#" },
+      { platform: "instagram", href: "https://www.instagram.com/_salyym_" },
+      { platform: "x", href: "https://x.com/D_Saleem60" },
+      { platform: "facebook", href: "https://www.facebook.com/DMSaleem10" },
     ],
   },
   {
-    name: "Muhammad Nasir Imam",
+    name: "Nasir Ibrahim Imam",
     role: "Software Engineer",
-    initials: "MN",
+    initials: "NI",
     socials: [
-      { platform: "instagram", href: "#" },
-      { platform: "x", href: "#" },
-      { platform: "linkedin", href: "#" },
+      { platform: "instagram", href: "https://www.instagram.com/icedmist_" },
+      { platform: "x", href: "https://x.com/icedmist0" },
+      { platform: "facebook", href: "https://www.facebook.com/Icedmist" },
+      { platform: "tiktok", href: "https://www.tiktok.com/@iced.mist" },
+      { platform: "linkedin", href: "https://www.linkedin.com/in/nasir-ibrahim-imam-403ba523b" },
     ],
   },
 ];

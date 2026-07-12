@@ -7,6 +7,10 @@ import {
   plokitchKitchenImage,
   plokitchPortraitImage,
 } from "./plokitchImages";
+import {
+  PRICE_PLACEHOLDER,
+  PRICE_RANGE_PLACEHOLDER,
+} from "@/components/landing/plokitchHomeSpec";
 
 // Layout/spacing/typography values are literal from template audit.
 // Brand hex only: #150702→Navy, #ff9b04→Gold, #642714→Teal, #fff6d9→Cream, #fecb7d→#D4B872.
@@ -256,23 +260,23 @@ export type BlogPost = {
 };
 
 export const FEATURED_DISHES: MenuItem[] = [
-  { id: "d1", name: "Party Jollof Tray", vendor: "Mama Halima's Kitchen", category: "Nigerian", price: "₦4,500 – ₦8,000", image: LANDING_IMAGES.product1 },
-  { id: "d2", name: "Mixed Suya Platter", vendor: "Gombe Grill House", category: "Grills", price: "₦2,500 – ₦6,000", image: LANDING_IMAGES.product2 },
-  { id: "d3", name: "Tuwon Shinkafa", vendor: "Northern Pot Co.", category: "Nigerian", price: "₦1,800 – ₦3,500", image: LANDING_IMAGES.product3 },
-  { id: "d4", name: "Meat Pie Box (6)", vendor: "Sweet Crumbs Patisserie", category: "Pastries", price: "₦3,000 – ₦5,500", image: LANDING_IMAGES.product4 },
-  { id: "d5", name: "Fried Rice & Chicken", vendor: "City Bites Kitchen", category: "Rice Dishes", price: "₦2,200 – ₦4,800", image: LANDING_IMAGES.product1 },
+  { id: "d1", name: "Party Jollof Tray", vendor: "Mama Halima's Kitchen", category: "Nigerian", price: PRICE_PLACEHOLDER, image: LANDING_IMAGES.product1 },
+  { id: "d2", name: "Mixed Suya Platter", vendor: "Gombe Grill House", category: "Grills", price: PRICE_PLACEHOLDER, image: LANDING_IMAGES.product2 },
+  { id: "d3", name: "Tuwon Shinkafa", vendor: "Northern Pot Co.", category: "Nigerian", price: PRICE_PLACEHOLDER, image: LANDING_IMAGES.product3 },
+  { id: "d4", name: "Meat Pie Box (6)", vendor: "Sweet Crumbs Patisserie", category: "Pastries", price: PRICE_PLACEHOLDER, image: LANDING_IMAGES.product4 },
+  { id: "d5", name: "Fried Rice & Chicken", vendor: "City Bites Kitchen", category: "Rice Dishes", price: PRICE_PLACEHOLDER, image: LANDING_IMAGES.product1 },
 ];
 
 /** Full menu listing — featured dishes plus additional placeholder items. */
 export const MENU_ITEMS: MenuItem[] = [
   ...FEATURED_DISHES,
-  { id: "d6", name: "Pepper Soup Bowl", vendor: "Mama Halima's Kitchen", category: "Nigerian", price: "₦1,500 – ₦3,000", image: unsplash.dish(6) },
-  { id: "d7", name: "Grilled Fish & Plantain", vendor: "Gombe Grill House", category: "Grills", price: "₦3,500 – ₦6,500", image: unsplash.dish(7) },
-  { id: "d8", name: "Birthday Cake (8-inch)", vendor: "Sweet Crumbs Patisserie", category: "Pastries", price: "₦8,000 – ₦15,000", image: unsplash.dish(8) },
-  { id: "d9", name: "Jollof & Moi Moi Combo", vendor: "Rice Bowl Express", category: "Rice Dishes", price: "₦1,800 – ₦3,200", image: unsplash.dish(9) },
-  { id: "d10", name: "Small Chops Platter", vendor: "Snack Street Gombe", category: "Snacks", price: "₦2,000 – ₦5,000", image: unsplash.dish(10) },
-  { id: "d11", name: "Fresh Mango Smoothie", vendor: "Fresh Sip Co.", category: "Drinks", price: "₦800 – ₦1,500", image: unsplash.dish(11) },
-  { id: "d12", name: "Masa & Miyan Taushe", vendor: "Halima's Hearth", category: "Nigerian", price: "₦1,200 – ₦2,800", image: unsplash.dish(12) },
+  { id: "d6", name: "Pepper Soup Bowl", vendor: "Mama Halima's Kitchen", category: "Nigerian", price: PRICE_PLACEHOLDER, image: unsplash.dish(6) },
+  { id: "d7", name: "Grilled Fish & Plantain", vendor: "Gombe Grill House", category: "Grills", price: PRICE_PLACEHOLDER, image: unsplash.dish(7) },
+  { id: "d8", name: "Birthday Cake (8-inch)", vendor: "Sweet Crumbs Patisserie", category: "Pastries", price: PRICE_PLACEHOLDER, image: unsplash.dish(8) },
+  { id: "d9", name: "Jollof & Moi Moi Combo", vendor: "Rice Bowl Express", category: "Rice Dishes", price: PRICE_PLACEHOLDER, image: unsplash.dish(9) },
+  { id: "d10", name: "Small Chops Platter", vendor: "Snack Street Gombe", category: "Snacks", price: PRICE_PLACEHOLDER, image: unsplash.dish(10) },
+  { id: "d11", name: "Fresh Mango Smoothie", vendor: "Fresh Sip Co.", category: "Drinks", price: PRICE_PLACEHOLDER, image: unsplash.dish(11) },
+  { id: "d12", name: "Masa & Miyan Taushe", vendor: "Halima's Hearth", category: "Nigerian", price: PRICE_PLACEHOLDER, image: unsplash.dish(12) },
 ];
 
 export const VENDORS: VendorProfile[] = [
@@ -293,7 +297,7 @@ export const VENDORS: VendorProfile[] = [
     ],
     image: PLOKITCH_IMAGES.vendorKitchen1,
     location: "Jekadafari, Gombe",
-    priceRange: "₦1,800 – ₦8,000",
+    priceRange: PRICE_RANGE_PLACEHOLDER,
     testimonials: [
       { quote: "The tuwon shinkafa arrived still warm and soft — just like home. I ordered again the same week.", name: "Fatima A.", location: "Gombe Central", rating: 5 },
       { quote: "Party jollof for twenty people, delivered on time. No wahala at all.", name: "Yusuf B.", location: "Tal'udu", rating: 5 },
@@ -316,7 +320,7 @@ export const VENDORS: VendorProfile[] = [
     ],
     image: PLOKITCH_IMAGES.vendorKitchen2,
     location: "Gombe Central",
-    priceRange: "₦2,000 – ₦7,500",
+    priceRange: PRICE_RANGE_PLACEHOLDER,
     testimonials: [
       { quote: "Best suya platter in Gombe — the pepper level was exactly what I asked for.", name: "Ibrahim S.", location: "Gombe", rating: 5 },
       { quote: "Grilled fish with plantain for the family. Everyone fought over the last piece.", name: "Amina K.", location: "Jekadafari", rating: 4 },
@@ -339,7 +343,7 @@ export const VENDORS: VendorProfile[] = [
     ],
     image: PLOKITCH_IMAGES.vendorPastry,
     location: "Gombe Central",
-    priceRange: "₦800 – ₦5,500",
+    priceRange: PRICE_RANGE_PLACEHOLDER,
     testimonials: [
       { quote: "Ordered a birthday cake for my daughter — it looked exactly like the photo I sent and tasted even better.", name: "Hauwa K.", location: "Gombe", rating: 5 },
       { quote: "Meat pies for the office meeting. Gone in ten minutes.", name: "David M.", location: "GSTu", rating: 5 },
@@ -362,7 +366,7 @@ export const VENDORS: VendorProfile[] = [
     ],
     image: PLOKITCH_IMAGES.vendorRice,
     location: "Tal'udu, Gombe",
-    priceRange: "₦1,500 – ₦4,500",
+    priceRange: PRICE_RANGE_PLACEHOLDER,
     testimonials: [
       { quote: "Jollof and moi moi combo is my go-to lunch now. Always consistent.", name: "Aisha M.", location: "GSTu", rating: 5 },
       { quote: "Fried rice portion is generous. Good value for the price.", name: "Musa T.", location: "Gombe", rating: 4 },
@@ -385,7 +389,7 @@ export const VENDORS: VendorProfile[] = [
     ],
     image: PLOKITCH_IMAGES.smallChops,
     location: "Jekadafari, Gombe",
-    priceRange: "₦500 – ₦3,000",
+    priceRange: PRICE_RANGE_PLACEHOLDER,
     testimonials: [
       { quote: "Small chops platter for my sister's party — finished before the DJ even started.", name: "Zainab L.", location: "Gombe", rating: 5 },
       { quote: "Spring rolls still crispy when they arrived. Will order again.", name: "John P.", location: "Gombe Central", rating: 4 },
@@ -408,7 +412,7 @@ export const VENDORS: VendorProfile[] = [
     ],
     image: PLOKITCH_IMAGES.mangoSmoothie,
     location: "Gombe Central",
-    priceRange: "₦600 – ₦2,500",
+    priceRange: PRICE_RANGE_PLACEHOLDER,
     testimonials: [
       { quote: "Mango smoothie tasted like fresh fruit, not ice and sugar.", name: "Blessing O.", location: "Gombe", rating: 5 },
       { quote: "Zobo and chapman combo saved our family gathering.", name: "Emmanuel R.", location: "Tal'udu", rating: 5 },
@@ -431,7 +435,7 @@ export const VENDORS: VendorProfile[] = [
     ],
     image: PLOKITCH_IMAGES.tuwoKuka,
     location: "North-Eastern University area",
-    priceRange: "₦1,200 – ₦5,000",
+    priceRange: PRICE_RANGE_PLACEHOLDER,
     testimonials: [
       { quote: "Masa and miyan taushe reminded me of home in Maiduguri. Proper northern cooking.", name: "Khadija S.", location: "GSTu", rating: 5 },
       { quote: "Small menu but everything on it is excellent.", name: "Aliyu M.", location: "Gombe", rating: 5 },
@@ -454,7 +458,7 @@ export const VENDORS: VendorProfile[] = [
     ],
     image: PLOKITCH_IMAGES.grilledSteak,
     location: "Gombe Central",
-    priceRange: "₦2,500 – ₦9,000",
+    priceRange: PRICE_RANGE_PLACEHOLDER,
     testimonials: [
       { quote: "Shawarma wrap was stuffed properly — not half empty like most places.", name: "Daniel E.", location: "Gombe", rating: 5 },
       { quote: "Grilled steak plate for date night at home. Surprisingly good.", name: "Sarah N.", location: "Jekadafari", rating: 4 },
@@ -481,7 +485,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: unsplash.food(10),
     body: [
       "Gombe's best food often comes from home kitchens — not storefronts. Plokitch puts those kitchens in one place so you can browse, compare, and order without the WhatsApp back-and-forth.",
-      "Start by filtering by category: Nigerian staples, grills, pastries, or rice dishes. Each vendor lists a price range so you know what to expect before you reach out.",
+      "Start by filtering by category: Nigerian staples, grills, pastries, or rice dishes. Browse kitchens by category, then open the app to see live prices and place your order.",
       "Check the vendor's cuisine tag and location area. Plokitch groups kitchens by zone so delivery fees stay predictable.",
       "For large orders — party trays, office lunch, family gatherings — message the vendor through our contact page to confirm availability.",
       "Save your favourites once you're signed in. Launch week brings intro offers from early partner kitchens across Gombe.",

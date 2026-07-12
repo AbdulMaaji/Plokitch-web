@@ -22,6 +22,11 @@ export const NAV_LINKS = [
 
 export const SITE_TAGLINE = "Where Flavour Finds You" as const;
 
+/** Shown until real menu / delivery prices are published */
+export const PRICE_PLACEHOLDER = "Price in app" as const;
+export const PRICE_RANGE_PLACEHOLDER = "Prices in app" as const;
+export const DELIVERY_FEE_PLACEHOLDER = "Fee in app" as const;
+
 export const HERO = {
   title: "Where Flavour Finds You",
   cta: "Get the App",
@@ -54,21 +59,21 @@ export type ProductTheme = "brown" | "orange" | "dark";
 export const PRODUCT_CARDS = [
   {
     name: "Rice Meal Box",
-    price: "₦1,500",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.jollofRice,
     href: "/category",
     theme: "brown" as ProductTheme,
   },
   {
     name: "Shawarma",
-    price: "₦2,000",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.shawarma,
     href: "/category",
     theme: "orange" as ProductTheme,
   },
   {
     name: "Peppered Grill",
-    price: "₦1,800",
+    price: PRICE_PLACEHOLDER,
     image: PLOKITCH_IMAGES.kebabPlatter,
     href: "/category",
     theme: "dark" as ProductTheme,
@@ -201,7 +206,12 @@ export const ORDER_SECTION = {
     message: "What would you like / delivery notes",
   },
   infoTitle: "Delivery Zones",
-  infoLines: ["Central — ₦700", "Inner Areas — ₦800", "Outer Areas — ₦1,000", "University Zone — ₦2,000"],
+  infoLines: [
+    `Central — ${DELIVERY_FEE_PLACEHOLDER}`,
+    `Inner Areas — ${DELIVERY_FEE_PLACEHOLDER}`,
+    `Outer Areas — ${DELIVERY_FEE_PLACEHOLDER}`,
+    `University Zone — ${DELIVERY_FEE_PLACEHOLDER}`,
+  ],
   hours: "Orders in the app · Support Mon – Fri, 9:00 AM – 5:00 PM WAT",
   infoImage: PLOKITCH_IMAGES.kitchenScene,
 } as const;
