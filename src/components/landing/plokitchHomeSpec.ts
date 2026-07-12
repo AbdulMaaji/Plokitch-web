@@ -31,14 +31,15 @@ export const HERO = {
   title: "Where Flavour Finds You",
   cta: "Get the App",
   ctaHref: "/download",
+  // Coverflow center = index 3. Face: new rice meal; sides: puff-puff + grilled wraps.
   images: [
-    PLOKITCH_IMAGES.shawarma,
-    PLOKITCH_IMAGES.jollofRice,
-    PLOKITCH_IMAGES.cookies,
-    PLOKITCH_IMAGES.kebabPlatter,
+    PLOKITCH_IMAGES.cupcakes,
+    PLOKITCH_IMAGES.friedRice,
     PLOKITCH_IMAGES.puffPuffs,
+    PLOKITCH_IMAGES.jollofRice,
     PLOKITCH_IMAGES.grilledWraps,
-    PLOKITCH_IMAGES.creamDonuts,
+    PLOKITCH_IMAGES.kebabPlatter,
+    PLOKITCH_IMAGES.smallChops,
   ],
 } as const;
 
@@ -67,7 +68,7 @@ export const PRODUCT_CARDS = [
   {
     name: "Shawarma",
     price: PRICE_PLACEHOLDER,
-    image: PLOKITCH_IMAGES.shawarma,
+    image: PLOKITCH_IMAGES.grilledWraps,
     href: "/category",
     theme: "orange" as ProductTheme,
   },
@@ -142,23 +143,23 @@ export const VENDORS_SECTION = {
 
 export const GALLERY_IMAGES = [
   {
-    src: PLOKITCH_IMAGES.blogTips,
+    src: PLOKITCH_IMAGES.grilledWraps,
     alt: "Grilled wraps stacked on a plate",
     span: "pk-bento-lg",
   },
   {
-    src: PLOKITCH_IMAGES.shawarma,
-    alt: "Shawarma cut open on a plate",
+    src: PLOKITCH_IMAGES.puffPuffs,
+    alt: "Fresh puff-puffs in a pot",
     span: "pk-bento-sm",
   },
   {
-    src: PLOKITCH_IMAGES.puffPuffs,
-    alt: "Fresh puff-puffs in a pot",
+    src: PLOKITCH_IMAGES.jollofRice,
+    alt: "Rice and grilled chicken meal boxes with salad",
     span: "pk-bento-tall",
   },
   {
-    src: PLOKITCH_IMAGES.creamDonuts,
-    alt: "Cream-filled sugar donuts",
+    src: PLOKITCH_IMAGES.cupcakes,
+    alt: "Fresh plain cupcakes",
     span: "pk-bento-sm",
   },
   {
@@ -172,18 +173,18 @@ export const GALLERY_IMAGES = [
     span: "pk-bento-sm",
   },
   {
-    src: PLOKITCH_IMAGES.jollofRice,
-    alt: "Rice meal box ready for delivery",
-    span: "pk-bento-sm",
-  },
-  {
-    src: PLOKITCH_IMAGES.cupcakes,
-    alt: "Fresh plain cupcakes",
+    src: PLOKITCH_IMAGES.friedRice,
+    alt: "Rice meal pack ready for delivery",
     span: "pk-bento-sm",
   },
   {
     src: PLOKITCH_IMAGES.cookies,
     alt: "Frosted donuts with cookies and sprinkles",
+    span: "pk-bento-sm",
+  },
+  {
+    src: PLOKITCH_IMAGES.creamDonuts,
+    alt: "Cream-filled sugar donuts",
     span: "pk-bento-sm",
   },
   {

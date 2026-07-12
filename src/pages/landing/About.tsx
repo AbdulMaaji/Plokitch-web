@@ -67,6 +67,7 @@ const TEAM: TeamMember[] = [
       { platform: "instagram", href: "https://www.instagram.com/_salyym_" },
       { platform: "x", href: "https://x.com/D_Saleem60" },
       { platform: "facebook", href: "https://www.facebook.com/DMSaleem10" },
+      { platform: "linkedin", href: "https://www.linkedin.com/in/saleem-usman-115214202" },
     ],
   },
   {

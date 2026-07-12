@@ -65,8 +65,8 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     rating: "4.9",
     reviewCount: 186,
     description:
-      "Seasoned yellow rice topped with sauced protein — packed fresh in meal boxes and ready for delivery across Gombe.",
-    ingredients: ["Rice", "Protein", "Pepper sauce", "Onions", "Seasoning"],
+      "Seasoned rice with grilled chicken and a fresh salad side — packed in meal boxes and ready for delivery across Gombe.",
+    ingredients: ["Rice", "Grilled chicken", "Salad", "Sauce", "Seasoning"],
   },
   {
     id: "tuwon-shinkafa",
