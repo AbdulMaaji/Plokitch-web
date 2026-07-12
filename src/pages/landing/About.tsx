@@ -44,7 +44,7 @@ const TEAM: TeamMember[] = [
       { platform: "x", href: "https://x.com/abmaajiofficial" },
       { platform: "linkedin", href: "https://www.linkedin.com/in/abdulmaajiofficial" },
       { platform: "facebook", href: "https://www.facebook.com/abdulmaajiofficial" },
-      { platform: "tiktok", href: "https://www.tiktok.com/@abdulmaajiofficial" },
+      { platform: "github", href: "https://github.com/AbdulMaaji" },
       { platform: "youtube", href: "https://www.youtube.com/@abmaaji" },
     ],
   },
