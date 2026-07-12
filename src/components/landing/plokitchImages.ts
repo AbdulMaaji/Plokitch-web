@@ -6,19 +6,20 @@ export const PLOKITCH_IMAGES = {
   pancakes: `${base}/pancakes.jpg`, // cupcakes stand-in
   grilledSteak: `${base}/grilled-steak.jpg`, // peppered grill
   saladBowl: `${base}/puff-puffs.jpg`, // no salad yet — puff-puffs
-  chickenCurry: `${base}/chicken-curry.jpg`, // rice meal box
+  chickenCurry: `${base}/chicken-curry.jpg`, // rice + grilled chicken meal
   kebabPlatter: `${base}/kebab-platter.jpg`, // peppered grill close-up
   cookies: `${base}/cookies.jpg`, // frosted donuts
-  friedRice: `${base}/fried-rice.jpg`, // rice meal box
+  friedRice: `${base}/fried-rice.jpg`, // previous meal-pack photo (Rice Dishes)
   friedChicken: `${base}/fried-chicken.jpg`, // grilled chicken drumstick
-  jollofRice: `${base}/jollof-rice.jpg`, // rice meal box
+  jollofRice: `${base}/jollof-rice.jpg`, // new rice + grilled chicken meal boxes
+  riceChickenMeal: `${base}/rice-chicken-meal.jpg`,
   suyaSkewers: `${base}/suya-skewers.jpg`, // peppered grill (interim)
   breakfastSpread: `${base}/breakfast-spread.jpg`, // plain donuts
   smallChops: `${base}/small-chops.jpg`, // samosa hand
   mangoSmoothie: `${base}/mango-smoothie.jpg`, // Leemahs juice
   pepperSoup: `${base}/pepper-soup.jpg`, // still stock — needs real shoot
-  shawarma: `${base}/shawarma.jpg`,
-  grilledWraps: `${base}/grilled-wraps.jpg`,
+  shawarma: `${base}/shawarma.jpg`, // foil cross-section (category product)
+  grilledWraps: `${base}/grilled-wraps.jpg`, // stacked grilled wraps (hero + bento lead)
   tuwoKuka: `${base}/tuwo-kuka.jpg`, // still stock — needs real shoot
   grilledFish: `${base}/grilled-fish.jpg`, // still stock — needs real shoot
   creamDonuts: `${base}/cream-donuts.jpg`,
