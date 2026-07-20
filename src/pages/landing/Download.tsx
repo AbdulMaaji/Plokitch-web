@@ -37,25 +37,34 @@ export default function Download() {
 
           <Reveal>
             <div className="pk-download-card">
-              <div className="pk-download-card-icon" aria-hidden="true">
-                <img src="/brand/plokitch-icon-main.svg" alt="" width={88} height={88} />
+              {/* Left: icon + text meta */}
+              <div className="pk-download-card-meta">
+                <div className="pk-download-card-icon" aria-hidden="true">
+                  <img src="/brand/plokitch-icon-main.svg" alt="" width={72} height={72} />
+                </div>
+
+                <div className="pk-download-card-info">
+                  <p className="pk-download-version">Latest Version</p>
+                  <p className="pk-download-title">Plokitch for Android</p>
+                  <p className="pk-download-platform">
+                    <Smartphone size={14} strokeWidth={2} aria-hidden="true" />
+                    Android only — iOS coming later
+                  </p>
+                </div>
               </div>
 
-              <p className="pk-download-version">Latest Version</p>
-              <p className="pk-download-platform">
-                <Smartphone size={18} strokeWidth={2} aria-hidden="true" />
-                Android only — iOS coming later
-              </p>
+              {/* Right: CTA */}
+              <div className="pk-download-card-cta">
+                <a href={APK_URL} className="pk-download-btn" download>
+                  <DownloadIcon size={18} strokeWidth={2} aria-hidden="true" />
+                  Download APK
+                </a>
 
-              <a href={APK_URL} className="pk-btn-primary pk-download-btn" download>
-                <DownloadIcon size={20} strokeWidth={2} aria-hidden="true" />
-                Download APK
-              </a>
-
-              <p className="pk-download-note">
-                <ShieldCheck size={16} strokeWidth={2} aria-hidden="true" />
-                Verified build from Plokitch. Only download from this website.
-              </p>
+                <p className="pk-download-note">
+                  <ShieldCheck size={14} strokeWidth={2} aria-hidden="true" />
+                  Verified build from Plokitch
+                </p>
+              </div>
             </div>
           </Reveal>
 
