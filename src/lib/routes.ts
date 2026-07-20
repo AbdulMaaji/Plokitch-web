@@ -31,6 +31,7 @@ export const OFFLINE_APP_PATH_PREFIXES = [
 ] as const;
 
 export const APK_URL =
-  import.meta.env.VITE_APK_URL || "/downloads/plokitch-latest.apk";
+  import.meta.env.VITE_APK_URL ||
+  "https://github.com/Icedmist/plokitch-app/releases/latest/download/plokitch-app-release.apk";
 
 export const APP_VERSION = import.meta.env.VITE_APP_VERSION || "1.0.0";
