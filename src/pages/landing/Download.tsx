@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Download as DownloadIcon, Smartphone, ShieldCheck } from "lucide-react";
 import Footer from "@/components/landing/Footer";
@@ -16,17 +15,7 @@ const INSTALL_STEPS = [
 
 export default function Download() {
   const [params] = useSearchParams();
-  const [version, setVersion] = useState(import.meta.env.VITE_APP_VERSION || "1.0.0");
   const onboarded = params.get("onboarded") === "1";
-
-  useEffect(() => {
-    fetch("https://api.github.com/repos/Icedmist/plokitch-app/releases/latest")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data?.tag_name) setVersion(data.tag_name.replace(/^v/, ""));
-      })
-      .catch(() => {});
-  }, []);
 
   return (
     <LandingShell title="Download">
@@ -52,7 +41,7 @@ export default function Download() {
                 <img src="/brand/plokitch-icon-main.svg" alt="" width={88} height={88} />
               </div>
 
-              <p className="pk-download-version">Version {version}</p>
+              <p className="pk-download-version">Latest Version</p>
               <p className="pk-download-platform">
                 <Smartphone size={18} strokeWidth={2} aria-hidden="true" />
                 Android only — iOS coming later
