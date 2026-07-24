@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import ProductCard from "@/components/landing/ProductCard";
@@ -9,6 +8,7 @@ import { useLandingBody } from "@/components/landing/useLandingBody";
 import { API_URL, VENDORS } from "@/components/landing/constants";
 import VendorCard from "@/components/landing/VendorCard";
 import HeroCoverflow from "@/components/landing/HeroCoverflow";
+import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
 import {
   HERO,
   CATEGORY_SECTION,
@@ -86,74 +86,6 @@ function CategoryCarousel() {
       </div>
       <button type="button" className="pk-carousel-arrow pk-carousel-arrow-next" onClick={scrollNext} aria-label="Next">
         &gt;
-      </button>
-    </div>
-  );
-}
-
-function TestimonialCarousel() {
-  const items = TESTIMONIAL_SECTION.items;
-  const [index, setIndex] = useState(0);
-  const [fading, setFading] = useState(false);
-
-  const goTo = useCallback(
-    (next: number) => {
-      if (fading || items.length < 2) return;
-      setFading(true);
-      window.setTimeout(() => {
-        setIndex(((next % items.length) + items.length) % items.length);
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => setFading(false));
-        });
-      }, 220);
-    },
-    [fading, items.length],
-  );
-
-  const scrollPrev = useCallback(() => goTo(index - 1), [goTo, index]);
-  const scrollNext = useCallback(() => goTo(index + 1), [goTo, index]);
-
-  const item = items[index];
-
-  return (
-    <div className="pk-testimonial-wrap">
-      <button
-        type="button"
-        className="pk-testimonial-arrow pk-testimonial-arrow-prev"
-        onClick={scrollPrev}
-        aria-label="Previous"
-      >
-        <ChevronLeft size={20} strokeWidth={2.5} />
-      </button>
-
-      <div className="pk-testimonial-card">
-        <div className="pk-testimonial-quote-mark" aria-hidden="true">
-          &ldquo;
-        </div>
-        <div
-          className={`pk-testimonial-content${fading ? " pk-testimonial-content-fading" : ""}`}
-        >
-          <p className="pk-testimonial-text">{item.quote}</p>
-          <div className="pk-testimonial-author">
-            <img
-              src={item.image}
-              alt={item.name}
-              className="pk-testimonial-avatar"
-              loading="lazy"
-            />
-            <p className="pk-testimonial-name">{item.name}</p>
-            <p className="pk-testimonial-role">{item.role}</p>
-          </div>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        className="pk-testimonial-arrow pk-testimonial-arrow-next"
-        onClick={scrollNext}
-        aria-label="Next"
-      >
-        <ChevronRight size={20} strokeWidth={2.5} />
       </button>
     </div>
   );
@@ -240,7 +172,7 @@ export default function Home() {
           <SectionTag label={TESTIMONIAL_SECTION.badge} rotation={TESTIMONIAL_SECTION.badgeRotation} />
           <h2 className="pk-section-title">{TESTIMONIAL_SECTION.title}</h2>
         </div>
-        <TestimonialCarousel />
+        <StaggerTestimonials />
       </section>
 
       {/* SECTION 5 — VENDORS */}
