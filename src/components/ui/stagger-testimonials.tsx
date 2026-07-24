@@ -11,123 +11,123 @@ const AVATAR_BASE = "https://api.dicebear.com/7.x/avataaars/svg?seed=";
 const testimonials = [
   {
     tempId: 0,
-    testimonial: "Plokitch don change my catering business for Gombe completely. Before, I dey cook small for neighbours. Now I dey get orders from people I never meet before. Alhamdulillah!",
+    testimonial: "Plokitch has completely transformed my catering business. I used to cook only for neighbours around Kasuwan Mata, but now I receive orders from customers across the entire city.",
     by: "Hauwa Adamu, Caterer, Kasuwan Mata",
     imgSrc: `${AVATAR_BASE}Hauwa%20Adamu`
   },
   {
     tempId: 1,
-    testimonial: "As a rider for Plokitch, my life don better. Every morning I see orders for my phone, I just dey move from kitchen to customer. The pay na good, the people na happy.",
-    by: "Aisha Bello, Rider, Tudun Wada",
+    testimonial: "Plokitch ya sauƙaƙa rayuwata sosai. Kullum ina samun aikin isar da abinci, kuma abokan ciniki suna godiya. Allah ya albarkace su.",
+    by: "Aisha Bello, Rider, Baranda",
     imgSrc: `${AVATAR_BASE}Aisha%20Bello`
   },
   {
     tempId: 2,
-    testimonial: "I no fit cook again after work. Plokitch na my saviour. I just open app, pick any kitchen wey I want, and food dey arrive hot before my husband even reach house.",
+    testimonial: "I no longer worry about cooking after a long day at work. I open the app, choose from any kitchen I want, and the food arrives hot before my husband even gets home.",
     by: "Zainab Abdullah, Civil Servant, Federal Low-Cost",
     imgSrc: `${AVATAR_BASE}Zainab%20Abdullah`
   },
   {
     tempId: 3,
-    testimonial: "The stress of finding customers for my home kitchen na gone. Plokitch connect me with people for all corners of Gombe. My masa and kosai sales don triple since I join.",
+    testimonial: "Joining Plokitch was the best decision for my home kitchen. The stress of finding customers is gone. My masa and kosai sales have tripled since I signed up.",
     by: "Fatima Usman, Home Chef, Sabon Tasha",
     imgSrc: `${AVATAR_BASE}Fatima%20Usman`
   },
   {
     tempId: 4,
-    testimonial: "I be single mother of three. Plokitch allow me work as rider and still take care of my children. The flexible hours na Godsend. I dey support my family now.",
-    by: "Khadija Ibrahim, Rider, Bolari",
-    imgSrc: `${AVATAR_BASE}Khadija%20Ibrahim`
+    testimonial: "My friends tell me about Plokitch and I decide to try am. Now I no fit stop! The food dey always sweet and the delivery fast. I swear, na best thing for Gombe.",
+    by: "Patience John, Customer, Pantami",
+    imgSrc: `${AVATAR_BASE}Patience%20John`
   },
   {
     tempId: 5,
-    testimonial: "As a student for GST, my budget na small. But with Plokitch I fit eat well without breaking bank. The delivery fee no dey change, no surge nonsense. I swear e too good.",
-    by: "Maryam Suleiman, Student, GST",
-    imgSrc: `${AVATAR_BASE}Maryam%20Suleiman`
-  },
-  {
-    tempId: 6,
-    testimonial: "When rain come for Gombe, I no want to go outside. Plokitch na my best friend. I order meatpie and zobo from Sweet Crumbs, e dey arrive dry and warm. Love am!",
-    by: "Sa'adatu Yakubu, Teacher, Dukku Road",
-    imgSrc: `${AVATAR_BASE}Saadatu%20Yakubu`
-  },
-  {
-    tempId: 7,
-    testimonial: "My small restaurant near Tsohuwar Kasuwa dey blow thanks to Plokitch. The app put us for map. Customers wey never hear of us before dey order everyday. Na wa o!",
-    by: "Amina Bello, Restaurant Owner, Tsohuwar Kasuwa",
-    imgSrc: `${AVATAR_BASE}Amina%20Bello`
-  },
-  {
-    tempId: 8,
-    testimonial: "I dey use Plokitch almost every night after my shift for the hospital. The food fit reach me even for night. Hot, fresh, and the riders dey always respectful.",
-    by: "Hafsat Abubakar, Nurse, Federal Teaching Hospital",
+    testimonial: "Ina son Plokitch da gaske. Abinci yana zuwa da sauri kuma yana da daɗi. Tun da na fara amfani, ban dafa abinci a gida ba kuma.",
+    by: "Hafsat Abubakar, Customer, Jeka Da Fari",
     imgSrc: `${AVATAR_BASE}Hafsat%20Abubakar`
   },
   {
+    tempId: 6,
+    testimonial: "As a university student on a tight budget, Plokitch is perfect for me. The delivery fee is always the same — no surge pricing, no surprises.",
+    by: "David Markus, Student, GST",
+    imgSrc: `${AVATAR_BASE}David%20Markus`
+  },
+  {
+    tempId: 7,
+    testimonial: "My restaurant near Tsohuwar Kasuwa has grown tremendously through Plokitch. The app put us on the map. Customers who had never heard of us now order every day.",
+    by: "Abubakar Musa, Restaurant Owner, Tsohuwar Kasuwa",
+    imgSrc: `${AVATAR_BASE}Abubakar%20Musa`
+  },
+  {
+    tempId: 8,
+    testimonial: "I use Plokitch almost every night after my shift at the hospital. The food arrives hot and fresh, and the riders are always courteous and professional.",
+    by: "Esther Danjuma, Nurse, Federal Teaching Hospital",
+    imgSrc: `${AVATAR_BASE}Esther%20Danjuma`
+  },
+  {
     tempId: 9,
-    testimonial: "Before Plokitch, my catering business for Pantami dey struggle for exposure. Now I dey get orders for weddings and small chops events through the app. My hustle don grow.",
+    testimonial: "Since I start riding for Plokitch, money dey come steady. I dey wake up every morning, check my phone, and orders dey there. The customers dey always happy. Na God o.",
+    by: "Joseph Madaki, Rider, Tudun Wada",
+    imgSrc: `${AVATAR_BASE}Joseph%20Madaki`
+  },
+  {
+    tempId: 10,
+    testimonial: "The exposure Plokitch has given my catering business is remarkable. I now cater for weddings and events I never would have reached on my own. My business has grown beyond what I imagined.",
     by: "Bilkisu Haruna, Caterer, Pantami",
     imgSrc: `${AVATAR_BASE}Bilkisu%20Haruna`
   },
   {
-    tempId: 10,
-    testimonial: "My husband dey travel for work, I dey alone with the children. Plokitch na my helper. I order rice and stew, the rider bring am to my door. No stress, no wahala.",
-    by: "Halima Garba, Homemaker, Jeka Da Fari",
-    imgSrc: `${AVATAR_BASE}Halima%20Garba`
-  },
-  {
     tempId: 11,
-    testimonial: "I tell my mama for Old GRA about Plokitch and she dey use am now too. She say e be the best thing wey happen for Gombe food since forever. Wallahi, na true.",
-    by: "Aishatu Umar, Customer, Old GRA",
-    imgSrc: `${AVATAR_BASE}Aishatu%20Umar`
+    testimonial: "What I appreciate most about Plokitch is the delivery tracking. I know exactly when my food will arrive, and the fixed fee means I never pay extra.",
+    by: "Ruth Yakubu, Teacher, Dukku Road",
+    imgSrc: `${AVATAR_BASE}Ruth%20Yakubu`
   },
   {
     tempId: 12,
-    testimonial: "The app dey very easy to operate. Even my grandmother wey no sabi phone well fit find kitchen and order. And the kitchens for Plokitch dey cook clean food, I trust am.",
-    by: "Fati Musa, Customer, Baranda",
-    imgSrc: `${AVATAR_BASE}Fati%20Musa`
+    testimonial: "Plokitch na the best thing for Gombe. I don tell everybody for my church about am. The way their kitchens dey cook jollof rice, e too good. My whole family love am.",
+    by: "Gloria David, Customer, Bolari",
+    imgSrc: `${AVATAR_BASE}Gloria%20David`
   },
   {
     tempId: 13,
-    testimonial: "I dey sell shawarma and snacks for Mile 3. Since I join Plokitch, my customers don increase. When people see my menu for app, dem just order. I no fit believe.",
-    by: "Rahama Saleh, Vendor, Mile 3",
-    imgSrc: `${AVATAR_BASE}Rahama%20Saleh`
+    testimonial: "Two things I love about Plokitch — the variety of kitchens and the reliable delivery. Whether I want rice, swallows, or snacks, everything is just a tap away.",
+    by: "Samuel Adewale, Shop Owner, Mile 3",
+    imgSrc: `${AVATAR_BASE}Samuel%20Adewale`
   },
   {
     tempId: 14,
-    testimonial: "Two things I love about Plokitch — the delivery tracking and the fixed fee. I know exactly when my food go reach and I no dey pay extra if e late. Fair and square.",
-    by: "Maimuna Idris, Customer, Doma Road",
-    imgSrc: `${AVATAR_BASE}Maimuna%20Idris`
-  },
-  {
-    tempId: 15,
-    testimonial: "I be kitchen girl for Gombe Grill House. The orders wey dey come through Plokitch everyday na plenty. I dey happy say our food dey make people smile. Keep am up!",
-    by: "Lami Danjuma, Chef, Gombe Grill House",
-    imgSrc: `${AVATAR_BASE}Lami%20Danjuma`
-  },
-  {
-    tempId: 16,
-    testimonial: "When I no feel like cooking for my family, Plokitch dey save me. The portion sizes na big and the price na fair. My children dey always ask, 'Mummy, Plokitch tonight?'",
-    by: "Nafisa Sani, Customer, Pantami",
-    imgSrc: `${AVATAR_BASE}Nafisa%20Sani`
-  },
-  {
-    tempId: 17,
-    testimonial: "I sign up as rider for Plokitch after I finish my NYSC. The money dey help me while I dey search for main job. And the customers dey always appreciate fast delivery.",
+    testimonial: "As a rider, Plokitch has given me steady work every single day. I take pride in delivering meals to families across Gombe. The app has changed my life.",
     by: "Ibrahim Danjuma, Rider, Old GRA",
     imgSrc: `${AVATAR_BASE}Ibrahim%20Danjuma`
   },
   {
+    tempId: 15,
+    testimonial: "Plokitch makes it easy to feed my family. I love browsing different kitchens and trying new dishes. The food is always delicious and the portions are generous.",
+    by: "Sarah Bitrus, Customer, Old GRA",
+    imgSrc: `${AVATAR_BASE}Sarah%20Bitrus`
+  },
+  {
+    tempId: 16,
+    testimonial: "Tun da na fara amfani da Plokitch, ba na yin girki a gida kuma. Abinci yana da daɗi, farashi ya dace, kuma isar da shi yana da sauri. Muna godiya.",
+    by: "Maimuna Idris, Customer, Doma Road",
+    imgSrc: `${AVATAR_BASE}Maimuna%20Idris`
+  },
+  {
+    tempId: 17,
+    testimonial: "Working with Plokitch has provided me with a reliable source of income. I've been able to support my family and even save for the future. I am truly grateful.",
+    by: "Khalid Idris, Rider, Tudun Wada",
+    imgSrc: `${AVATAR_BASE}Khalid%20Idris`
+  },
+  {
     tempId: 18,
-    testimonial: "I love how Plokitch dey show different kitchens for one place. If I want rice today, jollof tomorrow, pastis on Sunday — all for one app. E too sweet, I swear.",
-    by: "Kulthum Abubakar, Customer, Tudun Wada",
-    imgSrc: `${AVATAR_BASE}Kulthum%20Abubakar`
+    testimonial: "Plokitch dey make everything easy. As a student I no get time to cook, and Plokitch na my personal kitchen. Affordable, fast, and the food dey always sweet. No wahala!",
+    by: "Timothy Gwamna, Student, GST",
+    imgSrc: `${AVATAR_BASE}Timothy%20Gwamna`
   },
   {
     tempId: 19,
-    testimonial: "Since Plokitch launch for Gombe, my small catering business for Pantami don grow beyond what I imagine. I even hire helper now. One app fit change your life, wallahi.",
-    by: "Hauwa Muhammad, Kitchen Owner, Pantami",
-    imgSrc: `${AVATAR_BASE}Hauwa%20Muhammad`
+    testimonial: "Plokitch has given my kitchen in Pantami exposure I could never have achieved alone. I've even hired extra help to keep up with the orders. One platform changed everything.",
+    by: "Grace Emmanuel, Teacher, Bolari",
+    imgSrc: `${AVATAR_BASE}Grace%20Emmanuel`
   }
 ];
 
