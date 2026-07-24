@@ -9,6 +9,7 @@ import { API_URL, VENDORS } from "@/components/landing/constants";
 import VendorCard from "@/components/landing/VendorCard";
 import HeroCoverflow from "@/components/landing/HeroCoverflow";
 import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
+import { TextEffect } from "@/components/ui/text-effect";
 import {
   HERO,
   CATEGORY_SECTION,
@@ -135,7 +136,24 @@ export default function Home() {
       <section className="pk-hero" aria-label="Hero">
         <HeroCoverflow />
         <div className="pk-hero-content">
-          <h1 className="pk-hero-title">{HERO.title}</h1>
+          <TextEffect
+            preset="blur"
+            per="word"
+            as="h1"
+            className="pk-hero-title"
+            delay={0.8}
+            variants={{
+              container: {
+                hidden: { opacity: 0 },
+                visible: {
+                  opacity: 1,
+                  transition: { staggerChildren: 0.12 },
+                },
+              },
+            }}
+          >
+            {HERO.title}
+          </TextEffect>
           <Link to={HERO.ctaHref} className="pk-hero-cta">
             {HERO.cta}
           </Link>
