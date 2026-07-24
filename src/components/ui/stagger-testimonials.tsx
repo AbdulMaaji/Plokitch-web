@@ -150,15 +150,16 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
     <div
       onClick={() => handleMove(position)}
       className={cn(
-        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-8 transition-all duration-500 ease-in-out",
-        isCenter
-          ? "z-10 bg-pk-dark text-pk-cream border-pk-orange"
-          : "z-0 bg-pk-dark/70 text-pk-cream/60 border-transparent hover:border-pk-orange/50"
+        "absolute left-1/2 top-1/2 cursor-pointer transition-all duration-500 ease-in-out",
+        isCenter ? "z-10" : "z-0"
       )}
       style={{
         width: cardSize,
         height: cardSize,
-        clipPath: `polygon(50px 0%, calc(100% - 50px) 0%, 100% 50px, 100% 100%, calc(100% - 50px) 100%, 50px 100%, 0 100%, 0 0)`,
+        borderRadius: 24,
+        overflow: "hidden",
+        background: isCenter ? "#150702" : "rgba(21,7,2,0.7)",
+        border: isCenter ? "2px solid #ff9b04" : "2px solid transparent",
         transform: `
           translate(-50%, -50%)
           translateX(${(cardSize / 1.5) * position}px)
@@ -166,39 +167,46 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
           rotate(${isCenter ? 0 : position % 2 ? 2.5 : -2.5}deg)
         `,
         boxShadow: isCenter
-          ? "0px 8px 0px 0px #ff9b04, 0 8px 32px -4px rgba(0,0,0,0.5)"
+          ? "0 8px 32px -4px rgba(0,0,0,0.5)"
           : "0 4px 20px -4px rgba(0,0,0,0.4)"
       }}
     >
-      <span
-        className="absolute block origin-top-right rotate-45 bg-pk-orange"
+      <div
+        className={cn(
+          "relative h-full w-full p-8",
+          isCenter ? "text-pk-cream" : "text-pk-cream/60"
+        )}
         style={{
-          right: -2,
-          top: 48,
-          width: SQRT_5000,
-          height: 2
+          clipPath: `polygon(0 0, calc(100% - 50px) 0%, 100% 50px, 100% 100%, 0 100%)`
         }}
-      />
-      <img
-        src={testimonial.imgSrc}
-        alt={`${testimonial.by.split(',')[0]}`}
-        className="mb-4 h-14 w-14 rounded-full bg-pk-brown object-cover"
-        style={{
-          boxShadow: "3px 3px 0px #150702"
-        }}
-      />
-      <h3 className={cn(
-        "text-base sm:text-xl font-medium font-lilita",
-        isCenter ? "text-pk-cream" : "text-pk-cream/60"
-      )}>
-        &ldquo;{testimonial.testimonial}&rdquo;
-      </h3>
-      <p className={cn(
-        "absolute bottom-8 left-8 right-8 mt-2 text-sm italic font-inter",
-        isCenter ? "text-pk-cream/80" : "text-pk-cream/40"
-      )}>
-        - {testimonial.by}
-      </p>
+      >
+        <span
+          className="absolute block origin-top-right rotate-45 bg-pk-orange"
+          style={{
+            right: 0,
+            top: 48,
+            width: SQRT_5000,
+            height: 2
+          }}
+        />
+        <img
+          src={testimonial.imgSrc}
+          alt={`${testimonial.by.split(',')[0]}`}
+          className="mb-4 h-14 w-14 rounded-full bg-pk-brown object-cover"
+          style={{
+            boxShadow: "3px 3px 0px #150702"
+          }}
+        />
+        <h3 className="text-base sm:text-xl font-medium font-lilita">
+          &ldquo;{testimonial.testimonial}&rdquo;
+        </h3>
+        <p className={cn(
+          "absolute bottom-8 left-8 right-8 mt-2 text-sm italic font-inter",
+          isCenter ? "text-pk-cream/80" : "text-pk-cream/40"
+        )}>
+          - {testimonial.by}
+        </p>
+      </div>
     </div>
   );
 };
