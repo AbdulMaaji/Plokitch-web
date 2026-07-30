@@ -2,7 +2,7 @@
 
 export const ROUTES = {
   home: "/",
-  download: "/download",
+  download: "/surveys",
   join: "/join",
   contact: "/contact",
   about: "/about",

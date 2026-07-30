@@ -78,7 +78,7 @@ function CheckIcon() {
   );
 }
 
-const COMMUNITY_WHATSAPP = "https://chat.whatsapp.com/KKUIRNUSnDEFpc1kTgGpMz?s=cl&p=a&mlu=0";
+const COMMUNITY_WHATSAPP = "https://chat.whatsapp.com/HQhPuZcwVss3cTJQ0O3wJR";
 
 const BENEFITS = [
   { icon: "🚀", title: "Early Access", desc: "Be among the first people invited to use Plokitch before public launch." },
@@ -146,6 +146,42 @@ export default function Download() {
               who matter most&mdash;food businesses and food consumers. Every response helps us
               make better product decisions and build something genuinely useful.
             </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Survey Note ── */}
+      <section className="pk-section" aria-label="Share the surveys">
+        <div className="pk-page-wrap" style={{ maxWidth: 720 }}>
+          <Reveal>
+            <div className="pk-form-panel" style={{ textAlign: "center" }}>
+              <h3 style={{ fontFamily: "var(--pk-font-headline)", fontSize: 22, margin: "0 0 8px", color: "var(--pk-dark)" }}>
+                Share These Surveys With Your Community
+              </h3>
+              <p style={{ fontSize: 15, color: "rgba(0,0,0,0.6)", margin: "0 0 20px", lineHeight: 1.6 }}>
+                Help us reach more food businesses and consumers. Share these Tally survey links with your network:
+              </p>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 24 }}>
+                <div style={{ fontSize: 14, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px" }}>
+                  <strong>Vendor Survey – Part 1:</strong>{" "}
+                  <a href={SURVEY_VENDOR_P1} target="_blank" rel="noopener noreferrer" style={{ color: "var(--pk-orange)", wordBreak: "break-all" }}>{SURVEY_VENDOR_P1}</a>
+                </div>
+                <div style={{ fontSize: 14, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px" }}>
+                  <strong>Vendor Survey – Part 2:</strong>{" "}
+                  <a href={SURVEY_VENDOR_P2} target="_blank" rel="noopener noreferrer" style={{ color: "var(--pk-orange)", wordBreak: "break-all" }}>{SURVEY_VENDOR_P2}</a>
+                </div>
+                <div style={{ fontSize: 14, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px" }}>
+                  <strong>Consumer Behaviour Survey:</strong>{" "}
+                  <a href={SURVEY_CONSUMER} target="_blank" rel="noopener noreferrer" style={{ color: "var(--pk-orange)", wordBreak: "break-all" }}>{SURVEY_CONSUMER}</a>
+                </div>
+              </div>
+              <p style={{ fontSize: 15, color: "rgba(0,0,0,0.6)", margin: "0 0 16px", lineHeight: 1.6 }}>
+                Join our WhatsApp community to stay connected and share feedback directly with the team.
+              </p>
+              <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-primary" style={{ fontSize: 14, padding: "12px 28px" }}>
+                Join Plokitch Community on WhatsApp
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>

@@ -144,9 +144,9 @@ export const ROUTES = {
   join: "/join",
   terms: "/terms",
   privacy: "/privacy",
-  signIn: "/download",
-  signUp: "/download",
-  download: "/download",
+  signIn: "/surveys",
+  signUp: "/surveys",
+  download: "/surveys",
 } as const;
 
 export const NAV_LINKS = [
