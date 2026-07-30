@@ -29,7 +29,7 @@ export const DELIVERY_FEE_PLACEHOLDER = "Fee in app" as const;
 
 export const HERO = {
   title: "Where Flavour Finds You",
-  cta: "Coming Soon",
+  cta: "Surveys",
   ctaHref: "/download",
   // Coverflow center = index 3. Face: new rice meal; sides: puff-puff + grilled wraps.
   images: [
@@ -258,7 +258,7 @@ export const FOOTER = {
     { label: "Vendors", to: "/vendors" },
   ],
   otherLinks: [
-    { label: "Coming Soon", to: "/download" },
+    { label: "Surveys", to: "/download" },
     { label: "Contact", to: "/contact" },
     { label: "About", to: "/about" },
     { label: "Join Us", to: "/join" },
