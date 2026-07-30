@@ -42,6 +42,10 @@ export const PLOKITCH_IMAGES = {
   blogTips: `${base}/blog-tips.jpg`,
   blogOffers: `${base}/blog-offers.jpg`,
   blogStory: `${base}/blog-story.jpg`,
+  blogChefVendor: `${base}/blog-chef-vendor.jpg`,
+  blogCustomer: `${base}/blog-customer.jpg`,
+  blogMarketResearch: `${base}/blog-market-research.jpg`,
+  blogResearch: `${base}/blog-research.jpg`,
 } as const;
 
 /** Loafly template footer pastry crops — not food photography */
