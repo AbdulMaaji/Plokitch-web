@@ -88,6 +88,71 @@ const BENEFITS = [
 
 const ROLES = ["Food Business", "Customer", "Both"] as const;
 
+const SHARE_TEXT =
+`🍽️ *Help shape Plokitch!*
+We're building a platform for food businesses and food lovers—and we need your input.
+👨‍🍳 Food business? Take our vendor surveys.
+🍕 Love ordering food? Take our consumer survey.
+⏱️ Takes just 2–5 minutes.
+🔗 https://plokitch.app/surveys
+💬 Join our community for launch updates:
+https://chat.whatsapp.com/HQhPuZcwVss3cTJQ0O3wJR`;
+
+function ShareNote() {
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(SHARE_TEXT);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = SHARE_TEXT;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  }
+
+  return (
+    <div style={{ marginTop: 24, borderTop: "1px solid rgba(0,0,0,0.08)", paddingTop: 20 }}>
+      <p style={{ fontSize: 14, color: "rgba(0,0,0,0.5)", margin: "0 0 12px", lineHeight: 1.5 }}>
+        Copy this ready-to-share message and send it to your contacts:
+      </p>
+      <div
+        style={{
+          background: "rgba(0,0,0,0.04)",
+          borderRadius: 12,
+          padding: "14px 16px",
+          fontSize: 13,
+          lineHeight: 1.6,
+          textAlign: "left",
+          color: "rgba(0,0,0,0.7)",
+          whiteSpace: "pre-wrap",
+          marginBottom: 12,
+          fontFamily: "monospace",
+        }}
+      >
+        {SHARE_TEXT}
+      </div>
+      <button
+        type="button"
+        onClick={handleCopy}
+        className="pk-btn-primary"
+        style={{ fontSize: 13, padding: "10px 24px" }}
+      >
+        {copied ? "Copied! ✅" : "Copy Message"}
+      </button>
+    </div>
+  );
+}
+
 export default function Download() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -200,6 +265,7 @@ export default function Download() {
               <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-primary" style={{ fontSize: 14, padding: "12px 28px" }}>
                 Join Plokitch Community on WhatsApp
               </a>
+              <ShareNote />
             </div>
           </Reveal>
         </div>
