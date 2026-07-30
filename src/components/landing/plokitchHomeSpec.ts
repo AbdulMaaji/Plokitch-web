@@ -225,17 +225,17 @@ export const BLOG_SECTION = {
     {
       title: "We're Building Plokitch With the Community",
       slug: "building-plokitch-with-the-community",
-      image: PLOKITCH_IMAGES.blogStory,
+      image: PLOKITCH_IMAGES.kitchenScene,
     },
     {
       title: "Vendor Research is Now Open",
       slug: "vendor-research-is-now-open",
-      image: PLOKITCH_IMAGES.blogTips,
+      image: PLOKITCH_IMAGES.vendorPastry,
     },
     {
       title: "Help Us Understand Food Ordering Behaviour",
       slug: "help-us-understand-food-ordering-behaviour",
-      image: PLOKITCH_IMAGES.blogOffers,
+      image: PLOKITCH_IMAGES.jollofRice,
     },
   ],
 } as const;
