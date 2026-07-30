@@ -6,9 +6,47 @@ import PageHero from "@/components/landing/PageHero";
 import { Reveal } from "@/components/landing/Reveal";
 import { BLOG_POSTS, ROUTES } from "@/components/landing/constants";
 
+const SURVEY_LINKS: Record<string, { label: string; href: string }[]> = {
+  "building-plokitch-with-the-community": [
+    { label: "Vendor Survey – Part 1", href: "https://tally.so/r/xXEv1J" },
+    { label: "Vendor Survey – Part 2", href: "https://tally.so/r/obYQNX" },
+    { label: "Consumer Survey", href: "https://tally.so/r/0Qzyr9" },
+  ],
+  "vendor-research-is-now-open": [
+    { label: "Vendor Survey – Part 1", href: "https://tally.so/r/xXEv1J" },
+    { label: "Vendor Survey – Part 2", href: "https://tally.so/r/obYQNX" },
+  ],
+  "help-us-understand-food-ordering-behaviour": [
+    { label: "Consumer Survey", href: "https://tally.so/r/0Qzyr9" },
+  ],
+  "why-customer-discovery-before-launch": [
+    { label: "Vendor Survey – Part 1", href: "https://tally.so/r/xXEv1J" },
+    { label: "Vendor Survey – Part 2", href: "https://tally.so/r/obYQNX" },
+    { label: "Consumer Survey", href: "https://tally.so/r/0Qzyr9" },
+  ],
+};
+
+const URL_RE = /(https:\/\/tally\.so\/r\/\w+)/g;
+
+function renderTextWithLinks(text: string) {
+  const parts = text.split(URL_RE);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) => {
+    if (URL_RE.test(part)) {
+      return (
+        <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="pk-link">
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const surveys = slug ? SURVEY_LINKS[slug] : undefined;
 
   if (!post) {
     return (
@@ -64,7 +102,7 @@ export default function BlogPost() {
               <div className="pk-blog-post-lead">
                 {leadParagraphs.map((paragraph, i) => (
                   <p key={i} className="pk-body pk-blog-page-body pk-blog-post-lead-text">
-                    {paragraph}
+                    {renderTextWithLinks(paragraph)}
                   </p>
                 ))}
               </div>
@@ -75,45 +113,28 @@ export default function BlogPost() {
             <article className="pk-blog-post-body-full">
               {restParagraphs.map((paragraph, i) => (
                 <Reveal key={i} delay={i * 0.05}>
-                  <p className="pk-body pk-blog-page-body pk-blog-post-body-text">{paragraph}</p>
+                  <p className="pk-body pk-blog-page-body pk-blog-post-body-text">{renderTextWithLinks(paragraph)}</p>
                 </Reveal>
               ))}
             </article>
           )}
 
-          <Reveal delay={0.1}>
-            <div className="pk-article-detail-cta text-center">
-              <p className="pk-body pk-blog-page-body" style={{ marginBottom: 16 }}>
-                Participate in our customer discovery research and help shape Plokitch.
-              </p>
-              <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-                <a
-                  href="https://tally.so/r/xXEv1J"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pk-btn-secondary"
-                >
-                  Vendor Survey – Part 1
-                </a>
-                <a
-                  href="https://tally.so/r/obYQNX"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pk-btn-secondary"
-                >
-                  Vendor Survey – Part 2
-                </a>
-                <a
-                  href="https://tally.so/r/0Qzyr9"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pk-btn-secondary"
-                >
-                  Consumer Survey
-                </a>
+          {surveys && (
+            <Reveal delay={0.1}>
+              <div className="pk-article-detail-cta text-center">
+                <p className="pk-body pk-blog-page-body" style={{ marginBottom: 16 }}>
+                  Participate in our research and help shape Plokitch.
+                </p>
+                <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+                  {surveys.map((s) => (
+                    <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="pk-btn-secondary">
+                      {s.label}
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          )}
         </div>
       </section>
 

@@ -492,7 +492,8 @@ export const BLOG_POSTS: BlogPost[] = [
       "At Plokitch, we believe the best products are built from evidence, not assumptions. That's why before we write a single line of production code, we're investing heavily in customer discovery \u2014 speaking directly with the people who will use the platform every day.",
       "Customer discovery is helping us understand how food businesses grow, how customers discover new food options, what creates trust between vendors and diners, what makes ordering easier, and what problems deserve solving first.",
       "Every conversation, every survey response, and every piece of feedback directly influences our product decisions. We're not guessing what the market needs \u2014 we're asking.",
-      "If you run a food business or simply love ordering great food, we'd love to hear from you. Your insights will help shape the first version of Plokitch.",
+      "We have three surveys open right now. If you run a food business, take the Vendor Survey \u2013 Part 1 (https://tally.so/r/xXEv1J) and Part 2 (https://tally.so/r/obYQNX) to help us understand the challenges and opportunities food entrepreneurs face. If you order food, the Consumer Survey (https://tally.so/r/0Qzyr9) captures your experience and preferences.",
+      "Your insights will help shape the first version of Plokitch \u2014 designed and built with real input from the Gombe community.",
     ],
   },
   {
@@ -504,9 +505,9 @@ export const BLOG_POSTS: BlogPost[] = [
     image: PLOKITCH_IMAGES.blogMarketResearch,
     body: [
       "Our vendor research is now live and consists of two parts, each designed to uncover different aspects of running a food business.",
-      "Vendor Survey \u2013 Part 1 focuses on the business journey, challenges, motivation, and recognition. We want to understand what drives food entrepreneurs and what obstacles they face.",
-      "Vendor Survey \u2013 Part 2 goes deeper into growth, customer acquisition, trust, operations, and product validation. This survey is ideal for vendors who have completed Part 1 or want to contribute deeper business insights.",
-      "Whether you're a home cook preparing meals from your kitchen, a caterer serving events, or a restaurant owner looking to grow, your perspective is invaluable. These surveys directly inform the tools and features we're building.",
+      "Vendor Survey \u2013 Part 1 (https://tally.so/r/xXEv1J) focuses on the business journey, challenges, motivation, and recognition. We want to understand what drives food entrepreneurs and what obstacles they face.",
+      "Vendor Survey \u2013 Part 2 (https://tally.so/r/obYQNX) goes deeper into growth, customer acquisition, trust, operations, and product validation. This survey is ideal for vendors who have completed Part 1 or want to contribute deeper business insights.",
+      "Whether you're a home cook preparing meals from your kitchen, a caterer serving events, or a restaurant owner looking to grow, your perspective is invaluable. These surveys directly inform the tools and features we're building \u2014 from menu management to delivery logistics and customer communication.",
     ],
   },
   {
@@ -519,7 +520,7 @@ export const BLOG_POSTS: BlogPost[] = [
     body: [
       "A marketplace only works when both sides are understood. That's why our consumer research is just as important as our vendor research.",
       "We're speaking with people who order food regularly \u2014 and occasionally \u2014 to learn how they discover food businesses, what builds trust, why they choose one vendor over another, what frustrates them when ordering, and what features they'd love to see.",
-      "Whether you order takeout every week or only for special occasions, your experiences matter. Every response helps us design an experience that makes discovering and ordering from local food businesses seamless and enjoyable.",
+      "Whether you order takeout every week or only for special occasions, your experiences matter. Take the Consumer Survey (https://tally.so/r/0Qzyr9) to share how you discover, choose, and order food. Every response helps us design an experience that makes discovering and ordering from local food businesses seamless and enjoyable.",
     ],
   },
   {
@@ -533,7 +534,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "It's tempting to jump straight into building. A feature list, a roadmap, a launch date \u2014 these feel like progress. But progress toward the wrong solution is just waste.",
       "That's why Plokitch is investing significant time in customer discovery before launch. Every insight gathered influences our product priorities, user experience decisions, vendor tools, consumer experience, and marketplace design.",
       "This process helps ensure the first version of Plokitch solves meaningful problems rather than simply adding features. We'd rather launch later with a product that truly serves its community than launch early with assumptions.",
-      "Customer discovery isn't a box we tick before building. It's the foundation of everything we're creating.",
+      "Customer discovery isn't a box we tick before building. It's the foundation of everything we're creating. If you'd like to contribute, we have three surveys open: Vendor Survey \u2013 Part 1 (https://tally.so/r/xXEv1J), Vendor Survey \u2013 Part 2 (https://tally.so/r/obYQNX), and Consumer Survey (https://tally.so/r/0Qzyr9).",
     ],
   },
 ];
