@@ -2974,13 +2974,17 @@ a.pk-dark-listing-card-cta:hover,
 }
 
 /* ── Download page ── */
+/* ── Download page ─────────────────────────────────────────── */
+
 .pk-download-wrap {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
 .pk-download-banner {
-  margin-bottom: 24px;
   padding: 16px 20px;
   border-radius: 12px;
   background: rgba(255, 155, 4, 0.12);
@@ -2991,65 +2995,179 @@ a.pk-dark-listing-card-cta:hover,
   text-align: center;
 }
 
+/* ── Hero card ─────────────────────────────────────────────── */
 .pk-download-card {
-  text-align: center;
-  padding: 40px 32px;
-  border-radius: 20px;
-  background: var(--pk-cream);
-  border: 1px solid var(--pk-divider);
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--pk-dark);
+  border: 1px solid rgba(255, 155, 4, 0.2);
+  padding: 40px 40px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px;
+}
+
+/* warm radial glow in the top-right */
+.pk-download-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 70% at 100% 0%,
+    rgba(255, 155, 4, 0.18) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.pk-download-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .pk-download-card-icon {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.pk-download-card-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pk-download-card-info {
   display: flex;
-  justify-content: center;
-  margin-bottom: 16px;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .pk-download-version {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--pk-brown);
-  margin: 0 0 8px;
+  color: var(--pk-orange);
+  margin: 0;
+}
+
+.pk-download-title {
+  font-family: var(--pk-font-headline);
+  font-size: 22px;
+  color: #fff;
+  margin: 0;
+  line-height: 1.2;
 }
 
 .pk-download-platform {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  color: var(--pk-brown);
-  margin: 0 0 24px;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+/* CTA side */
+.pk-download-card-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .pk-download-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-width: 220px;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--pk-orange);
+  color: var(--pk-dark);
+  font-family: var(--pk-font-headline);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-decoration: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 150ms ease, transform 150ms ease;
+  box-shadow: 0 4px 16px rgba(255, 155, 4, 0.4);
+}
+
+.pk-download-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
 .pk-download-note {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 20px 0 0;
-  font-size: 13px;
-  color: var(--pk-brown);
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: center;
+  line-height: 1.4;
 }
 
+/* ── Mobile collapse ───────────────────────────────────────── */
+@media (max-width: 600px) {
+  .pk-download-card {
+    grid-template-columns: 1fr;
+    padding: 28px 24px;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .pk-download-card-meta {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pk-download-card-info {
+    align-items: center;
+  }
+
+  .pk-download-platform {
+    justify-content: center;
+  }
+
+  .pk-download-card-cta {
+    width: 100%;
+  }
+
+  .pk-download-btn {
+    width: 100%;
+  }
+}
+
+/* ── How to install ────────────────────────────────────────── */
 .pk-download-steps {
-  margin-top: 48px;
+  background: #fff;
+  border: 1px solid var(--pk-divider);
+  border-radius: 20px;
+  padding: 32px;
 }
 
 .pk-download-steps-title {
-  font-size: 28px;
-  margin-bottom: 20px;
-  text-align: center;
+  font-family: var(--pk-font-headline);
+  font-size: 22px;
+  color: var(--pk-dark);
+  margin: 0 0 24px;
+  text-align: left;
 }
 
 .pk-download-steps-list {
@@ -3066,47 +3184,48 @@ a.pk-dark-listing-card-cta:hover,
   align-items: flex-start;
   gap: 16px;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--pk-brown);
 }
 
 .pk-download-step-num {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 14px;
+  font-family: var(--pk-font-headline);
+  font-size: 13px;
   background: var(--pk-orange);
   color: var(--pk-dark);
+  margin-top: 2px;
 }
 
+/* ── Who is it for cards ───────────────────────────────────── */
 .pk-download-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 48px;
+  gap: 16px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .pk-download-split {
     grid-template-columns: 1fr;
   }
 }
 
 .pk-download-split-card {
-  padding: 24px;
-  border-radius: 16px;
+  padding: 24px 28px;
+  border-radius: 18px;
   background: #fff;
   border: 1px solid var(--pk-divider);
 }
 
 .pk-download-split-title {
   font-family: var(--pk-font-headline);
-  font-size: 22px;
+  font-size: 20px;
   color: var(--pk-dark);
   margin: 0 0 8px;
 }
@@ -3117,8 +3236,8 @@ a.pk-dark-listing-card-cta:hover,
   font-weight: 600;
 }
 
+/* ── Help footer ───────────────────────────────────────────── */
 .pk-download-help {
-  margin-top: 40px;
   text-align: center;
 }
 
