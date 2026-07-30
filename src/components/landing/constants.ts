@@ -487,7 +487,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "We're Building Plokitch With the Community",
     excerpt:
       "Every great product starts by listening. Before writing code or launching features, we're talking directly with food businesses and consumers to understand the real challenges they face every day.",
-    image: PLOKITCH_IMAGES.blogStory,
+    image: PLOKITCH_IMAGES.kitchenScene,
     body: [
       "At Plokitch, we believe the best products are built from evidence, not assumptions. That's why before we write a single line of production code, we're investing heavily in customer discovery \u2014 speaking directly with the people who will use the platform every day.",
       "Customer discovery is helping us understand how food businesses grow, how customers discover new food options, what creates trust between vendors and diners, what makes ordering easier, and what problems deserve solving first.",
@@ -501,7 +501,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Vendor Research is Now Open",
     excerpt:
       "We're inviting home cooks, caterers, restaurants, bakeries, dessert businesses, and food entrepreneurs to help shape Plokitch.",
-    image: PLOKITCH_IMAGES.blogTips,
+    image: PLOKITCH_IMAGES.vendorPastry,
     body: [
       "Our vendor research is now live and consists of two parts, each designed to uncover different aspects of running a food business.",
       "Vendor Survey \u2013 Part 1 focuses on the business journey, challenges, motivation, and recognition. We want to understand what drives food entrepreneurs and what obstacles they face.",
@@ -515,7 +515,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Help Us Understand Food Ordering Behaviour",
     excerpt:
       "We're also learning from the people who order food because building a marketplace means understanding both sides.",
-    image: PLOKITCH_IMAGES.blogOffers,
+    image: PLOKITCH_IMAGES.jollofRice,
     body: [
       "A marketplace only works when both sides are understood. That's why our consumer research is just as important as our vendor research.",
       "We're speaking with people who order food regularly \u2014 and occasionally \u2014 to learn how they discover food businesses, what builds trust, why they choose one vendor over another, what frustrates them when ordering, and what features they'd love to see.",
@@ -528,7 +528,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Why We're Doing Customer Discovery Before Launch",
     excerpt:
       "Good startups don't begin with solutions \u2014 they begin with understanding the problem.",
-    image: PLOKITCH_IMAGES.vendorKitchen1,
+    image: PLOKITCH_IMAGES.vendorKitchen2,
     body: [
       "It's tempting to jump straight into building. A feature list, a roadmap, a launch date \u2014 these feel like progress. But progress toward the wrong solution is just waste.",
       "That's why Plokitch is investing significant time in customer discovery before launch. Every insight gathered influences our product priorities, user experience decisions, vendor tools, consumer experience, and marketplace design.",
