@@ -23,13 +23,13 @@ export const NAV_LINKS = [
 export const SITE_TAGLINE = "Where Flavour Finds You" as const;
 
 /** Shown until real menu / delivery prices are published */
-export const PRICE_PLACEHOLDER = "Price in app" as const;
-export const PRICE_RANGE_PLACEHOLDER = "Prices in app" as const;
-export const DELIVERY_FEE_PLACEHOLDER = "Fee in app" as const;
+export const PRICE_PLACEHOLDER = "Prices coming soon in app" as const;
+export const PRICE_RANGE_PLACEHOLDER = "Prices coming soon in app" as const;
+export const DELIVERY_FEE_PLACEHOLDER = "Prices coming soon in app" as const;
 
 export const HERO = {
   title: "Where Flavour Finds You",
-  cta: "Surveys",
+  cta: "Take a Quick Survey",
   ctaHref: "/download",
   // Coverflow center = index 3. Face: new rice meal; sides: puff-puff + grilled wraps.
   images: [
