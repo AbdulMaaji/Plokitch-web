@@ -220,22 +220,22 @@ export const ORDER_SECTION = {
 export const BLOG_SECTION = {
   badge: "BLOG",
   badgeRotation: -4,
-  title: "Latest from Our Kitchen",
+  title: "Building in Public",
   posts: [
     {
-      title: "5 Tips for Ordering Food in Gombe",
-      slug: "5-tips-for-ordering-food-in-gombe",
+      title: "We're Building Plokitch With the Community",
+      slug: "building-plokitch-with-the-community",
+      image: PLOKITCH_IMAGES.blogStory,
+    },
+    {
+      title: "Vendor Research is Now Open",
+      slug: "vendor-research-is-now-open",
       image: PLOKITCH_IMAGES.blogTips,
     },
     {
-      title: "Launch Week Vendor Offers — Don't Miss Out",
-      slug: "launch-week-vendor-offers",
+      title: "Help Us Understand Food Ordering Behaviour",
+      slug: "help-us-understand-food-ordering-behaviour",
       image: PLOKITCH_IMAGES.blogOffers,
-    },
-    {
-      title: "The Story Behind Plokitch",
-      slug: "the-story-behind-plokitch",
-      image: PLOKITCH_IMAGES.blogStory,
     },
   ],
 } as const;

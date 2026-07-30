@@ -27,8 +27,8 @@ export default function Blog() {
     <LandingShell title="Blog">
       <PageHero
         className="pk-blog-page-hero"
-        title="From the Plokitch Kitchen"
-        description="Tips, stories, and updates from the team bringing home food to Gombe."
+        title="Building Plokitch in Public"
+        description="Follow our journey as we research, validate ideas, and build a platform that helps food businesses grow and makes discovering great local food easier."
       />
 
       <section className="pk-blog-page" aria-label="Blog posts">

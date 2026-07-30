@@ -83,9 +83,35 @@ export default function BlogPost() {
 
           <Reveal delay={0.1}>
             <div className="pk-article-detail-cta text-center">
-              <Link to={ROUTES.join} className="pk-btn-secondary">
-                Join Plokitch as a Vendor
-              </Link>
+              <p className="pk-body pk-blog-page-body" style={{ marginBottom: 16 }}>
+                Participate in our customer discovery research and help shape Plokitch.
+              </p>
+              <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+                <a
+                  href="https://tally.so/r/xXEv1J"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pk-btn-secondary"
+                >
+                  Vendor Survey – Part 1
+                </a>
+                <a
+                  href="https://tally.so/r/obYQNX"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pk-btn-secondary"
+                >
+                  Vendor Survey – Part 2
+                </a>
+                <a
+                  href="https://tally.so/r/0Qzyr9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pk-btn-secondary"
+                >
+                  Consumer Survey
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
