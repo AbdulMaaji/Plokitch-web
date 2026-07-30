@@ -6,7 +6,7 @@ import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import PageHero from "@/components/landing/PageHero";
 import { Reveal } from "@/components/landing/Reveal";
-import { API_URL, DELIVERY_ZONES, CUISINE_TYPES } from "@/components/landing/constants";
+import { API_URL, DELIVERY_ZONES, CUISINE_TYPES, ROUTES } from "@/components/landing/constants";
 
 type JoinType = "vendor" | "home_chef" | "rider" | "fleet";
 
@@ -62,7 +62,7 @@ function SuccessBlock() {
         Our team will review and reach out within 2–3 business days. Once approved, you&apos;ll receive an invite
         email and can sign in through the Plokitch Android app.
       </p>
-      <Link to="/download" className="pk-btn-primary inline-flex mt-6">
+      <Link to={ROUTES.download} className="pk-btn-primary inline-flex mt-6">
         Get the App
       </Link>
     </div>
