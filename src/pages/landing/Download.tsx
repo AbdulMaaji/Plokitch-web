@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import { Reveal } from "@/components/landing/Reveal";
@@ -7,27 +7,24 @@ const SURVEY_VENDOR_P1 = "https://tally.so/r/xXEv1J";
 const SURVEY_VENDOR_P2 = "https://tally.so/r/obYQNX";
 const SURVEY_CONSUMER = "https://tally.so/r/0Qzyr9";
 
-const SURVEY_CARDS = [
+const TALLY_FORMS = [
   {
     title: "Vendor Survey – Part 1",
-    body: "Understand the journey of home cooks, caterers, restaurants, bakeries, dessert businesses, and food entrepreneurs. Topics include business journey, challenges, recognition, motivation, and growth aspirations.",
-    href: SURVEY_VENDOR_P1,
-    cta: "Take Survey",
-    badge: "Vendor Research",
+    desc: "Understand the journey of home cooks, caterers, restaurants, bakeries, dessert businesses, and food entrepreneurs. Topics include business journey, challenges, recognition, motivation, and growth aspirations.",
+    src: "https://tally.so/embed/xXEv1J?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
+    height: 4512,
   },
   {
     title: "Vendor Survey – Part 2",
-    body: "A follow-up survey exploring how food businesses attract customers, build trust, operate, and grow. This survey is intended for vendors who have completed Part 1 or want to contribute deeper business insights.",
-    href: SURVEY_VENDOR_P2,
-    cta: "Take Survey",
-    badge: "Business Validation",
+    desc: "A follow-up survey exploring how food businesses attract customers, build trust, operate, and grow. This survey is intended for vendors who have completed Part 1 or want to contribute deeper business insights.",
+    src: "https://tally.so/embed/obYQNX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
+    height: 4788,
   },
   {
     title: "Consumer Behaviour Survey",
-    body: "Help us understand how people discover, trust, choose, and order food from local food businesses. Whether you frequently order food or only occasionally, your experiences are valuable.",
-    href: SURVEY_CONSUMER,
-    cta: "Take Survey",
-    badge: "Consumer Research",
+    desc: "Help us understand how people discover, trust, choose, and order food from local food businesses. Whether you frequently order food or only occasionally, your experiences are valuable.",
+    src: "https://tally.so/embed/0Qzyr9?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
+    height: 5913,
   },
 ] as const;
 
@@ -97,6 +94,28 @@ export default function Download() {
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const w = "https://tally.so/widgets/embed.js";
+    const v = () => {
+      if (typeof Tally !== "undefined") {
+        Tally.loadEmbeds();
+      } else {
+        document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((e) => {
+          (e as HTMLIFrameElement).src = (e as HTMLIFrameElement).dataset.tallySrc || "";
+        });
+      }
+    };
+    if (typeof Tally !== "undefined") {
+      v();
+    } else if (!document.querySelector(`script[src="${w}"]`)) {
+      const s = document.createElement("script");
+      s.src = w;
+      s.onload = v;
+      s.onerror = v;
+      document.body.appendChild(s);
+    }
+  }, []);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -186,43 +205,36 @@ export default function Download() {
         </div>
       </section>
 
-      {/* ── Survey Cards ── */}
-      <section className="pk-section" style={{ background: "var(--pk-dark)", paddingTop: 60 }} aria-label="Surveys">
-        <div className="pk-page-wrap">
-          <Reveal>
-            <div className="pk-section-header">
-              <h2 className="pk-section-title" style={{ color: "var(--pk-cream)" }}>
-                Our Active Surveys
-              </h2>
-            </div>
-          </Reveal>
-          <div className="pk-dark-card-grid">
-            {SURVEY_CARDS.map((card, i) => (
-              <Reveal key={card.title} delay={i * 0.1}>
-                <div className="pk-dark-listing-card">
-                  <div className="pk-dark-listing-card-image-wrap">
-                    <span className="pk-dark-listing-card-tag">{card.badge}</span>
-                  </div>
-                  <div className="pk-dark-listing-card-body">
-                    <h3 className="pk-dark-listing-card-title">{card.title}</h3>
-                    <p className="pk-dark-listing-card-excerpt">{card.body}</p>
-                  </div>
-                  <div className="pk-dark-listing-card-footer">
-                    <a
-                      href={card.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pk-dark-listing-card-cta"
-                    >
-                      {card.cta}
-                    </a>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+      {/* ── Embedded Tally Forms ── */}
+      {TALLY_FORMS.map((form, i) => (
+        <section key={form.title} className="pk-section" style={{ background: i % 2 === 0 ? "var(--pk-dark)" : undefined }} aria-label={form.title}>
+          <div className="pk-page-wrap" style={{ maxWidth: 780 }}>
+            <Reveal>
+              <div className="pk-section-header" style={{ textAlign: "left", alignItems: "flex-start" }}>
+                <h2 className="pk-section-title" style={{ color: i % 2 === 0 ? "var(--pk-cream)" : undefined }}>
+                  {form.title}
+                </h2>
+                <p className="pk-body" style={{ fontSize: 15, maxWidth: 640, color: i % 2 === 0 ? "rgba(255,246,217,0.75)" : undefined }}>
+                  {form.desc}
+                </p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <iframe
+                data-tally-src={form.src}
+                loading="lazy"
+                width="100%"
+                height={form.height}
+                frameBorder="0"
+                marginHeight={0}
+                marginWidth={0}
+                title={form.title}
+                style={{ borderRadius: 16 }}
+              />
+            </Reveal>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
       {/* ── Early Access Waitlist ── */}
       <section className="pk-section" style={{ background: "var(--pk-dark)", paddingTop: 60 }} aria-label="Join the early access community">
