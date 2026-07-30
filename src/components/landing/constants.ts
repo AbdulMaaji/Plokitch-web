@@ -182,7 +182,7 @@ export const MENU_CATEGORIES = [
   "Drinks",
 ] as const;
 
-export const BLOG_CATEGORIES = ["Tips", "Offers", "Stories", "News"] as const;
+export const BLOG_CATEGORIES = ["Customer Discovery", "Research", "Consumer Research", "Behind the Product"] as const;
 
 export type MenuCategory = (typeof MENU_CATEGORIES)[number];
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
@@ -476,45 +476,64 @@ export const VENDOR_KITCHENS: VendorItem[] = VENDORS.map((v) => ({
   image: v.image,
 }));
 
+const SURVEY_VENDOR_P1 = "https://tally.so/r/xXEv1J";
+const SURVEY_VENDOR_P2 = "https://tally.so/r/obYQNX";
+const SURVEY_CONSUMER = "https://tally.so/r/0Qzyr9";
+
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: "5-tips-for-ordering-home-food-in-gombe",
-    category: "Tips",
-    title: "5 Tips for Ordering Home Food in Gombe",
-    excerpt: "How to find the best kitchens, read menus, and get your order delivered on time.",
-    image: unsplash.food(10),
+    slug: "building-plokitch-with-the-community",
+    category: "Customer Discovery",
+    title: "We're Building Plokitch With the Community",
+    excerpt:
+      "Every great product starts by listening. Before writing code or launching features, we're talking directly with food businesses and consumers to understand the real challenges they face every day.",
+    image: PLOKITCH_IMAGES.blogStory,
     body: [
-      "Gombe's best food often comes from home kitchens — not storefronts. Plokitch puts those kitchens in one place so you can browse, compare, and order without the WhatsApp back-and-forth.",
-      "Start by filtering by category: Nigerian staples, grills, pastries, or rice dishes. Browse kitchens by category, then open the app to see live prices and place your order.",
-      "Check the vendor's cuisine tag and location area. Plokitch groups kitchens by zone so delivery fees stay predictable.",
-      "For large orders — party trays, office lunch, family gatherings — message the vendor through our contact page to confirm availability.",
-      "Save your favourites once you're signed in. Launch week brings intro offers from early partner kitchens across Gombe.",
+      "At Plokitch, we believe the best products are built from evidence, not assumptions. That's why before we write a single line of production code, we're investing heavily in customer discovery \u2014 speaking directly with the people who will use the platform every day.",
+      "Customer discovery is helping us understand how food businesses grow, how customers discover new food options, what creates trust between vendors and diners, what makes ordering easier, and what problems deserve solving first.",
+      "Every conversation, every survey response, and every piece of feedback directly influences our product decisions. We're not guessing what the market needs \u2014 we're asking.",
+      "If you run a food business or simply love ordering great food, we'd love to hear from you. Your insights will help shape the first version of Plokitch.",
     ],
   },
   {
-    slug: "launch-week-vendor-offers",
-    category: "Offers",
-    title: "Launch Week — Vendor Offers Across Gombe",
-    excerpt: "Early partner kitchens are running intro deals for first-time customers this season.",
-    image: unsplash.food(11),
+    slug: "vendor-research-is-now-open",
+    category: "Research",
+    title: "Vendor Research is Now Open",
+    excerpt:
+      "We're inviting home cooks, caterers, restaurants, bakeries, dessert businesses, and food entrepreneurs to help shape Plokitch.",
+    image: PLOKITCH_IMAGES.blogTips,
     body: [
-      "We're launching Plokitch in Gombe with a simple promise: real food from real kitchens, delivered with pride.",
-      "Partner vendors are offering launch-week specials — discounted trays, free delivery in central zones, and combo deals on suya platters and jollof orders.",
-      "Offers vary by kitchen. Browse the menu page to see what's cooking this week, then place your order through the vendor listing.",
-      "Want to list your kitchen? Apply on our Join Us page — vendor and home chef applications are open.",
+      "Our vendor research is now live and consists of two parts, each designed to uncover different aspects of running a food business.",
+      "Vendor Survey \u2013 Part 1 focuses on the business journey, challenges, motivation, and recognition. We want to understand what drives food entrepreneurs and what obstacles they face.",
+      "Vendor Survey \u2013 Part 2 goes deeper into growth, customer acquisition, trust, operations, and product validation. This survey is ideal for vendors who have completed Part 1 or want to contribute deeper business insights.",
+      "Whether you're a home cook preparing meals from your kitchen, a caterer serving events, or a restaurant owner looking to grow, your perspective is invaluable. These surveys directly inform the tools and features we're building.",
     ],
   },
   {
-    slug: "the-story-behind-plokitch",
-    category: "Stories",
-    title: "The Story Behind Plokitch",
-    excerpt: "Why we started in Gombe and what we're building for home food vendors across the North.",
-    image: unsplash.food(12),
+    slug: "help-us-understand-food-ordering-behaviour",
+    category: "Consumer Research",
+    title: "Help Us Understand Food Ordering Behaviour",
+    excerpt:
+      "We're also learning from the people who order food because building a marketplace means understanding both sides.",
+    image: PLOKITCH_IMAGES.blogOffers,
     body: [
-      "Plokitch started with a frustration we all know in Gombe: the best food comes from home kitchens nobody can find.",
-      "Mama Halima's tuwo. The suya spot that only opens after Maghrib. The neighbour who sells the crispiest meat pies — but only if you already know her number.",
-      "We built Plokitch to connect those kitchens to hungry customers, and to give riders and vendors a fair place where the people doing the work get paid.",
-      "We're starting in Gombe — one city, one kitchen, one delivery at a time. Order in the Android app; kitchens and riders apply on the web.",
+      "A marketplace only works when both sides are understood. That's why our consumer research is just as important as our vendor research.",
+      "We're speaking with people who order food regularly \u2014 and occasionally \u2014 to learn how they discover food businesses, what builds trust, why they choose one vendor over another, what frustrates them when ordering, and what features they'd love to see.",
+      "Whether you order takeout every week or only for special occasions, your experiences matter. Every response helps us design an experience that makes discovering and ordering from local food businesses seamless and enjoyable.",
+    ],
+  },
+  {
+    slug: "why-customer-discovery-before-launch",
+    category: "Behind the Product",
+    title: "Why We're Doing Customer Discovery Before Launch",
+    excerpt:
+      "Good startups don't begin with solutions \u2014 they begin with understanding the problem.",
+    image: PLOKITCH_IMAGES.vendorKitchen1,
+    body: [
+      "It's tempting to jump straight into building. A feature list, a roadmap, a launch date \u2014 these feel like progress. But progress toward the wrong solution is just waste.",
+      "That's why Plokitch is investing significant time in customer discovery before launch. Every insight gathered influences our product priorities, user experience decisions, vendor tools, consumer experience, and marketplace design.",
+      "This process helps ensure the first version of Plokitch solves meaningful problems rather than simply adding features. We'd rather launch later with a product that truly serves its community than launch early with assumptions.",
+      "Customer discovery isn't a box we tick before building. It's the foundation of everything we're creating.",
     ],
   },
 ];
