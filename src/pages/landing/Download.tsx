@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import { Reveal } from "@/components/landing/Reveal";
@@ -77,7 +78,32 @@ function CheckIcon() {
   );
 }
 
+const COMMUNITY_WHATSAPP = "https://chat.whatsapp.com/KKUIRNUSnDEFpc1kTgGpMz?s=cl&p=a&mlu=0";
+
+const BENEFITS = [
+  { icon: "🚀", title: "Early Access", desc: "Be among the first people invited to use Plokitch before public launch." },
+  { icon: "📢", title: "Launch Updates", desc: "Receive important announcements about our development progress, milestones, and launch timeline." },
+  { icon: "🧪", title: "Beta Testing", desc: "Get exclusive invitations to test new features before everyone else." },
+  { icon: "💬", title: "Help Shape the Product", desc: "Share feedback that directly influences future features and improvements." },
+  { icon: "🎁", title: "Early Community Benefits", desc: "Early members may receive exclusive launch rewards, recognition, and community-only opportunities." },
+  { icon: "🍽️", title: "Be Part of the Journey", desc: "Follow the story of how Plokitch is being built from customer discovery to launch." },
+] as const;
+
+const ROLES = ["Food Business", "Customer", "Both"] as const;
+
 export default function Download() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [role, setRole] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (submitted) return;
+    setSubmitted(true);
+  }
+
   return (
     <LandingShell title="Help Shape Plokitch">
       {/* ── Hero ── */}
@@ -159,6 +185,122 @@ export default function Download() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── Early Access Waitlist ── */}
+      <section className="pk-section" style={{ background: "var(--pk-dark)", paddingTop: 60 }} aria-label="Join the early access community">
+        <div className="pk-page-wrap">
+          <Reveal>
+            <div className="pk-section-header">
+              <h2 className="pk-section-title" style={{ color: "var(--pk-cream)", fontSize: "clamp(32px,5vw,48px)" }}>
+                Join the Plokitch Early Access Community
+              </h2>
+            </div>
+            <p className="pk-body" style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 32px", fontSize: 16, color: "rgba(255,246,217,0.8)" }}>
+              Help shape the future of Plokitch and be among the first to experience the platform when we launch.
+            </p>
+            <p className="pk-body" style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 48px", fontSize: 16, color: "rgba(255,246,217,0.65)" }}>
+              Whether you&apos;re a food business or someone who loves discovering great food, we&apos;d love to keep you updated on our journey.
+            </p>
+          </Reveal>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16, marginBottom: 48 }}>
+            {BENEFITS.map((b, i) => (
+              <Reveal key={b.title} delay={i * 0.05}>
+                <div className="pk-card-feature" style={{ textAlign: "center", alignItems: "center" }}>
+                  <span style={{ fontSize: 40, lineHeight: 1 }}>{b.icon}</span>
+                  <h3>{b.title}</h3>
+                  <p>{b.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal>
+            <div style={{ maxWidth: 560, margin: "0 auto" }}>
+              {submitted ? (
+                <div className="pk-form-success" style={{ padding: "48px 24px" }}>
+                  <span style={{ fontSize: 48, display: "block", marginBottom: 16 }}>🎉</span>
+                  <h3 style={{ fontFamily: "var(--pk-font-headline)", fontSize: 24, color: "var(--pk-cream)", margin: "0 0 12px" }}>
+                    Welcome to the Plokitch Early Access Community!
+                  </h3>
+                  <p style={{ fontSize: 16, color: "rgba(255,246,217,0.75)", margin: 0, lineHeight: 1.7 }}>
+                    Thanks for joining us. We&apos;ll keep you updated as we build, test, and prepare for launch.
+                  </p>
+                  <p style={{ marginTop: 24 }}>
+                    <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-secondary" style={{ borderColor: "var(--pk-cream)", color: "var(--pk-cream)" }}>
+                      Join our WhatsApp Community
+                    </a>
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                  <div>
+                    <label className="pk-label" style={{ color: "rgba(255,246,217,0.8)" }}>Full Name</label>
+                    <input
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="pk-field"
+                      style={{ background: "rgba(255,246,217,0.08)", border: "1px solid rgba(255,246,217,0.2)", color: "var(--pk-cream)" }}
+                      placeholder="Your full name"
+                    />
+                  </div>
+                  <div>
+                    <label className="pk-label" style={{ color: "rgba(255,246,217,0.8)" }}>Email Address</label>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="pk-field"
+                      style={{ background: "rgba(255,246,217,0.08)", border: "1px solid rgba(255,246,217,0.2)", color: "var(--pk-cream)" }}
+                      placeholder="your@email.com"
+                    />
+                  </div>
+                  <div>
+                    <label className="pk-label" style={{ color: "rgba(255,246,217,0.8)" }}>Phone Number <span style={{ opacity: 0.5 }}>(optional)</span></label>
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="pk-field"
+                      style={{ background: "rgba(255,246,217,0.08)", border: "1px solid rgba(255,246,217,0.2)", color: "var(--pk-cream)" }}
+                      placeholder="+234 XXX XXX XXXX"
+                    />
+                  </div>
+                  <div>
+                    <label className="pk-label" style={{ color: "rgba(255,246,217,0.8)" }}>Role</label>
+                    <select
+                      required
+                      value={role}
+                      onChange={(e) => setRole(e.target.value)}
+                      className="pk-field"
+                      style={{ background: "rgba(255,246,217,0.08)", border: "1px solid rgba(255,246,217,0.2)", color: "var(--pk-cream)", cursor: "pointer" }}
+                    >
+                      <option value="" style={{ background: "var(--pk-dark)", color: "var(--pk-cream)" }}>Select your role</option>
+                      {ROLES.map((r) => (
+                        <option key={r} value={r} style={{ background: "var(--pk-dark)", color: "var(--pk-cream)" }}>{r}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <button
+                    type="submit"
+                    className="pk-btn-primary"
+                    style={{ marginTop: 8, width: "100%" }}
+                    disabled={!name || !email || !role}
+                  >
+                    Join the Early Access Community
+                  </button>
+                  <p style={{ textAlign: "center", fontSize: 13, color: "rgba(255,246,217,0.45)", margin: "8px 0 0" }}>
+                    No spam. We&apos;ll only contact you with meaningful updates about Plokitch, research opportunities, beta access, and launch announcements.
+                  </p>
+                </form>
+              )}
+            </div>
+          </Reveal>
         </div>
       </section>
 
