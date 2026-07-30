@@ -206,15 +206,15 @@ export default function Download() {
       </section>
 
       {/* ── Embedded Tally Forms ── */}
-      {TALLY_FORMS.map((form, i) => (
-        <section key={form.title} className="pk-section" style={{ background: i % 2 === 0 ? "var(--pk-dark)" : undefined }} aria-label={form.title}>
+      {TALLY_FORMS.map((form) => (
+        <section key={form.title} className="pk-section" aria-label={form.title}>
           <div className="pk-page-wrap" style={{ maxWidth: 780 }}>
             <Reveal>
               <div className="pk-section-header" style={{ textAlign: "left", alignItems: "flex-start" }}>
-                <h2 className="pk-section-title" style={{ color: i % 2 === 0 ? "var(--pk-cream)" : undefined }}>
+                <h2 className="pk-section-title">
                   {form.title}
                 </h2>
-                <p className="pk-body" style={{ fontSize: 15, maxWidth: 640, color: i % 2 === 0 ? "rgba(255,246,217,0.75)" : undefined }}>
+                <p className="pk-body" style={{ fontSize: 15, maxWidth: 640 }}>
                   {form.desc}
                 </p>
               </div>
