@@ -64,7 +64,7 @@ export function Navbar() {
             Join Us
           </Link>
           <Link to={ROUTES.download} className="pk-btn-signin">
-            Get the App
+            Coming Soon
           </Link>
         </div>
 
@@ -90,7 +90,7 @@ export function Navbar() {
               </Link>
             ))}
             <Link to="/join">Join Us</Link>
-            <Link to={ROUTES.download}>Get the App</Link>
+            <Link to={ROUTES.download}>Coming Soon</Link>
           </div>
         </div>
       )}
