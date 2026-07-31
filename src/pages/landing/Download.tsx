@@ -6,10 +6,6 @@ import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import { Reveal } from "@/components/landing/Reveal";
 
-const SURVEY_VENDOR_P1 = "https://tally.so/r/xXEv1J";
-const SURVEY_VENDOR_P2 = "https://tally.so/r/obYQNX";
-const SURVEY_CONSUMER = "https://tally.so/r/0Qzyr9";
-
 const TALLY_FORMS = [
   {
     id: "vendor-survey-part-1",
@@ -51,11 +47,12 @@ function SurveyButton({
   label: string;
   variant?: "primary" | "secondary";
 }) {
+  const internal = href.startsWith("#");
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={internal ? undefined : "_blank"}
+      rel={internal ? undefined : "noopener noreferrer"}
       className={variant === "primary" ? "pk-btn-primary" : "pk-btn-secondary"}
       style={variant === "secondary" ? { borderColor: "var(--pk-cream)", color: "var(--pk-cream)" } : undefined}
     >
@@ -95,12 +92,20 @@ const BENEFITS = [
 const ROLES = ["Food Business", "Customer", "Both"] as const;
 
 const SHARE_TEXT =
-`🍽️ *Help shape Plokitch!*
-We're building a platform for food businesses and food lovers—and we need your input.
-👨‍🍳 Food business? Take our vendor surveys.
-🍕 Love ordering food? Take our consumer survey.
-⏱️ Takes just 2–5 minutes.
-🔗 https://plokitch.app/surveys
+`*📋 How to complete the Plokitch surveys*
+
+1. Visit *https://plokitch.app/surveys*
+
+2. Choose the survey that applies to you:
+   * 👨‍🍳 Food business? Complete *Vendor Survey – Part 1*, then *Vendor Survey – Part 2*.
+   * 🍽️ Love ordering food? Complete the *Consumer Behaviour Survey*.
+
+3. Scroll down and fill it directly on the website — each form takes just 2–5 minutes.
+
+4. Once you're done, come back, copy this link, and share it with other food business owners or food lovers so they can take part too.
+
+Every response helps us build a better Plokitch. Thank you for being part of the journey!
+
 💬 Join our community for launch updates:
 https://chat.whatsapp.com/HQhPuZcwVss3cTJQ0O3wJR`;
 
@@ -247,30 +252,52 @@ export default function Download() {
       </section>
 
       {/* ── Survey Note ── */}
-      <section className="pk-section" aria-label="Share the surveys">
+      <section className="pk-section" aria-label="How to complete the surveys">
         <div className="pk-page-wrap" style={{ maxWidth: 720 }}>
           <Reveal>
-            <div className="pk-form-panel" style={{ textAlign: "center" }}>
-              <h3 style={{ fontFamily: "var(--pk-font-headline)", fontSize: 22, margin: "0 0 8px", color: "var(--pk-dark)" }}>
-                Share These Surveys With Your Community
+            <div className="pk-form-panel" style={{ textAlign: "left" }}>
+              <h3 style={{ fontFamily: "var(--pk-font-headline)", fontSize: 22, margin: "0 0 16px", color: "var(--pk-dark)" }}>
+                How to Complete the Plokitch Surveys
               </h3>
-              <p style={{ fontSize: 15, color: "rgba(0,0,0,0.6)", margin: "0 0 20px", lineHeight: 1.6 }}>
-                Help us reach more food businesses and consumers. Share these Tally survey links with your network:
-              </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 24 }}>
-                <div style={{ fontSize: 14, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px" }}>
-                  <strong>Vendor Survey – Part 1:</strong>{" "}
-                  <a href={SURVEY_VENDOR_P1} target="_blank" rel="noopener noreferrer" style={{ color: "var(--pk-orange)", wordBreak: "break-all" }}>{SURVEY_VENDOR_P1}</a>
+
+              <div style={{ fontSize: 15, color: "rgba(0,0,0,0.65)", lineHeight: 1.7, display: "flex", flexDirection: "column", gap: 14, marginBottom: 24 }}>
+                <p style={{ margin: 0 }}>
+                  <strong>1.</strong> All surveys are right here on this page. Choose the survey that applies to you and scroll down to fill it directly:
+                </p>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  <a href="#vendor-survey-part-1" style={{ display: "flex", alignItems: "center", gap: 12, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px", textDecoration: "none", color: "var(--pk-dark)" }}>
+                    <span style={{ fontSize: 18 }}>👨‍🍳</span>
+                    <span>
+                      <strong>Vendor Survey – Part 1</strong>
+                      <br />
+                      <span style={{ fontSize: 13, color: "rgba(0,0,0,0.55)" }}>For food businesses: business journey, challenges, and motivation.</span>
+                    </span>
+                  </a>
+                  <a href="#vendor-survey-part-2" style={{ display: "flex", alignItems: "center", gap: 12, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px", textDecoration: "none", color: "var(--pk-dark)" }}>
+                    <span style={{ fontSize: 18 }}>👨‍🍳</span>
+                    <span>
+                      <strong>Vendor Survey – Part 2</strong>
+                      <br />
+                      <span style={{ fontSize: 13, color: "rgba(0,0,0,0.55)" }}>Follow-up for vendors: growth, customers, trust, and operations.</span>
+                    </span>
+                  </a>
+                  <a href="#consumer-survey" style={{ display: "flex", alignItems: "center", gap: 12, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px", textDecoration: "none", color: "var(--pk-dark)" }}>
+                    <span style={{ fontSize: 18 }}>🍽️</span>
+                    <span>
+                      <strong>Consumer Behaviour Survey</strong>
+                      <br />
+                      <span style={{ fontSize: 13, color: "rgba(0,0,0,0.55)" }}>For anyone who orders food: how you discover, trust, choose, and order.</span>
+                    </span>
+                  </a>
                 </div>
-                <div style={{ fontSize: 14, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px" }}>
-                  <strong>Vendor Survey – Part 2:</strong>{" "}
-                  <a href={SURVEY_VENDOR_P2} target="_blank" rel="noopener noreferrer" style={{ color: "var(--pk-orange)", wordBreak: "break-all" }}>{SURVEY_VENDOR_P2}</a>
-                </div>
-                <div style={{ fontSize: 14, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px" }}>
-                  <strong>Consumer Behaviour Survey:</strong>{" "}
-                  <a href={SURVEY_CONSUMER} target="_blank" rel="noopener noreferrer" style={{ color: "var(--pk-orange)", wordBreak: "break-all" }}>{SURVEY_CONSUMER}</a>
-                </div>
+                <p style={{ margin: 0 }}>
+                  <strong>2.</strong> Food business owners should complete <strong>Vendor Survey – Part 1</strong>, then <strong>Part 2</strong>. Food lovers can jump straight to the <strong>Consumer Behaviour Survey</strong>.
+                </p>
+                <p style={{ margin: 0 }}>
+                  <strong>3.</strong> Each form takes just 2–5 minutes. After you finish, come back and copy the website link to share with other food business owners and food lovers.
+                </p>
               </div>
+
               <p style={{ fontSize: 15, color: "rgba(0,0,0,0.6)", margin: "0 0 16px", lineHeight: 1.6 }}>
                 Join our WhatsApp community to stay connected and share feedback directly with the team.
               </p>
@@ -538,9 +565,9 @@ export default function Download() {
                 flexWrap: "wrap",
               }}
             >
-              <SurveyButton href={SURVEY_VENDOR_P1} label="Vendor Survey – Part 1" />
-              <SurveyButton href={SURVEY_VENDOR_P2} label="Vendor Survey – Part 2" variant="secondary" />
-              <SurveyButton href={SURVEY_CONSUMER} label="Consumer Survey" />
+              <SurveyButton href="#vendor-survey-part-1" label="Vendor Survey – Part 1" />
+              <SurveyButton href="#vendor-survey-part-2" label="Vendor Survey – Part 2" variant="secondary" />
+              <SurveyButton href="#consumer-survey" label="Consumer Survey" />
             </div>
           </Reveal>
         </div>
