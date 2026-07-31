@@ -320,7 +320,7 @@ const DiscoverMap = ({ restaurants, isFullScreen, onExitFullScreen, userLocation
             font-weight: 700;
             margin: 2px 0;
           ">
-            🍳 ${chef.specialty || chef.cuisineType || "Artisan Kitchen"}
+            ${chef.specialty || chef.cuisineType || "Artisan Kitchen"}
           </div>
 
           <p style="
