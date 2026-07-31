@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faRocket, faBullhorn, faFlask, faComments, faGift, faUtensils, faCheck, faChampagneGlasses } from "@fortawesome/free-solid-svg-icons";
+import { faRocket, faBullhorn, faFlask, faComments, faGift, faUtensils, faKitchenSet, faBowlFood, faCheck, faChampagneGlasses } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
@@ -92,20 +92,12 @@ const BENEFITS = [
 const ROLES = ["Food Business", "Customer", "Both"] as const;
 
 const SHARE_TEXT =
-`*📋 How to complete the Plokitch surveys*
-
-1. Visit *https://plokitch.app/surveys*
-
-2. Choose the survey that applies to you:
-   * 👨‍🍳 Food business? Complete *Vendor Survey – Part 1*, then *Vendor Survey – Part 2*.
-   * 🍽️ Love ordering food? Complete the *Consumer Behaviour Survey*.
-
-3. Scroll down and fill it directly on the website — each form takes just 2–5 minutes.
-
-4. Once you're done, come back, copy this link, and share it with other food business owners or food lovers so they can take part too.
-
-Every response helps us build a better Plokitch. Thank you for being part of the journey!
-
+`🍽️ *Help shape Plokitch!*
+We're building a platform for food businesses and food lovers—and we need your input.
+👨‍🍳 Food business? Take our vendor surveys.
+🍕 Love ordering food? Take our consumer survey.
+⏱️ Takes just 2–5 minutes.
+🔗 https://plokitch.app/surveys
 💬 Join our community for launch updates:
 https://chat.whatsapp.com/HQhPuZcwVss3cTJQ0O3wJR`;
 
@@ -266,7 +258,9 @@ export default function Download() {
                 </p>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   <a href="#vendor-survey-part-1" style={{ display: "flex", alignItems: "center", gap: 12, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px", textDecoration: "none", color: "var(--pk-dark)" }}>
-                    <span style={{ fontSize: 18 }}>👨‍🍳</span>
+                    <span style={{ width: 28, textAlign: "center", color: "var(--pk-orange)" }}>
+                      <FontAwesomeIcon icon={faUtensils} />
+                    </span>
                     <span>
                       <strong>Vendor Survey – Part 1</strong>
                       <br />
@@ -274,7 +268,9 @@ export default function Download() {
                     </span>
                   </a>
                   <a href="#vendor-survey-part-2" style={{ display: "flex", alignItems: "center", gap: 12, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px", textDecoration: "none", color: "var(--pk-dark)" }}>
-                    <span style={{ fontSize: 18 }}>👨‍🍳</span>
+                    <span style={{ width: 28, textAlign: "center", color: "var(--pk-orange)" }}>
+                      <FontAwesomeIcon icon={faKitchenSet} />
+                    </span>
                     <span>
                       <strong>Vendor Survey – Part 2</strong>
                       <br />
@@ -282,7 +278,9 @@ export default function Download() {
                     </span>
                   </a>
                   <a href="#consumer-survey" style={{ display: "flex", alignItems: "center", gap: 12, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px", textDecoration: "none", color: "var(--pk-dark)" }}>
-                    <span style={{ fontSize: 18 }}>🍽️</span>
+                    <span style={{ width: 28, textAlign: "center", color: "var(--pk-orange)" }}>
+                      <FontAwesomeIcon icon={faBowlFood} />
+                    </span>
                     <span>
                       <strong>Consumer Behaviour Survey</strong>
                       <br />
