@@ -1,4 +1,7 @@
 import { useState, useEffect } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faRocket, faBullhorn, faFlask, faComments, faGift, faUtensils, faCheck, faChampagneGlasses } from "@fortawesome/free-solid-svg-icons";
+import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import { Reveal } from "@/components/landing/Reveal";
@@ -9,18 +12,21 @@ const SURVEY_CONSUMER = "https://tally.so/r/0Qzyr9";
 
 const TALLY_FORMS = [
   {
+    id: "vendor-survey-part-1",
     title: "Vendor Survey – Part 1",
     desc: "Understand the journey of home cooks, caterers, restaurants, bakeries, dessert businesses, and food entrepreneurs. Topics include business journey, challenges, recognition, motivation, and growth aspirations.",
     src: "https://tally.so/embed/xXEv1J?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
     height: 4512,
   },
   {
+    id: "vendor-survey-part-2",
     title: "Vendor Survey – Part 2",
     desc: "A follow-up survey exploring how food businesses attract customers, build trust, operate, and grow. This survey is intended for vendors who have completed Part 1 or want to contribute deeper business insights.",
     src: "https://tally.so/embed/obYQNX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
     height: 4788,
   },
   {
+    id: "consumer-survey",
     title: "Consumer Behaviour Survey",
     desc: "Help us understand how people discover, trust, choose, and order food from local food businesses. Whether you frequently order food or only occasionally, your experiences are valuable.",
     src: "https://tally.so/embed/0Qzyr9?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
@@ -78,12 +84,12 @@ function CheckIcon() {
 const COMMUNITY_WHATSAPP = "https://chat.whatsapp.com/HQhPuZcwVss3cTJQ0O3wJR";
 
 const BENEFITS = [
-  { icon: "🚀", title: "Early Access", desc: "Be among the first people invited to use Plokitch before public launch." },
-  { icon: "📢", title: "Launch Updates", desc: "Receive important announcements about our development progress, milestones, and launch timeline." },
-  { icon: "🧪", title: "Beta Testing", desc: "Get exclusive invitations to test new features before everyone else." },
-  { icon: "💬", title: "Help Shape the Product", desc: "Share feedback that directly influences future features and improvements." },
-  { icon: "🎁", title: "Early Community Benefits", desc: "Early members may receive exclusive launch rewards, recognition, and community-only opportunities." },
-  { icon: "🍽️", title: "Be Part of the Journey", desc: "Follow the story of how Plokitch is being built from customer discovery to launch." },
+  { icon: faRocket, title: "Early Access", desc: "Be among the first people invited to use Plokitch before public launch." },
+  { icon: faBullhorn, title: "Launch Updates", desc: "Receive important announcements about our development progress, milestones, and launch timeline." },
+  { icon: faFlask, title: "Beta Testing", desc: "Get exclusive invitations to test new features before everyone else." },
+  { icon: faComments, title: "Help Shape the Product", desc: "Share feedback that directly influences future features and improvements." },
+  { icon: faGift, title: "Early Community Benefits", desc: "Early members may receive exclusive launch rewards, recognition, and community-only opportunities." },
+  { icon: faUtensils, title: "Be Part of the Journey", desc: "Follow the story of how Plokitch is being built from customer discovery to launch." },
 ] as const;
 
 const ROLES = ["Food Business", "Customer", "Both"] as const;
@@ -147,7 +153,13 @@ function ShareNote() {
         className="pk-btn-primary"
         style={{ fontSize: 13, padding: "10px 24px" }}
       >
-        {copied ? "Copied! ✅" : "Copy Message"}
+        {copied ? (
+          <>
+            Copied! <FontAwesomeIcon icon={faCheck} style={{ marginLeft: 6 }} />
+          </>
+        ) : (
+          "Copy Message"
+        )}
       </button>
     </div>
   );
@@ -263,6 +275,7 @@ export default function Download() {
                 Join our WhatsApp community to stay connected and share feedback directly with the team.
               </p>
               <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-primary" style={{ fontSize: 14, padding: "12px 28px" }}>
+                <FontAwesomeIcon icon={faWhatsapp} style={{ marginRight: 8 }} />
                 Join Plokitch Community on WhatsApp
               </a>
               <ShareNote />
@@ -273,12 +286,12 @@ export default function Download() {
 
       {/* ── Embedded Tally Forms ── */}
       {TALLY_FORMS.map((form) => (
-        <section key={form.title} className="pk-section" aria-label={form.title}>
+        <section key={form.title} id={form.id} className="pk-section" aria-label={form.title}>
           <div className="pk-page-wrap" style={{ maxWidth: 780 }}>
             <Reveal>
               <div className="pk-section-header" style={{ textAlign: "left", alignItems: "flex-start" }}>
                 <h2 className="pk-section-title">
-                  {form.title}
+                  <a href={`#${form.id}`} style={{ color: "inherit", textDecoration: "none" }}>{form.title}</a>
                 </h2>
                 <p className="pk-body" style={{ fontSize: 15, maxWidth: 640 }}>
                   {form.desc}
@@ -323,7 +336,9 @@ export default function Download() {
             {BENEFITS.map((b, i) => (
               <Reveal key={b.title} delay={i * 0.05}>
                 <div className="pk-card-feature" style={{ textAlign: "center", alignItems: "center" }}>
-                  <span style={{ fontSize: 40, lineHeight: 1 }}>{b.icon}</span>
+                  <span style={{ fontSize: 36, lineHeight: 1, color: "var(--pk-orange)" }}>
+                    <FontAwesomeIcon icon={b.icon} />
+                  </span>
                   <h3>{b.title}</h3>
                   <p>{b.desc}</p>
                 </div>
@@ -335,7 +350,9 @@ export default function Download() {
             <div style={{ maxWidth: 560, margin: "0 auto" }}>
               {submitted ? (
                 <div className="pk-form-success" style={{ padding: "48px 24px" }}>
-                  <span style={{ fontSize: 48, display: "block", marginBottom: 16 }}>🎉</span>
+                  <span style={{ fontSize: 40, display: "block", marginBottom: 16, color: "var(--pk-orange)" }}>
+                    <FontAwesomeIcon icon={faChampagneGlasses} />
+                  </span>
                   <h3 style={{ fontFamily: "var(--pk-font-headline)", fontSize: 24, color: "var(--pk-cream)", margin: "0 0 12px" }}>
                     Welcome to the Plokitch Early Access Community!
                   </h3>
@@ -344,6 +361,7 @@ export default function Download() {
                   </p>
                   <p style={{ marginTop: 24 }}>
                     <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-secondary" style={{ borderColor: "var(--pk-cream)", color: "var(--pk-cream)" }}>
+                      <FontAwesomeIcon icon={faWhatsapp} style={{ marginRight: 8 }} />
                       Join our WhatsApp Community
                     </a>
                   </p>
@@ -490,7 +508,8 @@ export default function Download() {
               className="pk-tag"
               style={{ fontSize: 14, padding: "8px 24px", cursor: "default" }}
             >
-              🚀 Coming Soon
+              <FontAwesomeIcon icon={faRocket} style={{ marginRight: 8 }} />
+              Coming Soon
             </span>
           </Reveal>
         </div>

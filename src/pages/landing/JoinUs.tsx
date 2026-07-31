@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faUtensils, faKitchenSet, faMotorcycle, faTruck } from "@fortawesome/free-solid-svg-icons";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import PageHero from "@/components/landing/PageHero";
@@ -10,11 +12,11 @@ import { API_URL, DELIVERY_ZONES, CUISINE_TYPES, ROUTES } from "@/components/lan
 
 type JoinType = "vendor" | "home_chef" | "rider" | "fleet";
 
-const OPTIONS: { type: JoinType; emoji: string; title: string; desc: string }[] = [
-  { type: "vendor", emoji: "🍳", title: "Vendor / Restaurant", desc: "Run a kitchen or restaurant and want more orders." },
-  { type: "home_chef", emoji: "👨‍🍳", title: "Home Chef", desc: "Cook from home and ready to reach new customers." },
-  { type: "rider", emoji: "🛵", title: "Single Rider", desc: "Deliver orders around Gombe and earn per trip." },
-  { type: "fleet", emoji: "🚚", title: "Delivery Company", desc: "Operate a fleet and onboard your own riders." },
+const OPTIONS: { type: JoinType; icon: typeof faUtensils; title: string; desc: string }[] = [
+  { type: "vendor", icon: faUtensils, title: "Vendor / Restaurant", desc: "Run a kitchen or restaurant and want more orders." },
+  { type: "home_chef", icon: faKitchenSet, title: "Home Chef", desc: "Cook from home and ready to reach new customers." },
+  { type: "rider", icon: faMotorcycle, title: "Single Rider", desc: "Deliver orders around Gombe and earn per trip." },
+  { type: "fleet", icon: faTruck, title: "Delivery Company", desc: "Operate a fleet and onboard your own riders." },
 ];
 
 const ZONE_NAMES = DELIVERY_ZONES.map((z) => z.name);
@@ -392,7 +394,9 @@ export default function JoinUs() {
                   onClick={() => setSelected(active ? null : opt.type)}
                   className={`pk-join-option${active ? " pk-join-option-active" : ""}`}
                 >
-                  <div className="text-[32px] leading-none">{opt.emoji}</div>
+                  <div className="text-[32px] leading-none">
+                    <FontAwesomeIcon icon={opt.icon} />
+                  </div>
                   <h3>{opt.title}</h3>
                   <p>{opt.desc}</p>
                 </button>
