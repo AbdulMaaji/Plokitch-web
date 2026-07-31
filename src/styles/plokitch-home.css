@@ -562,6 +562,7 @@ html.plokitch-landing-active body {
 .pk-section {
   background: var(--pk-cream);
   padding: 100px 20px;
+  scroll-margin-top: 96px;
 }
 
 .pk-section-header {
