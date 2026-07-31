@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faRocket, faBullhorn, faFlask, faComments, faGift, faUtensils, faKitchenSet, faBowlFood, faChartLine, faCheck, faChampagneGlasses } from "@fortawesome/free-solid-svg-icons";
+import { faRocket, faBullhorn, faFlask, faComments, faGift, faUtensils, faKitchenSet, faBowlFood, faChartLine, faCheck, faArrowDown } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
@@ -30,54 +30,6 @@ const TALLY_FORMS = [
   },
 ] as const;
 
-const PROGRESS_ITEMS = [
-  "Vendor Research",
-  "Consumer Research",
-  "Product Validation",
-  "MVP Development",
-  "Launch Preparation",
-] as const;
-
-function SurveyButton({
-  href,
-  label,
-  variant = "primary",
-}: {
-  href: string;
-  label: string;
-  variant?: "primary" | "secondary";
-}) {
-  const internal = href.startsWith("#");
-  return (
-    <a
-      href={href}
-      target={internal ? undefined : "_blank"}
-      rel={internal ? undefined : "noopener noreferrer"}
-      className={variant === "primary" ? "pk-btn-primary" : "pk-btn-secondary"}
-      style={variant === "secondary" ? { borderColor: "var(--pk-cream)", color: "var(--pk-cream)" } : undefined}
-    >
-      {label}
-    </a>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
-
 const COMMUNITY_WHATSAPP = "https://chat.whatsapp.com/HQhPuZcwVss3cTJQ0O3wJR";
 
 const BENEFITS = [
@@ -88,8 +40,6 @@ const BENEFITS = [
   { icon: faGift, title: "Early Community Benefits", desc: "Early members may receive exclusive launch rewards, recognition, and community-only opportunities." },
   { icon: faUtensils, title: "Be Part of the Journey", desc: "Follow the story of how Plokitch is being built from customer discovery to launch." },
 ] as const;
-
-const ROLES = ["Food Business", "Customer", "Both"] as const;
 
 const SHARE_TEXT =
 `🍽️ *Help shape Plokitch!*
@@ -163,11 +113,14 @@ function ShareNote() {
 }
 
 export default function Download() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [role, setRole] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [vendor1Done, setVendor1Done] = useState(false);
+  const [vendor2Done, setVendor2Done] = useState(false);
+  const [consumerDone, setConsumerDone] = useState(false);
+  const handledRef = useRef<Set<string>>(new Set());
+
+  function scrollToId(id: string) {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   useEffect(() => {
     const w = "https://tally.so/widgets/embed.js";
@@ -191,11 +144,33 @@ export default function Download() {
     }
   }, []);
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (submitted) return;
-    setSubmitted(true);
-  }
+  useEffect(() => {
+    const handler = (event: MessageEvent) => {
+      const raw = event.data;
+      if (typeof raw !== "string" || !raw.includes("Tally.FormSubmitted")) return;
+      let payload: { formId?: string };
+      try {
+        payload = JSON.parse(raw).payload;
+      } catch {
+        return;
+      }
+      const formId = payload?.formId;
+      if (!formId || handledRef.current.has(formId)) return;
+      handledRef.current.add(formId);
+      if (formId === "xXEv1J") {
+        setVendor1Done(true);
+        scrollToId("vendor-survey-part-2");
+      } else if (formId === "obYQNX") {
+        setVendor2Done(true);
+        scrollToId("share-with-others");
+      } else if (formId === "0Qzyr9") {
+        setConsumerDone(true);
+        scrollToId("share-with-others");
+      }
+    };
+    window.addEventListener("message", handler);
+    return () => window.removeEventListener("message", handler);
+  }, []);
 
   return (
     <LandingShell title="Help Shape Plokitch">
@@ -280,37 +255,6 @@ export default function Download() {
         </div>
       </section>
 
-      {/* ── Embedded Tally Forms ── */}
-      {TALLY_FORMS.map((form) => (
-        <section key={form.title} id={form.id} className="pk-section" aria-label={form.title}>
-          <div className="pk-page-wrap" style={{ maxWidth: 780 }}>
-            <Reveal>
-              <div className="pk-section-header" style={{ textAlign: "left", alignItems: "flex-start" }}>
-                <h2 className="pk-section-title">
-                  <a href={`#${form.id}`} style={{ color: "inherit", textDecoration: "none" }}>{form.title}</a>
-                </h2>
-                <p className="pk-body" style={{ fontSize: 15, maxWidth: 640 }}>
-                  {form.desc}
-                </p>
-              </div>
-            </Reveal>
-            <Reveal>
-              <iframe
-                data-tally-src={form.src}
-                loading="lazy"
-                width="100%"
-                height={form.height}
-                frameBorder="0"
-                marginHeight={0}
-                marginWidth={0}
-                title={form.title}
-                style={{ borderRadius: 16 }}
-              />
-            </Reveal>
-          </div>
-        </section>
-      ))}
-
       {/* ── Which Survey Should I Take ── */}
       <section className="pk-section" style={{ background: "var(--pk-dark)" }} aria-label="Which survey should I take">
         <div className="pk-page-wrap">
@@ -378,46 +322,86 @@ export default function Download() {
         </div>
       </section>
 
-      {/* ── Stay Connected ── */}
-      <section className="pk-section" style={{ background: "var(--pk-dark)" }} aria-label="Stay connected">
-        <div className="pk-page-wrap" style={{ textAlign: "center" }}>
-          <Reveal>
-            <h2 className="pk-section-title" style={{ color: "var(--pk-cream)", marginBottom: 24 }}>
-              Stay Connected
-            </h2>
-            <p
-              className="pk-body"
-              style={{ color: "rgba(255,246,217,0.75)", maxWidth: 600, margin: "0 auto 32px", fontSize: 16, lineHeight: 1.7 }}
-            >
-              Join our WhatsApp community to receive product updates, launch announcements, behind-the-scenes progress, and opportunities to share feedback directly with the team.
-            </p>
-            <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-primary">
-              <FontAwesomeIcon icon={faWhatsapp} style={{ marginRight: 8 }} />
-              Join Plokitch Community on WhatsApp
-            </a>
-          </Reveal>
-        </div>
-      </section>
+      {/* ── Embedded Tally Forms ── */}
+      {TALLY_FORMS.map((form) => (
+        <section key={form.title} id={form.id} className="pk-section" aria-label={form.title}>
+          <div className="pk-page-wrap" style={{ maxWidth: 780 }}>
+            {form.id === "vendor-survey-part-2" && vendor1Done && (
+              <Reveal>
+                <div style={{ background: "rgba(255,255,255,0.9)", border: "1px solid var(--pk-orange)", borderRadius: 14, padding: "18px 20px", marginBottom: 32, textAlign: "center" }}>
+                  <p style={{ margin: 0, fontSize: 16, fontWeight: 600, color: "var(--pk-dark)", fontFamily: "var(--pk-font-headline)" }}>
+                    Thank you for completing Part 1!
+                  </p>
+                  <p style={{ margin: "6px 0 0", fontSize: 14, color: "rgba(0,0,0,0.6)" }}>
+                    Please continue with Part 2 below to finish your vendor survey.
+                  </p>
+                </div>
+              </Reveal>
+            )}
+            {form.id === "vendor-survey-part-1" && (
+              <Reveal>
+                <p style={{ margin: "0 0 32px", fontSize: 14, textAlign: "center", color: "rgba(0,0,0,0.55)" }}>
+                  Vendors: after submitting Part 1, you&apos;ll be taken straight to Part 2.
+                </p>
+              </Reveal>
+            )}
+            <Reveal>
+              <div className="pk-section-header" style={{ textAlign: "left", alignItems: "flex-start" }}>
+                <h2 className="pk-section-title">
+                  <a href={`#${form.id}`} style={{ color: "inherit", textDecoration: "none" }}>{form.title}</a>
+                </h2>
+                <p className="pk-body" style={{ fontSize: 15, maxWidth: 640 }}>
+                  {form.desc}
+                </p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <iframe
+                data-tally-src={form.src}
+                loading="lazy"
+                width="100%"
+                height={form.height}
+                frameBorder="0"
+                marginHeight={0}
+                marginWidth={0}
+                title={form.title}
+                style={{ borderRadius: 16 }}
+              />
+            </Reveal>
+          </div>
+        </section>
+      ))}
 
       {/* ── Share With Others ── */}
-      <section className="pk-section" aria-label="Share with others">
+      <section id="share-with-others" className="pk-section" aria-label="Share with others">
         <div className="pk-page-wrap" style={{ maxWidth: 720 }}>
           <Reveal>
             <div className="pk-form-panel">
               <h3 style={{ fontFamily: "var(--pk-font-headline)", fontSize: 22, margin: "0 0 12px", color: "var(--pk-dark)" }}>
                 Share With Others
               </h3>
+              {(vendor2Done || consumerDone) && (
+                <p style={{ background: "rgba(255,139,61,0.12)", border: "1px solid var(--pk-orange)", color: "var(--pk-dark)", borderRadius: 12, padding: "12px 16px", fontSize: 15, fontWeight: 600, margin: "0 0 20px", textAlign: "center" }}>
+                  Thank you! Your survey response has been received.
+                </p>
+              )}
               <p style={{ fontSize: 15, color: "rgba(0,0,0,0.6)", margin: "0 0 20px", lineHeight: 1.7 }}>
                 Know a food business owner or someone who regularly orders food? After completing your survey, help us reach more people by sharing this page with your friends, family, and network. The more perspectives we gather, the better we can build Plokitch for everyone.
               </p>
               <ShareNote />
+              <div style={{ textAlign: "center", marginTop: 28 }}>
+                <a href="#early-access" className="pk-btn-secondary" style={{ borderColor: "var(--pk-dark)", color: "var(--pk-dark)" }}>
+                  Next: Join the Early Access Community
+                  <FontAwesomeIcon icon={faArrowDown} style={{ marginLeft: 8 }} />
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* ── Early Access Waitlist ── */}
-      <section className="pk-section" style={{ background: "var(--pk-dark)", paddingTop: 60 }} aria-label="Join the early access community">
+      <section id="early-access" className="pk-section" style={{ background: "var(--pk-dark)", paddingTop: 60 }} aria-label="Join the early access community">
         <div className="pk-page-wrap">
           <Reveal>
             <div className="pk-section-header">
@@ -448,140 +432,16 @@ export default function Download() {
           </div>
 
           <Reveal>
-            <div style={{ maxWidth: 560, margin: "0 auto" }}>
-              {submitted ? (
-                <div className="pk-form-success" style={{ padding: "48px 24px" }}>
-                  <span style={{ fontSize: 40, display: "block", marginBottom: 16, color: "var(--pk-orange)" }}>
-                    <FontAwesomeIcon icon={faChampagneGlasses} />
-                  </span>
-                  <h3 style={{ fontFamily: "var(--pk-font-headline)", fontSize: 24, color: "var(--pk-cream)", margin: "0 0 12px" }}>
-                    Welcome to the Plokitch Early Access Community!
-                  </h3>
-                  <p style={{ fontSize: 16, color: "rgba(255,246,217,0.75)", margin: 0, lineHeight: 1.7 }}>
-                    Thanks for joining us. We&apos;ll keep you updated as we build, test, and prepare for launch.
-                  </p>
-                  <p style={{ marginTop: 24 }}>
-                    <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-secondary" style={{ borderColor: "var(--pk-cream)", color: "var(--pk-cream)" }}>
-                      <FontAwesomeIcon icon={faWhatsapp} style={{ marginRight: 8 }} />
-                      Join our WhatsApp Community
-                    </a>
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  <div>
-                    <label className="pk-label" style={{ color: "rgba(255,246,217,0.8)" }}>Full Name</label>
-                    <input
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="pk-field"
-                      style={{ background: "rgba(255,246,217,0.08)", border: "1px solid rgba(255,246,217,0.2)", color: "var(--pk-cream)" }}
-                      placeholder="Your full name"
-                    />
-                  </div>
-                  <div>
-                    <label className="pk-label" style={{ color: "rgba(255,246,217,0.8)" }}>Email Address</label>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="pk-field"
-                      style={{ background: "rgba(255,246,217,0.08)", border: "1px solid rgba(255,246,217,0.2)", color: "var(--pk-cream)" }}
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                  <div>
-                    <label className="pk-label" style={{ color: "rgba(255,246,217,0.8)" }}>Phone Number <span style={{ opacity: 0.5 }}>(optional)</span></label>
-                    <input
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="pk-field"
-                      style={{ background: "rgba(255,246,217,0.08)", border: "1px solid rgba(255,246,217,0.2)", color: "var(--pk-cream)" }}
-                      placeholder="+234 XXX XXX XXXX"
-                    />
-                  </div>
-                  <div>
-                    <label className="pk-label" style={{ color: "rgba(255,246,217,0.8)" }}>Role</label>
-                    <select
-                      required
-                      value={role}
-                      onChange={(e) => setRole(e.target.value)}
-                      className="pk-field"
-                      style={{ background: "rgba(255,246,217,0.08)", border: "1px solid rgba(255,246,217,0.2)", color: "var(--pk-cream)", cursor: "pointer" }}
-                    >
-                      <option value="" style={{ background: "var(--pk-dark)", color: "var(--pk-cream)" }}>Select your role</option>
-                      {ROLES.map((r) => (
-                        <option key={r} value={r} style={{ background: "var(--pk-dark)", color: "var(--pk-cream)" }}>{r}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <button
-                    type="submit"
-                    className="pk-btn-primary"
-                    style={{ marginTop: 8, width: "100%" }}
-                    disabled={!name || !email || !role}
-                  >
-                    Join the Early Access Community
-                  </button>
-                  <p style={{ textAlign: "center", fontSize: 13, color: "rgba(255,246,217,0.45)", margin: "8px 0 0" }}>
-                    No spam. We&apos;ll only contact you with meaningful updates about Plokitch, research opportunities, beta access, and launch announcements.
-                  </p>
-                </form>
-              )}
+            <div style={{ textAlign: "center" }}>
+              <p className="pk-body" style={{ maxWidth: 560, margin: "0 auto 20px", fontSize: 16, color: "rgba(255,246,217,0.75)" }}>
+                Want to stay in the loop right now? Join our WhatsApp community for updates and direct access to the team.
+              </p>
+              <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-primary">
+                <FontAwesomeIcon icon={faWhatsapp} style={{ marginRight: 8 }} />
+                Join our WhatsApp Community
+              </a>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* ── Progress ── */}
-      <section className="pk-section" aria-label="Building with real insights">
-        <div className="pk-page-wrap">
-          <Reveal>
-            <div className="pk-section-header">
-              <h2 className="pk-section-title">Building Plokitch With Real Insights</h2>
-            </div>
-            <p
-              className="pk-body"
-              style={{
-                textAlign: "center",
-                maxWidth: 640,
-                margin: "0 auto 48px",
-                fontSize: 16,
-              }}
-            >
-              Rather than making assumptions, we&apos;re conducting structured customer discovery
-              with both food businesses and consumers. The insights gathered through these surveys
-              directly influence our product decisions, helping us build a trusted platform that
-              works for everyone in the food ecosystem.
-            </p>
-          </Reveal>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))",
-              gap: 16,
-              maxWidth: 800,
-              margin: "0 auto",
-            }}
-          >
-            {PROGRESS_ITEMS.map((item) => (
-              <Reveal key={item}>
-                <div
-                  className="pk-card-feature"
-                  style={{ padding: 24, alignItems: "center", textAlign: "center" }}
-                >
-                  <div className="pk-icon-circle" aria-hidden="true">
-                    <CheckIcon />
-                  </div>
-                  <h3 style={{ fontSize: 18 }}>{item}</h3>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -612,37 +472,6 @@ export default function Download() {
               <FontAwesomeIcon icon={faRocket} style={{ marginRight: 8 }} />
               Coming Soon
             </span>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── Bottom CTA ── */}
-      <section className="pk-section" aria-label="Join our customer discovery journey">
-        <div className="pk-page-wrap" style={{ textAlign: "center" }}>
-          <Reveal>
-            <h2 className="pk-section-title" style={{ marginBottom: 24 }}>
-              Join Our Customer Discovery Journey
-            </h2>
-            <p
-              className="pk-body"
-              style={{ maxWidth: 600, margin: "0 auto 40px", fontSize: 16 }}
-            >
-              Whether you&apos;re building a food business or simply love discovering great food,
-              we&apos;d love to hear your story. Help shape the future of Plokitch by
-              participating in the survey that best describes you.
-            </p>
-            <div
-              style={{
-                display: "flex",
-                gap: 16,
-                justifyContent: "center",
-                flexWrap: "wrap",
-              }}
-            >
-              <SurveyButton href="#vendor-survey-part-1" label="Vendor Survey – Part 1" />
-              <SurveyButton href="#vendor-survey-part-2" label="Vendor Survey – Part 2" variant="secondary" />
-              <SurveyButton href="#consumer-survey" label="Consumer Survey" />
-            </div>
           </Reveal>
         </div>
       </section>
