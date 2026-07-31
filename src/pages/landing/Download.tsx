@@ -222,7 +222,7 @@ export default function Download() {
               </h2>
             </div>
           </Reveal>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 16, maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
             <Reveal>
               <div className="pk-card-feature">
                 <h3>If you run a food business</h3>
@@ -325,7 +325,7 @@ export default function Download() {
       {/* ── Embedded Tally Forms ── */}
       {TALLY_FORMS.map((form) => (
         <section key={form.title} id={form.id} className="pk-section" aria-label={form.title}>
-          <div className="pk-page-wrap" style={{ maxWidth: 780 }}>
+          <div className="pk-page-wrap">
             {form.id === "vendor-survey-part-2" && vendor1Done && (
               <Reveal>
                 <div style={{ background: "rgba(255,255,255,0.9)", border: "1px solid var(--pk-orange)", borderRadius: 14, padding: "18px 20px", marginBottom: 32, textAlign: "center" }}>
@@ -346,11 +346,11 @@ export default function Download() {
               </Reveal>
             )}
             <Reveal>
-              <div className="pk-section-header" style={{ textAlign: "left", alignItems: "flex-start" }}>
+              <div className="pk-section-header">
                 <h2 className="pk-section-title">
                   <a href={`#${form.id}`} style={{ color: "inherit", textDecoration: "none" }}>{form.title}</a>
                 </h2>
-                <p className="pk-body" style={{ fontSize: 15, maxWidth: 640 }}>
+                <p className="pk-body" style={{ fontSize: 15, maxWidth: 640, margin: "0 auto" }}>
                   {form.desc}
                 </p>
               </div>
@@ -374,20 +374,22 @@ export default function Download() {
 
       {/* ── Share With Others ── */}
       <section id="share-with-others" className="pk-section" aria-label="Share with others">
-        <div className="pk-page-wrap" style={{ maxWidth: 720 }}>
+        <div className="pk-page-wrap">
           <Reveal>
-            <div className="pk-form-panel">
-              <h3 style={{ fontFamily: "var(--pk-font-headline)", fontSize: 22, margin: "0 0 12px", color: "var(--pk-dark)" }}>
-                Share With Others
-              </h3>
-              {(vendor2Done || consumerDone) && (
-                <p style={{ background: "rgba(255,139,61,0.12)", border: "1px solid var(--pk-orange)", color: "var(--pk-dark)", borderRadius: 12, padding: "12px 16px", fontSize: 15, fontWeight: 600, margin: "0 0 20px", textAlign: "center" }}>
-                  Thank you! Your survey response has been received.
-                </p>
-              )}
-              <p style={{ fontSize: 15, color: "rgba(0,0,0,0.6)", margin: "0 0 20px", lineHeight: 1.7 }}>
+            <div className="pk-section-header">
+              <h2 className="pk-section-title">Share With Others</h2>
+              <p className="pk-body" style={{ textAlign: "center", maxWidth: 640, margin: "0 auto", fontSize: 16 }}>
                 Know a food business owner or someone who regularly orders food? After completing your survey, help us reach more people by sharing this page with your friends, family, and network. The more perspectives we gather, the better we can build Plokitch for everyone.
               </p>
+            </div>
+            {(vendor2Done || consumerDone) && (
+              <div style={{ maxWidth: 640, margin: "0 auto 32px" }}>
+                <p style={{ background: "rgba(255,139,61,0.12)", border: "1px solid var(--pk-orange)", color: "var(--pk-dark)", borderRadius: 12, padding: "12px 16px", fontSize: 15, fontWeight: 600, margin: 0, textAlign: "center" }}>
+                  Thank you! Your survey response has been received.
+                </p>
+              </div>
+            )}
+            <div className="pk-form-panel" style={{ maxWidth: 640, margin: "0 auto" }}>
               <ShareNote />
               <div style={{ textAlign: "center", marginTop: 28 }}>
                 <a href="#early-access" className="pk-btn-secondary" style={{ borderColor: "var(--pk-dark)", color: "var(--pk-dark)" }}>
@@ -401,7 +403,7 @@ export default function Download() {
       </section>
 
       {/* ── Early Access Waitlist ── */}
-      <section id="early-access" className="pk-section" style={{ background: "var(--pk-dark)", paddingTop: 60 }} aria-label="Join the early access community">
+      <section id="early-access" className="pk-section" style={{ background: "var(--pk-dark)" }} aria-label="Join the early access community">
         <div className="pk-page-wrap">
           <Reveal>
             <div className="pk-section-header">
@@ -433,7 +435,7 @@ export default function Download() {
 
           <Reveal>
             <div style={{ textAlign: "center" }}>
-              <p className="pk-body" style={{ maxWidth: 560, margin: "0 auto 20px", fontSize: 16, color: "rgba(255,246,217,0.75)" }}>
+              <p className="pk-body" style={{ maxWidth: 640, margin: "0 auto 20px", fontSize: 16, color: "rgba(255,246,217,0.75)" }}>
                 Want to stay in the loop right now? Join our WhatsApp community for updates and direct access to the team.
               </p>
               <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-primary">

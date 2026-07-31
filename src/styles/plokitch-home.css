@@ -14,6 +14,7 @@
   font-family: var(--pk-font-body);
   color: var(--pk-dark);
   background: var(--pk-cream);
+  overflow-x: clip;
 }
 
 .plokitch-landing.pk-home-page {
