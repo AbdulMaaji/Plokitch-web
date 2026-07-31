@@ -212,6 +212,49 @@ export default function Download() {
         </div>
       </section>
 
+      {/* ── Which Survey Should I Take ── */}
+      <section className="pk-section" aria-label="Which survey should I take">
+        <div className="pk-page-wrap">
+          <Reveal>
+            <div className="pk-section-header">
+              <h2 className="pk-section-title">
+                Which Survey Should I Take?
+              </h2>
+            </div>
+          </Reveal>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 16, maxWidth: 860, margin: "0 auto" }}>
+            <Reveal>
+              <div className="pk-card-feature">
+                <h3>If you run a food business</h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "8px 0 4px" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "rgba(255,246,217,0.85)" }}>
+                    <FontAwesomeIcon icon={faCheck} style={{ color: "var(--pk-orange)" }} />
+                    Vendor Survey – Part 1
+                  </span>
+                  <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "rgba(255,246,217,0.85)" }}>
+                    <FontAwesomeIcon icon={faCheck} style={{ color: "var(--pk-orange)" }} />
+                    Vendor Survey – Part 2
+                  </span>
+                </div>
+                <p>Both surveys together give us a complete understanding of your business and help us build better tools for food entrepreneurs.</p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <div className="pk-card-feature">
+                <h3>If you order food</h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "8px 0 4px" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "rgba(255,246,217,0.85)" }}>
+                    <FontAwesomeIcon icon={faCheck} style={{ color: "var(--pk-orange)" }} />
+                    Consumer Behaviour Survey
+                  </span>
+                </div>
+                <p>Your feedback helps us improve how people discover, choose, and order from local food businesses.</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* ── How It Works ── */}
       <section className="pk-section" aria-label="How it works">
         <div className="pk-page-wrap">
@@ -250,49 +293,6 @@ export default function Download() {
                 <h3>Consumer Behaviour Survey</h3>
                 <p>For anyone who enjoys ordering food. Help us understand how people discover food businesses, what builds trust, and what makes ordering food a great experience.</p>
               </a>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Which Survey Should I Take ── */}
-      <section className="pk-section" style={{ background: "var(--pk-dark)" }} aria-label="Which survey should I take">
-        <div className="pk-page-wrap">
-          <Reveal>
-            <div className="pk-section-header">
-              <h2 className="pk-section-title" style={{ color: "var(--pk-cream)" }}>
-                Which Survey Should I Take?
-              </h2>
-            </div>
-          </Reveal>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 16, maxWidth: 860, margin: "0 auto" }}>
-            <Reveal>
-              <div className="pk-card-feature">
-                <h3>If you run a food business</h3>
-                <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "8px 0 4px" }}>
-                  <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "rgba(255,246,217,0.85)" }}>
-                    <FontAwesomeIcon icon={faCheck} style={{ color: "var(--pk-orange)" }} />
-                    Vendor Survey – Part 1
-                  </span>
-                  <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "rgba(255,246,217,0.85)" }}>
-                    <FontAwesomeIcon icon={faCheck} style={{ color: "var(--pk-orange)" }} />
-                    Vendor Survey – Part 2
-                  </span>
-                </div>
-                <p>Both surveys together give us a complete understanding of your business and help us build better tools for food entrepreneurs.</p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <div className="pk-card-feature">
-                <h3>If you order food</h3>
-                <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "8px 0 4px" }}>
-                  <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "rgba(255,246,217,0.85)" }}>
-                    <FontAwesomeIcon icon={faCheck} style={{ color: "var(--pk-orange)" }} />
-                    Consumer Behaviour Survey
-                  </span>
-                </div>
-                <p>Your feedback helps us improve how people discover, choose, and order from local food businesses.</p>
-              </div>
             </Reveal>
           </div>
         </div>
@@ -405,7 +405,7 @@ export default function Download() {
         <div className="pk-page-wrap">
           <Reveal>
             <div className="pk-section-header">
-              <h2 className="pk-section-title" style={{ color: "var(--pk-cream)", fontSize: "clamp(32px,5vw,48px)" }}>
+              <h2 className="pk-section-title" style={{ color: "var(--pk-cream)" }}>
                 Join the Plokitch Early Access Community
               </h2>
             </div>
@@ -420,12 +420,12 @@ export default function Download() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16, marginBottom: 48 }}>
             {BENEFITS.map((b, i) => (
               <Reveal key={b.title} delay={i * 0.05}>
-                <div className="pk-card-feature" style={{ textAlign: "center", alignItems: "center" }}>
+                <div className="pk-card-feature" style={{ textAlign: "center", alignItems: "center", background: "var(--pk-cream)" }}>
                   <span style={{ fontSize: 36, lineHeight: 1, color: "var(--pk-orange)" }}>
                     <FontAwesomeIcon icon={b.icon} />
                   </span>
-                  <h3>{b.title}</h3>
-                  <p>{b.desc}</p>
+                  <h3 style={{ color: "var(--pk-dark)" }}>{b.title}</h3>
+                  <p style={{ color: "rgba(0,0,0,0.65)" }}>{b.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -446,32 +446,29 @@ export default function Download() {
       </section>
 
       {/* ── Coming Soon ── */}
-      <section className="pk-section" style={{ background: "var(--pk-dark)" }} aria-label="Launching soon">
-        <div className="pk-page-wrap" style={{ textAlign: "center" }}>
+      <section className="pk-section" aria-label="Launching soon">
+        <div className="pk-page-wrap">
           <Reveal>
-            <h2 className="pk-section-title" style={{ color: "var(--pk-cream)", marginBottom: 24 }}>
-              Plokitch is Launching Soon
-            </h2>
-            <p
-              className="pk-body"
-              style={{
-                color: "rgba(255,246,217,0.75)",
-                maxWidth: 600,
-                margin: "0 auto 32px",
-                fontSize: 16,
-              }}
+            <div
+              className="pk-card-feature"
+              style={{ maxWidth: 640, margin: "0 auto", textAlign: "center", alignItems: "center", padding: "48px 32px" }}
             >
-              The first version of Plokitch is currently being shaped by feedback from our
-              community. Every survey response helps us prioritize the features that matter most
-              before launch.
-            </p>
-            <span
-              className="pk-tag"
-              style={{ fontSize: 14, padding: "8px 24px", cursor: "default" }}
-            >
-              <FontAwesomeIcon icon={faRocket} style={{ marginRight: 8 }} />
-              Coming Soon
-            </span>
+              <h2 className="pk-section-title" style={{ color: "var(--pk-cream)", fontSize: "clamp(28px,4vw,42px)", marginBottom: 16 }}>
+                Plokitch is Launching Soon
+              </h2>
+              <p className="pk-body" style={{ color: "rgba(255,246,217,0.75)", fontSize: 16, lineHeight: 1.7, marginBottom: 24 }}>
+                The first version of Plokitch is currently being shaped by feedback from our
+                community. Every survey response helps us prioritize the features that matter most
+                before launch.
+              </p>
+              <span
+                className="pk-tag"
+                style={{ fontSize: 14, padding: "8px 24px", cursor: "default" }}
+              >
+                <FontAwesomeIcon icon={faRocket} style={{ marginRight: 8 }} />
+                Coming Soon
+              </span>
+            </div>
           </Reveal>
         </div>
       </section>
