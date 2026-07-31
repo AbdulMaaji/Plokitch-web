@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faRocket, faBullhorn, faFlask, faComments, faGift, faUtensils, faKitchenSet, faBowlFood, faCheck, faChampagneGlasses } from "@fortawesome/free-solid-svg-icons";
+import { faRocket, faBullhorn, faFlask, faComments, faGift, faUtensils, faKitchenSet, faBowlFood, faChartLine, faCheck, faChampagneGlasses } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
@@ -209,103 +209,74 @@ export default function Download() {
             >
               Help Shape Plokitch
             </h1>
+            <h2
+              className="pk-page-hero-desc"
+              style={{ fontSize: "clamp(20px,3vw,28px)", fontWeight: 600, fontFamily: "var(--pk-font-headline)", color: "var(--pk-orange)", maxWidth: 700, margin: "0 auto 24px" }}
+            >
+              Build the Future of Food With Us
+            </h2>
             <p
               className="pk-page-hero-desc"
-              style={{ fontSize: 18, maxWidth: 700, margin: "0 auto 32px" }}
+              style={{ maxWidth: 680, margin: "0 auto 20px", fontSize: 17 }}
             >
-              We&apos;re building Plokitch alongside the people who will use it every day.
+              Plokitch is being built with the people who matter most&mdash;food businesses and the customers they serve.
             </p>
             <p
               className="pk-page-hero-desc"
-              style={{ maxWidth: 640, margin: "0 auto 40px" }}
+              style={{ maxWidth: 680, margin: "0 auto 20px", fontSize: 17 }}
             >
-              Whether you run a food business or regularly order food, your experiences will
-              help us build a platform that solves real problems&mdash;not assumptions.
+              Before we launch, we&apos;re listening, learning, and validating our ideas through customer research. Every response helps us make better decisions and build a platform that solves real problems for both vendors and consumers.
+            </p>
+            <p
+              className="pk-page-hero-desc"
+              style={{ maxWidth: 640, margin: "0 auto 40px", fontSize: 16 }}
+            >
+              Whether you run a food business or enjoy ordering food, your experience can help shape what Plokitch becomes.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* ── Intro ── */}
-      <section className="pk-section" aria-label="Our mission">
-        <div className="pk-page-wrap" style={{ textAlign: "center" }}>
+      {/* ── How It Works ── */}
+      <section className="pk-section" aria-label="How it works">
+        <div className="pk-page-wrap">
           <Reveal>
-            <p
-              className="pk-body"
-              style={{ maxWidth: 640, margin: "0 auto", fontSize: 16, lineHeight: 1.7 }}
-            >
-              Our mission is to make discovering, ordering from, and growing local food
-              businesses easier. Before launching, we&apos;re speaking directly with the people
-              who matter most&mdash;food businesses and food consumers. Every response helps us
-              make better product decisions and build something genuinely useful.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── Survey Note ── */}
-      <section className="pk-section" aria-label="How to complete the surveys">
-        <div className="pk-page-wrap" style={{ maxWidth: 720 }}>
-          <Reveal>
-            <div className="pk-form-panel" style={{ textAlign: "left" }}>
-              <h3 style={{ fontFamily: "var(--pk-font-headline)", fontSize: 22, margin: "0 0 16px", color: "var(--pk-dark)" }}>
-                How to Complete the Plokitch Surveys
-              </h3>
-
-              <div style={{ fontSize: 15, color: "rgba(0,0,0,0.65)", lineHeight: 1.7, display: "flex", flexDirection: "column", gap: 14, marginBottom: 24 }}>
-                <p style={{ margin: 0 }}>
-                  <strong>1.</strong> All surveys are right here on this page. Choose the survey that applies to you and scroll down to fill it directly:
-                </p>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  <a href="#vendor-survey-part-1" style={{ display: "flex", alignItems: "center", gap: 12, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px", textDecoration: "none", color: "var(--pk-dark)" }}>
-                    <span style={{ width: 28, textAlign: "center", color: "var(--pk-orange)" }}>
-                      <FontAwesomeIcon icon={faUtensils} />
-                    </span>
-                    <span>
-                      <strong>Vendor Survey – Part 1</strong>
-                      <br />
-                      <span style={{ fontSize: 13, color: "rgba(0,0,0,0.55)" }}>For food businesses: business journey, challenges, and motivation.</span>
-                    </span>
-                  </a>
-                  <a href="#vendor-survey-part-2" style={{ display: "flex", alignItems: "center", gap: 12, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px", textDecoration: "none", color: "var(--pk-dark)" }}>
-                    <span style={{ width: 28, textAlign: "center", color: "var(--pk-orange)" }}>
-                      <FontAwesomeIcon icon={faKitchenSet} />
-                    </span>
-                    <span>
-                      <strong>Vendor Survey – Part 2</strong>
-                      <br />
-                      <span style={{ fontSize: 13, color: "rgba(0,0,0,0.55)" }}>Follow-up for vendors: growth, customers, trust, and operations.</span>
-                    </span>
-                  </a>
-                  <a href="#consumer-survey" style={{ display: "flex", alignItems: "center", gap: 12, background: "rgba(255,155,4,0.1)", borderRadius: 12, padding: "12px 16px", textDecoration: "none", color: "var(--pk-dark)" }}>
-                    <span style={{ width: 28, textAlign: "center", color: "var(--pk-orange)" }}>
-                      <FontAwesomeIcon icon={faBowlFood} />
-                    </span>
-                    <span>
-                      <strong>Consumer Behaviour Survey</strong>
-                      <br />
-                      <span style={{ fontSize: 13, color: "rgba(0,0,0,0.55)" }}>For anyone who orders food: how you discover, trust, choose, and order.</span>
-                    </span>
-                  </a>
-                </div>
-                <p style={{ margin: 0 }}>
-                  <strong>2.</strong> Food business owners should complete <strong>Vendor Survey – Part 1</strong>, then <strong>Part 2</strong>. Food lovers can jump straight to the <strong>Consumer Behaviour Survey</strong>.
-                </p>
-                <p style={{ margin: 0 }}>
-                  <strong>3.</strong> Each form takes just 2–5 minutes. After you finish, come back and copy the website link to share with other food business owners and food lovers.
-                </p>
-              </div>
-
-              <p style={{ fontSize: 15, color: "rgba(0,0,0,0.6)", margin: "0 0 16px", lineHeight: 1.6 }}>
-                Join our WhatsApp community to stay connected and share feedback directly with the team.
+            <div className="pk-section-header">
+              <h2 className="pk-section-title">How It Works</h2>
+              <p className="pk-body" style={{ textAlign: "center", maxWidth: 640, margin: "0 auto", fontSize: 16 }}>
+                All three surveys are available on this page. Simply choose the one that matches you and complete it below.
               </p>
-              <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-primary" style={{ fontSize: 14, padding: "12px 28px" }}>
-                <FontAwesomeIcon icon={faWhatsapp} style={{ marginRight: 8 }} />
-                Join Plokitch Community on WhatsApp
-              </a>
-              <ShareNote />
             </div>
           </Reveal>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
+            <Reveal>
+              <a href="#vendor-survey-part-1" className="pk-card-feature" style={{ textDecoration: "none" }}>
+                <span style={{ width: 44, textAlign: "center", color: "var(--pk-orange)", fontSize: 24 }}>
+                  <FontAwesomeIcon icon={faKitchenSet} />
+                </span>
+                <h3>Vendor Survey – Part 1</h3>
+                <p>For home cooks, caterers, restaurants, bakeries, dessert businesses, and other food entrepreneurs. Share your business journey, challenges, and experiences.</p>
+              </a>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <a href="#vendor-survey-part-2" className="pk-card-feature" style={{ textDecoration: "none" }}>
+                <span style={{ width: 44, textAlign: "center", color: "var(--pk-orange)", fontSize: 24 }}>
+                  <FontAwesomeIcon icon={faChartLine} />
+                </span>
+                <h3>Vendor Survey – Part 2</h3>
+                <p>If you&apos;ve completed Part 1, continue with Part 2. This survey explores business growth, customer acquisition, trust, operations, and the tools that would help your business succeed.</p>
+              </a>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <a href="#consumer-survey" className="pk-card-feature" style={{ textDecoration: "none" }}>
+                <span style={{ width: 44, textAlign: "center", color: "var(--pk-orange)", fontSize: 24 }}>
+                  <FontAwesomeIcon icon={faBowlFood} />
+                </span>
+                <h3>Consumer Behaviour Survey</h3>
+                <p>For anyone who enjoys ordering food. Help us understand how people discover food businesses, what builds trust, and what makes ordering food a great experience.</p>
+              </a>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -339,6 +310,111 @@ export default function Download() {
           </div>
         </section>
       ))}
+
+      {/* ── Which Survey Should I Take ── */}
+      <section className="pk-section" style={{ background: "var(--pk-dark)" }} aria-label="Which survey should I take">
+        <div className="pk-page-wrap">
+          <Reveal>
+            <div className="pk-section-header">
+              <h2 className="pk-section-title" style={{ color: "var(--pk-cream)" }}>
+                Which Survey Should I Take?
+              </h2>
+            </div>
+          </Reveal>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 16, maxWidth: 860, margin: "0 auto" }}>
+            <Reveal>
+              <div className="pk-card-feature">
+                <h3>If you run a food business</h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "8px 0 4px" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "rgba(255,246,217,0.85)" }}>
+                    <FontAwesomeIcon icon={faCheck} style={{ color: "var(--pk-orange)" }} />
+                    Vendor Survey – Part 1
+                  </span>
+                  <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "rgba(255,246,217,0.85)" }}>
+                    <FontAwesomeIcon icon={faCheck} style={{ color: "var(--pk-orange)" }} />
+                    Vendor Survey – Part 2
+                  </span>
+                </div>
+                <p>Both surveys together give us a complete understanding of your business and help us build better tools for food entrepreneurs.</p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <div className="pk-card-feature">
+                <h3>If you order food</h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "8px 0 4px" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "rgba(255,246,217,0.85)" }}>
+                    <FontAwesomeIcon icon={faCheck} style={{ color: "var(--pk-orange)" }} />
+                    Consumer Behaviour Survey
+                  </span>
+                </div>
+                <p>Your feedback helps us improve how people discover, choose, and order from local food businesses.</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Before You Start ── */}
+      <section className="pk-section" aria-label="Before you start">
+        <div className="pk-page-wrap">
+          <Reveal>
+            <div className="pk-section-header">
+              <h2 className="pk-section-title">Before You Start</h2>
+            </div>
+            <div style={{ maxWidth: 640, margin: "0 auto", display: "flex", flexDirection: "column", gap: 14 }}>
+              {[
+                "Each survey takes approximately 2–5 minutes.",
+                "Answer as honestly as possible—there are no right or wrong answers.",
+                "Your responses are used only for research and product development.",
+                "Every response directly influences the future of Plokitch.",
+              ].map((item) => (
+                <div key={item} style={{ display: "flex", alignItems: "flex-start", gap: 12, fontSize: 16, lineHeight: 1.6 }}>
+                  <FontAwesomeIcon icon={faCheck} style={{ color: "var(--pk-orange)", marginTop: 5, flexShrink: 0 }} />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Stay Connected ── */}
+      <section className="pk-section" style={{ background: "var(--pk-dark)" }} aria-label="Stay connected">
+        <div className="pk-page-wrap" style={{ textAlign: "center" }}>
+          <Reveal>
+            <h2 className="pk-section-title" style={{ color: "var(--pk-cream)", marginBottom: 24 }}>
+              Stay Connected
+            </h2>
+            <p
+              className="pk-body"
+              style={{ color: "rgba(255,246,217,0.75)", maxWidth: 600, margin: "0 auto 32px", fontSize: 16, lineHeight: 1.7 }}
+            >
+              Join our WhatsApp community to receive product updates, launch announcements, behind-the-scenes progress, and opportunities to share feedback directly with the team.
+            </p>
+            <a href={COMMUNITY_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pk-btn-primary">
+              <FontAwesomeIcon icon={faWhatsapp} style={{ marginRight: 8 }} />
+              Join Plokitch Community on WhatsApp
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Share With Others ── */}
+      <section className="pk-section" aria-label="Share with others">
+        <div className="pk-page-wrap" style={{ maxWidth: 720 }}>
+          <Reveal>
+            <div className="pk-form-panel">
+              <h3 style={{ fontFamily: "var(--pk-font-headline)", fontSize: 22, margin: "0 0 12px", color: "var(--pk-dark)" }}>
+                Share With Others
+              </h3>
+              <p style={{ fontSize: 15, color: "rgba(0,0,0,0.6)", margin: "0 0 20px", lineHeight: 1.7 }}>
+                Know a food business owner or someone who regularly orders food? After completing your survey, help us reach more people by sharing this page with your friends, family, and network. The more perspectives we gather, the better we can build Plokitch for everyone.
+              </p>
+              <ShareNote />
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       {/* ── Early Access Waitlist ── */}
       <section className="pk-section" style={{ background: "var(--pk-dark)", paddingTop: 60 }} aria-label="Join the early access community">
