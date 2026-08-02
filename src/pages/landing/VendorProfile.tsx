@@ -1,10 +1,12 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, MapPin, Star } from "lucide-react";
+import { orderPrefill } from "@/lib/whatsapp";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import PageHero from "@/components/landing/PageHero";
 import { Reveal } from "@/components/landing/Reveal";
-import { ROUTES, VENDORS } from "@/components/landing/constants";
+import WhatsAppOrderButton from "@/components/landing/WhatsAppOrderButton";
+import { PLOKITCH_WHATSAPP, ROUTES, VENDORS } from "@/components/landing/constants";
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -51,6 +53,13 @@ export default function VendorProfile() {
   const restParagraphs = vendor.story.slice(leadCount);
   const heroDescription = `${vendor.cuisine} · ${vendor.rating.toFixed(1)} rating · ${vendor.ordersCompleted}+ orders completed`;
 
+  const ORDER_STEPS = [
+    { n: 1, title: "Message Plokitch", body: "Tap the button — your order message is already written to Plokitch's WhatsApp." },
+    { n: 2, title: "Plokitch confirms", body: "Plokitch confirms your order and coordinates with the kitchen." },
+    { n: 3, title: "Pay securely", body: "Pay securely through Plokitch." },
+    { n: 4, title: "Pickup or delivery", body: "Plokitch sends your order to the vendor, then collect or arrange delivery." },
+  ];
+
   return (
     <LandingShell title={vendor.name}>
       <PageHero
@@ -66,7 +75,7 @@ export default function VendorProfile() {
           style={{ color: "rgba(255,246,217,0.65)" }}
         >
           <ArrowLeft size={18} strokeWidth={2} />
-          Back to Vendors
+          Back to Kitchens
         </Link>
       </PageHero>
 
@@ -86,6 +95,7 @@ export default function VendorProfile() {
 
             <Reveal className="pk-blog-post-grid-lead" delay={0.05}>
               <div className="pk-blog-post-lead">
+                <h2 className="pk-section-title pk-vendor-section-title">Meet the Chef</h2>
                 {leadParagraphs.map((paragraph, i) => (
                   <p key={i} className="pk-body pk-blog-page-body pk-blog-post-lead-text">
                     {paragraph}
@@ -130,6 +140,21 @@ export default function VendorProfile() {
           </Reveal>
 
           <Reveal delay={0.1}>
+            <div className="pk-vendor-section">
+              <h2 className="pk-section-title pk-vendor-section-title">How Ordering Works</h2>
+              <ol className="pk-order-steps">
+                {ORDER_STEPS.map((step) => (
+                  <li key={step.n} className="pk-order-step">
+                    <span className="pk-order-step-num">{step.n}</span>
+                    <h3 className="pk-order-step-title">{step.title}</h3>
+                    <p className="pk-order-step-body">{step.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.12}>
             <div className="pk-vendor-section">
               <h2 className="pk-section-title pk-vendor-section-title">Cuisine Types</h2>
               <div className="pk-vendor-chips">
@@ -176,8 +201,18 @@ export default function VendorProfile() {
           </Reveal>
 
           <Reveal delay={0.16}>
-            <div className="pk-article-detail-cta text-center">
-              <Link to={ROUTES.join} className="pk-btn-secondary">
+            <div className="pk-article-detail-cta text-center" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+              <WhatsAppOrderButton
+                phone={PLOKITCH_WHATSAPP}
+                text={orderPrefill(vendor.name)}
+                size="lg"
+                label="Order on WhatsApp"
+                comingSoon
+              />
+              <Link
+                to={ROUTES.join}
+                style={{ color: "rgba(255,246,217,0.75)", textDecoration: "underline", fontFamily: "var(--pk-font-body)", fontSize: 14 }}
+              >
                 Join Plokitch as a Vendor
               </Link>
             </div>

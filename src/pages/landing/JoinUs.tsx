@@ -3,27 +3,20 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUtensils, faKitchenSet, faMotorcycle, faTruck } from "@fortawesome/free-solid-svg-icons";
+import { faUtensils, faKitchenSet } from "@fortawesome/free-solid-svg-icons";
+import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import PageHero from "@/components/landing/PageHero";
 import { Reveal } from "@/components/landing/Reveal";
-import { API_URL, DELIVERY_ZONES, CUISINE_TYPES, ROUTES } from "@/components/landing/constants";
+import { API_URL, COMMUNITY_WHATSAPP, CUISINE_TYPES } from "@/components/landing/constants";
 
-type JoinType = "vendor" | "home_chef" | "rider" | "fleet";
+type JoinType = "vendor" | "home_chef";
 
 const OPTIONS: { type: JoinType; icon: typeof faUtensils; title: string; desc: string }[] = [
   { type: "vendor", icon: faUtensils, title: "Vendor / Restaurant", desc: "Run a kitchen or restaurant and want more orders." },
   { type: "home_chef", icon: faKitchenSet, title: "Home Chef", desc: "Cook from home and ready to reach new customers." },
-  { type: "rider", icon: faMotorcycle, title: "Single Rider", desc: "Deliver orders around Gombe and earn per trip." },
-  { type: "fleet", icon: faTruck, title: "Delivery Company", desc: "Operate a fleet and onboard your own riders." },
 ];
-
-const ZONE_NAMES = DELIVERY_ZONES.map((z) => z.name);
-const VEHICLE_TYPES = ["Motorcycle", "Bicycle", "Car"];
-
-const zoneLabel = (zone: string) =>
-  zone === "North-Eastern University" ? "North-Eastern University Area" : zone;
 
 async function postApplication(path: string, body: Record<string, unknown>) {
   const res = await fetch(`${API_URL}${path}`, {
@@ -61,12 +54,19 @@ function SuccessBlock() {
       </div>
       <h3 className="pk-section-title mt-5" style={{ fontSize: "28px" }}>Application submitted!</h3>
       <p className="pk-body mt-2 max-w-md mx-auto">
-        Our team will review and reach out within 2–3 business days. Once approved, you&apos;ll receive an invite
-        email and can sign in through the Plokitch Android app.
+        Our team will review and reach out within 2–3 business days. Once approved, you&apos;ll receive a one-time
+        code by SMS or WhatsApp to verify your number, then your kitchen goes live and customer orders arrive
+        straight in your WhatsApp.
       </p>
-      <Link to={ROUTES.download} className="pk-btn-primary inline-flex mt-6">
-        Get the App
-      </Link>
+      <a
+        href={COMMUNITY_WHATSAPP}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pk-btn-primary inline-flex mt-6"
+      >
+        <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />
+        Join our WhatsApp Community
+      </a>
     </div>
   );
 }
@@ -113,7 +113,8 @@ function VendorForm({ isHomeChef }: { isHomeChef: boolean }) {
     contactName: "",
     contactEmail: "",
     contactPhone: "",
-    location: "",
+    whatsapp: "",
+    serviceArea: "",
     kitchenBio: "",
   });
   const [cuisineTypes, setCuisineTypes] = useState<string[]>([]);
@@ -129,7 +130,7 @@ function VendorForm({ isHomeChef }: { isHomeChef: boolean }) {
     e.preventDefault();
     setTouched(true);
     setError("");
-    if (!form.businessName.trim() || !form.contactName.trim() || !form.contactEmail.trim() || !form.contactPhone.trim() || !form.location.trim()) {
+    if (!form.businessName.trim() || !form.contactName.trim() || !form.contactEmail.trim() || !form.contactPhone.trim() || !form.whatsapp.trim() || !form.serviceArea.trim()) {
       return;
     }
     setLoading(true);
@@ -139,14 +140,15 @@ function VendorForm({ isHomeChef }: { isHomeChef: boolean }) {
         contactName: form.contactName,
         contactEmail: form.contactEmail,
         contactPhone: form.contactPhone,
-        location: form.location,
+        whatsapp: form.whatsapp,
+        serviceArea: form.serviceArea,
         cuisineTypes,
         kitchenBio: form.kitchenBio,
         isHomeChef,
       });
       setDone(true);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -173,11 +175,15 @@ function VendorForm({ isHomeChef }: { isHomeChef: boolean }) {
         <input className={fieldCls(miss("contactPhone"))} value={form.contactPhone} onChange={(e) => set("contactPhone", e.target.value)} placeholder="080..." />
       </div>
       <div>
-        <label className={labelCls}>Location (Gombe zone)</label>
-        <select className={fieldCls(miss("location"))} value={form.location} onChange={(e) => set("location", e.target.value)}>
-          <option value="">Select a zone…</option>
-          {ZONE_NAMES.map((z) => <option key={z} value={z}>{zoneLabel(z)}</option>)}
-        </select>
+        <label className={labelCls}>WhatsApp Number</label>
+        <input className={fieldCls(miss("whatsapp"))} value={form.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} placeholder="e.g. 080..." />
+        <p className="pk-body-muted mt-1.5" style={{ fontSize: "12px" }}>
+          This is where your customer orders will arrive.
+        </p>
+      </div>
+      <div>
+        <label className={labelCls}>Service Area</label>
+        <input className={fieldCls(miss("serviceArea"))} value={form.serviceArea} onChange={(e) => set("serviceArea", e.target.value)} placeholder="e.g. Gombe Central" />
       </div>
       <div className="sm:col-span-2">
         <label className={labelCls}>Cuisine Type</label>
@@ -193,171 +199,10 @@ function VendorForm({ isHomeChef }: { isHomeChef: boolean }) {
   );
 }
 
-function RiderForm() {
-  const [form, setForm] = useState({
-    contactName: "",
-    contactEmail: "",
-    contactPhone: "",
-    vehicleType: "",
-    vehiclePlate: "",
-    location: "",
-  });
-  const [touched, setTouched] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
-  const [error, setError] = useState("");
-
-  const set = (k: keyof typeof form, v: string) => setForm((p) => ({ ...p, [k]: v }));
-  const miss = (k: keyof typeof form) => touched && !form[k].trim();
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    setTouched(true);
-    setError("");
-    if (!form.contactName.trim() || !form.contactEmail.trim() || !form.contactPhone.trim() || !form.vehicleType.trim() || !form.location.trim()) {
-      return;
-    }
-    setLoading(true);
-    try {
-      await postApplication("/api/apply/rider", form);
-      setDone(true);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  if (done) return <SuccessBlock />;
-
-  return (
-    <form onSubmit={submit} className="grid sm:grid-cols-2 gap-4" noValidate>
-      <div>
-        <label className={labelCls}>Full Name</label>
-        <input className={fieldCls(miss("contactName"))} value={form.contactName} onChange={(e) => set("contactName", e.target.value)} placeholder="Full name" />
-      </div>
-      <div>
-        <label className={labelCls}>Email Address</label>
-        <input type="email" className={fieldCls(miss("contactEmail"))} value={form.contactEmail} onChange={(e) => set("contactEmail", e.target.value)} placeholder="you@example.com" />
-      </div>
-      <div>
-        <label className={labelCls}>Phone Number</label>
-        <input className={fieldCls(miss("contactPhone"))} value={form.contactPhone} onChange={(e) => set("contactPhone", e.target.value)} placeholder="080..." />
-      </div>
-      <div>
-        <label className={labelCls}>Vehicle Type</label>
-        <select className={fieldCls(miss("vehicleType"))} value={form.vehicleType} onChange={(e) => set("vehicleType", e.target.value)}>
-          <option value="">Select…</option>
-          {VEHICLE_TYPES.map((v) => <option key={v} value={v}>{v}</option>)}
-        </select>
-      </div>
-      <div>
-        <label className={labelCls}>Vehicle Plate Number</label>
-        <input className={fieldCls(false)} value={form.vehiclePlate} onChange={(e) => set("vehiclePlate", e.target.value)} placeholder="e.g. GMB-123-AB" />
-      </div>
-      <div>
-        <label className={labelCls}>Base Area (zone)</label>
-        <select className={fieldCls(miss("location"))} value={form.location} onChange={(e) => set("location", e.target.value)}>
-          <option value="">Select a zone…</option>
-          {ZONE_NAMES.map((z) => <option key={z} value={z}>{zoneLabel(z)}</option>)}
-        </select>
-      </div>
-      {error && <p className="sm:col-span-2 pk-body" style={{ color: "#c0392b", fontSize: "14px" }}>{error}</p>}
-      <div className="sm:col-span-2"><SubmitButton loading={loading} /></div>
-    </form>
-  );
-}
-
-function FleetForm() {
-  const [form, setForm] = useState({
-    companyName: "",
-    contactName: "",
-    contactEmail: "",
-    contactPhone: "",
-    rcNumber: "",
-    declaredFleetSize: "",
-  });
-  const [operatingZones, setOperatingZones] = useState<string[]>([]);
-  const [touched, setTouched] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
-  const [error, setError] = useState("");
-
-  const set = (k: keyof typeof form, v: string) => setForm((p) => ({ ...p, [k]: v }));
-  const miss = (k: keyof typeof form) => touched && !form[k].trim();
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    setTouched(true);
-    setError("");
-    if (!form.companyName.trim() || !form.contactName.trim() || !form.contactEmail.trim() || !form.contactPhone.trim()) {
-      return;
-    }
-    setLoading(true);
-    try {
-      const fleetSize = parseInt(form.declaredFleetSize, 10);
-      await postApplication("/api/apply/fleet", {
-        companyName: form.companyName,
-        contactName: form.contactName,
-        contactEmail: form.contactEmail,
-        contactPhone: form.contactPhone,
-        rcNumber: form.rcNumber || null,
-        declaredFleetSize: Number.isFinite(fleetSize) ? fleetSize : null,
-        operatingZones,
-      });
-      setDone(true);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  if (done) return <SuccessBlock />;
-
-  return (
-    <form onSubmit={submit} className="grid sm:grid-cols-2 gap-4" noValidate>
-      <div>
-        <label className={labelCls}>Company Name</label>
-        <input className={fieldCls(miss("companyName"))} value={form.companyName} onChange={(e) => set("companyName", e.target.value)} placeholder="Registered company name" />
-      </div>
-      <div>
-        <label className={labelCls}>Contact Person Name</label>
-        <input className={fieldCls(miss("contactName"))} value={form.contactName} onChange={(e) => set("contactName", e.target.value)} placeholder="Full name" />
-      </div>
-      <div>
-        <label className={labelCls}>Email Address</label>
-        <input type="email" className={fieldCls(miss("contactEmail"))} value={form.contactEmail} onChange={(e) => set("contactEmail", e.target.value)} placeholder="you@example.com" />
-      </div>
-      <div>
-        <label className={labelCls}>Phone Number</label>
-        <input className={fieldCls(miss("contactPhone"))} value={form.contactPhone} onChange={(e) => set("contactPhone", e.target.value)} placeholder="080..." />
-      </div>
-      <div>
-        <label className={labelCls}>RC Number</label>
-        <input className={fieldCls(false)} value={form.rcNumber} onChange={(e) => set("rcNumber", e.target.value)} placeholder="CAC registration number" />
-        <p className="pk-body-muted mt-1.5" style={{ fontSize: "12px" }}>
-          Required for formal partnership agreements.
-        </p>
-      </div>
-      <div>
-        <label className={labelCls}>Estimated Fleet Size</label>
-        <input type="number" min={0} className={fieldCls(false)} value={form.declaredFleetSize} onChange={(e) => set("declaredFleetSize", e.target.value)} placeholder="e.g. 8" />
-      </div>
-      <div className="sm:col-span-2">
-        <label className={labelCls}>Operating Zones</label>
-        <ChipMultiSelect options={ZONE_NAMES} selected={operatingZones} error={false} labelFor={zoneLabel} onToggle={(v) => setOperatingZones((p) => p.includes(v) ? p.filter((x) => x !== v) : [...p, v])} />
-      </div>
-      {error && <p className="sm:col-span-2 pk-body" style={{ color: "#c0392b", fontSize: "14px" }}>{error}</p>}
-      <div className="sm:col-span-2"><SubmitButton loading={loading} /></div>
-    </form>
-  );
-}
-
 const STEPS = [
   { n: 1, title: "We review your application", body: "Our team reviews every submission within 2–3 business days." },
-  { n: 2, title: "You receive an invite", body: "We email you a secure onboarding link to set up your account." },
-  { n: 3, title: "You go live on Plokitch", body: "Complete your profile and start receiving orders." },
+  { n: 2, title: "Verify your WhatsApp number", body: "We send a one-time code by SMS or WhatsApp (Termii OTP) to confirm your line." },
+  { n: 3, title: "Go live on Plokitch", body: "Your kitchen is listed and customer orders arrive straight in your WhatsApp." },
 ];
 
 export default function JoinUs() {
@@ -367,8 +212,6 @@ export default function JoinUs() {
     switch (selected) {
       case "vendor": return <VendorForm isHomeChef={false} />;
       case "home_chef": return <VendorForm isHomeChef />;
-      case "rider": return <RiderForm />;
-      case "fleet": return <FleetForm />;
       default: return null;
     }
   };
@@ -378,8 +221,8 @@ export default function JoinUs() {
   return (
     <LandingShell title="Join Us">
       <PageHero
-        title="Join the Plokitch Movement"
-        description="Home chefs, restaurants, riders, and fleets — apply here, then run your work in the Plokitch Android app."
+        title="Your Kitchen. Explored by Customers."
+        description="You bring the passion, we bring the customers. Home chefs and restaurants — apply to get listed on Plokitch and receive orders straight in your WhatsApp."
       />
 
       <section className="pk-page-inner">

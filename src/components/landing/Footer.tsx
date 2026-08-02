@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import NewsletterSection from "@/components/landing/NewsletterSection";
 import { FOOTER, SITE_TAGLINE } from "@/components/landing/plokitchHomeSpec";
+import { PLOKITCH_WHATSAPP } from "@/components/landing/constants";
+import { waLink, conciergePrefill } from "@/lib/whatsapp";
 
 export function Footer() {
   return (
@@ -60,6 +62,11 @@ export function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href={waLink(PLOKITCH_WHATSAPP, conciergePrefill())} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+            </li>
           </ul>
         </div>
       </div>

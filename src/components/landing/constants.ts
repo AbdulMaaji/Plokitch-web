@@ -149,10 +149,17 @@ export const ROUTES = {
   download: "/surveys",
 } as const;
 
+/** Plokitch WhatsApp/concierge line (E.164, no "+"). */
+export const PLOKITCH_WHATSAPP = "2349138652813";
+/** WhatsApp community group. */
+export const COMMUNITY_WHATSAPP = "https://chat.whatsapp.com/HQhPuZcwVss3cTJQ0O3wJR";
+/** Termii outbound sender number — pending, provided by Abdul. */
+export const TERMII_NUMBER: string | null = null;
+
 export const NAV_LINKS = [
   { label: "Home", to: ROUTES.home },
   { label: "Category", to: ROUTES.category },
-  { label: "Vendors", to: ROUTES.vendors },
+  { label: "Kitchens", to: ROUTES.vendors },
   { label: "Blog", to: ROUTES.blog },
   { label: "About", to: ROUTES.about },
   { label: "Contact", to: ROUTES.contact },
@@ -161,7 +168,7 @@ export const NAV_LINKS = [
 export const FOOTER_QUICK_LINKS = [
   { label: "Home", to: ROUTES.home },
   { label: "Category", to: ROUTES.category },
-  { label: "Vendors", to: ROUTES.vendors },
+  { label: "Kitchens", to: ROUTES.vendors },
   { label: "Blog", to: ROUTES.blog },
   { label: "About", to: ROUTES.about },
   { label: "Contact", to: ROUTES.contact },
@@ -248,6 +255,7 @@ export type VendorProfile = {
   location: string;
   priceRange: string;
   testimonials: VendorTestimonial[];
+  whatsapp: string;
 };
 
 export type BlogPost = {
@@ -283,6 +291,7 @@ export const VENDORS: VendorProfile[] = [
   {
     slug: "mama-halimas-kitchen",
     id: "v1",
+    whatsapp: PLOKITCH_WHATSAPP,
     name: "Mama Halima's Kitchen",
     cuisine: "Northern Nigerian",
     cuisineTypes: ["Nigerian", "Northern Specials"],
@@ -293,19 +302,20 @@ export const VENDORS: VendorProfile[] = [
     story: [
       "Mama Halima has been cooking for Gombe families for over fifteen years — first from her compound in Jekadafari, then for weddings, naming ceremonies, and office lunch runs across the city.",
       "Her kitchen is known for honest portions, slow-cooked stews, and tuwon shinkafa that holds together without turning to paste. Every tray is prepared the morning of delivery.",
-      "On Plokitch, Mama Halima was one of our first partner kitchens. She joined because she wanted customers outside her WhatsApp contacts to find her food without haggling over delivery.",
+      "On Plokitch, Mama Halima was one of our first partner kitchens. She joined because she wanted customers outside her WhatsApp contacts to find her food without haggling over delivery arrangements.",
     ],
     image: PLOKITCH_IMAGES.vendorKitchen1,
     location: "Jekadafari, Gombe",
     priceRange: PRICE_RANGE_PLACEHOLDER,
     testimonials: [
       { quote: "The tuwon shinkafa arrived still warm and soft — just like home. I ordered again the same week.", name: "Fatima A.", location: "Gombe Central", rating: 5 },
-      { quote: "Party jollof for twenty people, delivered on time. No wahala at all.", name: "Yusuf B.", location: "Tal'udu", rating: 5 },
+      { quote: "Party jollof for twenty people, ready when we picked it up. No wahala at all.", name: "Yusuf B.", location: "Tal'udu", rating: 5 },
     ],
   },
   {
     slug: "gombe-grill-house",
     id: "v2",
+    whatsapp: PLOKITCH_WHATSAPP,
     name: "Gombe Grill House",
     cuisine: "Grills & Suya",
     cuisineTypes: ["Grills", "Suya", "Barbecue"],
@@ -316,7 +326,7 @@ export const VENDORS: VendorProfile[] = [
     story: [
       "Hassan started grilling suya after Maghrib outside his shop in Gombe Central. Word spread fast — the spice blend, the charcoal heat, the pepper level you choose yourself.",
       "Gombe Grill House now runs a proper kitchen with fixed hours, but the suya still comes off the grill to order. No reheating, no shortcuts.",
-      "Match days and Friday nights are busy. Order early on those days and Hassan will have your platter ready when the rider arrives.",
+      "Match days and Friday nights are busy. Order early on those days and Hassan will have your platter ready when you arrive — or agree delivery timing in the chat.",
     ],
     image: PLOKITCH_IMAGES.vendorKitchen2,
     location: "Gombe Central",
@@ -329,6 +339,7 @@ export const VENDORS: VendorProfile[] = [
   {
     slug: "sweet-crumbs-patisserie",
     id: "v3",
+    whatsapp: PLOKITCH_WHATSAPP,
     name: "Sweet Crumbs Patisserie",
     cuisine: "Pastries & Cakes",
     cuisineTypes: ["Pastries", "Cakes", "Desserts"],
@@ -352,6 +363,7 @@ export const VENDORS: VendorProfile[] = [
   {
     slug: "rice-bowl-express",
     id: "v4",
+    whatsapp: PLOKITCH_WHATSAPP,
     name: "Rice Bowl Express",
     cuisine: "Rice Dishes",
     cuisineTypes: ["Rice Dishes", "Nigerian", "Combo Meals"],
@@ -375,6 +387,7 @@ export const VENDORS: VendorProfile[] = [
   {
     slug: "snack-street-gombe",
     id: "v5",
+    whatsapp: PLOKITCH_WHATSAPP,
     name: "Snack Street Gombe",
     cuisine: "Snacks & Small Chops",
     cuisineTypes: ["Snacks", "Small Chops", "Finger Food"],
@@ -385,7 +398,7 @@ export const VENDORS: VendorProfile[] = [
     story: [
       "Snack Street started as a weekend small-chops stand for events. Now they run a kitchen that supplies party trays, office snack boxes, and late-night munchies across Gombe.",
       "Everything is fried or baked fresh the day you order — no freezer stock sitting around from last week.",
-      "Perfect for birthdays, bridal showers, and those evenings when you want something crunchy delivered to your door.",
+      "Perfect for birthdays, bridal showers, and those evenings when you want something crunchy without leaving the house.",
     ],
     image: PLOKITCH_IMAGES.smallChops,
     location: "Jekadafari, Gombe",
@@ -398,6 +411,7 @@ export const VENDORS: VendorProfile[] = [
   {
     slug: "fresh-sip-co",
     id: "v6",
+    whatsapp: PLOKITCH_WHATSAPP,
     name: "Fresh Sip Co.",
     cuisine: "Drinks & Smoothies",
     cuisineTypes: ["Drinks", "Smoothies", "Fresh Juice"],
@@ -407,7 +421,7 @@ export const VENDORS: VendorProfile[] = [
     dishes: ["Fresh Mango Smoothie", "Watermelon Juice (1L)", "Mixed Fruit Punch", "Zobo & Chapman Combo"],
     story: [
       "Fresh Sip Co. blends fruit the same day — no syrup concentrates, no powdered mixes. Mango season means real mango. Off-season means they tell you what's available instead of faking it.",
-      "They pair well with food orders from other Plokitch kitchens. Add a litre of zobo to your jollof tray and the rider brings both.",
+      "They pair well with food orders from other Plokitch kitchens. Add a litre of zobo to your jollof tray and ask for both in one WhatsApp order.",
       "A small team, fast prep, and drinks that actually taste like the fruit on the label.",
     ],
     image: PLOKITCH_IMAGES.mangoSmoothie,
@@ -421,6 +435,7 @@ export const VENDORS: VendorProfile[] = [
   {
     slug: "halimas-hearth",
     id: "v7",
+    whatsapp: PLOKITCH_WHATSAPP,
     name: "Halima's Hearth",
     cuisine: "Home Chef",
     cuisineTypes: ["Nigerian", "Home-style", "Northern"],
@@ -444,6 +459,7 @@ export const VENDORS: VendorProfile[] = [
   {
     slug: "spice-route-kitchen",
     id: "v8",
+    whatsapp: PLOKITCH_WHATSAPP,
     name: "Spice Route Kitchen",
     cuisine: "Continental Fusion",
     cuisineTypes: ["Grills", "Continental", "Fusion"],
@@ -454,7 +470,7 @@ export const VENDORS: VendorProfile[] = [
     story: [
       "Spice Route sits between Nigerian comfort and continental plates — grilled steak with local pepper rub, shawarma with house sauce, pasta that doesn't arrive glued together.",
       "The kitchen targets professionals and students who want something different from jollof and suya without paying Abuja hotel prices.",
-      "Weekend brunch orders are popular. Steak and salad combos travel well when the rider picks up straight from the grill.",
+      "Weekend brunch orders are popular. Steak and salad combos are best fresh — order ahead so they come off the grill just before you arrive.",
     ],
     image: PLOKITCH_IMAGES.grilledSteak,
     location: "Gombe Central",
@@ -540,10 +556,10 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 export const TESTIMONIALS = [
-  { name: "Aisha M.", location: "Gombe Central", quote: "I finally found Mama Halima's tuwo on my phone. Ordered twice this week — food arrived hot and the rider knew exactly where to go.", rating: 5 },
-  { name: "Ibrahim S.", location: "Tal'udu", quote: "No surge pricing, no wahala. Fixed delivery fee made it easy to order suya for the whole family on match day.", rating: 5 },
+  { name: "Aisha M.", location: "Gombe Central", quote: "I finally found Mama Halima's tuwo on my phone. Ordered twice this week — food was hot and the vendor had it ready exactly on time.", rating: 5 },
+  { name: "Ibrahim S.", location: "Tal'udu", quote: "No wahala at all. Ordered suya for the whole family on match day in one WhatsApp chat.", rating: 5 },
   { name: "Fatima A.", location: "Jekadafari", quote: "As a home chef, Plokitch put my kitchen in front of customers I couldn't reach on WhatsApp alone. Three new regulars in week one.", rating: 5 },
-  { name: "Yusuf B.", location: "Gombe", quote: "Clean listings, real kitchens, real food. Tracking the rider from pickup to doorstep is exactly what we needed here.", rating: 5 },
+  { name: "Yusuf B.", location: "Gombe", quote: "Clean listings, real kitchens, real food. Ordering on WhatsApp and paying securely through Plokitch is exactly what we needed here.", rating: 5 },
 ] as const;
 
 // Gombe delivery zones — used by JoinUs forms.
@@ -567,7 +583,7 @@ export const CUISINE_TYPES = [
 export const CONTACT_SUBJECTS = [
   "General Inquiry",
   "Vendor Partnership",
-  "Rider / Delivery",
+  "WhatsApp Ordering",
   "Press & Media",
   "Support",
   "Other",

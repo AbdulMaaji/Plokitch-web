@@ -1,36 +1,13 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faRocket, faBullhorn, faFlask, faComments, faGift, faUtensils, faKitchenSet, faBowlFood, faChartLine, faCheck, faArrowDown } from "@fortawesome/free-solid-svg-icons";
+import { faRocket, faBullhorn, faFlask, faComments, faGift, faUtensils, faCheck, faArrowDown } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import { Reveal } from "@/components/landing/Reveal";
-
-const TALLY_FORMS = [
-  {
-    id: "vendor-survey-part-1",
-    title: "Vendor Survey – Part 1",
-    desc: "Understand the journey of home cooks, caterers, restaurants, bakeries, dessert businesses, and food entrepreneurs. Topics include business journey, challenges, recognition, motivation, and growth aspirations.",
-    src: "https://tally.so/embed/xXEv1J?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
-    height: 4512,
-  },
-  {
-    id: "vendor-survey-part-2",
-    title: "Vendor Survey – Part 2",
-    desc: "A follow-up survey exploring how food businesses attract customers, build trust, operate, and grow. This survey is intended for vendors who have completed Part 1 or want to contribute deeper business insights.",
-    src: "https://tally.so/embed/obYQNX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
-    height: 4788,
-  },
-  {
-    id: "consumer-survey",
-    title: "Consumer Behaviour Survey",
-    desc: "Help us understand how people discover, trust, choose, and order food from local food businesses. Whether you frequently order food or only occasionally, your experiences are valuable.",
-    src: "https://tally.so/embed/0Qzyr9?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
-    height: 5913,
-  },
-] as const;
-
-const COMMUNITY_WHATSAPP = "https://chat.whatsapp.com/HQhPuZcwVss3cTJQ0O3wJR";
+import { COMMUNITY_WHATSAPP } from "@/components/landing/constants";
+import { SURVEYS } from "@/components/landing/surveysSpec";
 
 const BENEFITS = [
   { icon: faRocket, title: "Early Access", desc: "Be among the first people invited to use Plokitch before public launch." },
@@ -113,65 +90,6 @@ function ShareNote() {
 }
 
 export default function Download() {
-  const [vendor1Done, setVendor1Done] = useState(false);
-  const [vendor2Done, setVendor2Done] = useState(false);
-  const [consumerDone, setConsumerDone] = useState(false);
-  const handledRef = useRef<Set<string>>(new Set());
-
-  function scrollToId(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  useEffect(() => {
-    const w = "https://tally.so/widgets/embed.js";
-    const v = () => {
-      if (typeof Tally !== "undefined") {
-        Tally.loadEmbeds();
-      } else {
-        document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((e) => {
-          (e as HTMLIFrameElement).src = (e as HTMLIFrameElement).dataset.tallySrc || "";
-        });
-      }
-    };
-    if (typeof Tally !== "undefined") {
-      v();
-    } else if (!document.querySelector(`script[src="${w}"]`)) {
-      const s = document.createElement("script");
-      s.src = w;
-      s.onload = v;
-      s.onerror = v;
-      document.body.appendChild(s);
-    }
-  }, []);
-
-  useEffect(() => {
-    const handler = (event: MessageEvent) => {
-      const raw = event.data;
-      if (typeof raw !== "string" || !raw.includes("Tally.FormSubmitted")) return;
-      let payload: { formId?: string };
-      try {
-        payload = JSON.parse(raw).payload;
-      } catch {
-        return;
-      }
-      const formId = payload?.formId;
-      if (!formId || handledRef.current.has(formId)) return;
-      handledRef.current.add(formId);
-      if (formId === "xXEv1J") {
-        setVendor1Done(true);
-        scrollToId("vendor-survey-part-2");
-      } else if (formId === "obYQNX") {
-        setVendor2Done(true);
-        scrollToId("share-with-others");
-      } else if (formId === "0Qzyr9") {
-        setConsumerDone(true);
-        scrollToId("share-with-others");
-      }
-    };
-    window.addEventListener("message", handler);
-    return () => window.removeEventListener("message", handler);
-  }, []);
-
   return (
     <LandingShell title="Help Shape Plokitch">
       {/* ── Hero ── */}
@@ -255,49 +173,6 @@ export default function Download() {
         </div>
       </section>
 
-      {/* ── How It Works ── */}
-      <section className="pk-section" aria-label="How it works">
-        <div className="pk-page-wrap">
-          <Reveal>
-            <div className="pk-section-header">
-              <h2 className="pk-section-title">How It Works</h2>
-              <p className="pk-body" style={{ textAlign: "center", maxWidth: 640, margin: "0 auto", fontSize: 16 }}>
-                All three surveys are available on this page. Simply choose the one that matches you and complete it below.
-              </p>
-            </div>
-          </Reveal>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
-            <Reveal>
-              <a href="#vendor-survey-part-1" className="pk-card-feature" style={{ textDecoration: "none" }}>
-                <span style={{ width: 44, textAlign: "center", color: "var(--pk-orange)", fontSize: 24 }}>
-                  <FontAwesomeIcon icon={faKitchenSet} />
-                </span>
-                <h3>Vendor Survey – Part 1</h3>
-                <p>For home cooks, caterers, restaurants, bakeries, dessert businesses, and other food entrepreneurs. Share your business journey, challenges, and experiences.</p>
-              </a>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <a href="#vendor-survey-part-2" className="pk-card-feature" style={{ textDecoration: "none" }}>
-                <span style={{ width: 44, textAlign: "center", color: "var(--pk-orange)", fontSize: 24 }}>
-                  <FontAwesomeIcon icon={faChartLine} />
-                </span>
-                <h3>Vendor Survey – Part 2</h3>
-                <p>If you&apos;ve completed Part 1, continue with Part 2. This survey explores business growth, customer acquisition, trust, operations, and the tools that would help your business succeed.</p>
-              </a>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <a href="#consumer-survey" className="pk-card-feature" style={{ textDecoration: "none" }}>
-                <span style={{ width: 44, textAlign: "center", color: "var(--pk-orange)", fontSize: 24 }}>
-                  <FontAwesomeIcon icon={faBowlFood} />
-                </span>
-                <h3>Consumer Behaviour Survey</h3>
-                <p>For anyone who enjoys ordering food. Help us understand how people discover food businesses, what builds trust, and what makes ordering food a great experience.</p>
-              </a>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       {/* ── Before You Start ── */}
       <section className="pk-section" aria-label="Before you start">
         <div className="pk-page-wrap">
@@ -322,58 +197,43 @@ export default function Download() {
         </div>
       </section>
 
-      {/* ── Embedded Tally Forms ── */}
-      {TALLY_FORMS.map((form) => (
-        <section key={form.title} id={form.id} className="pk-section" aria-label={form.title}>
-          <div className="pk-page-wrap">
-            {form.id === "vendor-survey-part-2" && vendor1Done && (
-              <Reveal>
-                <div style={{ background: "rgba(255,255,255,0.9)", border: "1px solid var(--pk-orange)", borderRadius: 14, padding: "18px 20px", marginBottom: 32, textAlign: "center" }}>
-                  <p style={{ margin: 0, fontSize: 16, fontWeight: 600, color: "var(--pk-dark)", fontFamily: "var(--pk-font-headline)" }}>
-                    Thank you for completing Part 1!
-                  </p>
-                  <p style={{ margin: "6px 0 0", fontSize: 14, color: "rgba(0,0,0,0.6)" }}>
-                    Please continue with Part 2 below to finish your vendor survey.
-                  </p>
+      {/* ── Choose a Survey ── */}
+      <section className="pk-section" aria-label="Choose a survey">
+        <div className="pk-page-wrap">
+          <Reveal>
+            <div className="pk-section-header">
+              <h2 className="pk-section-title">Choose a Survey</h2>
+              <p className="pk-body" style={{ textAlign: "center", maxWidth: 640, margin: "0 auto", fontSize: 16 }}>
+                Each survey opens on its own page, so you can take it without losing your place here. Pick the one that matches you and tap to begin.
+              </p>
+            </div>
+          </Reveal>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
+            {SURVEYS.map((survey, i) => (
+              <Reveal key={survey.id} delay={i * 0.05}>
+                <div className="pk-card-feature">
+                  <span style={{ width: 44, textAlign: "center", color: "var(--pk-orange)", fontSize: 24 }}>
+                    <FontAwesomeIcon icon={survey.icon} />
+                  </span>
+                  <h3>{survey.title}</h3>
+                  <p>{survey.description}</p>
+                  {survey.next && (
+                    <p style={{ fontSize: 13, color: "rgba(255,246,217,0.6)" }}>
+                      After submitting this survey, you&apos;ll be taken straight to Part 2.
+                    </p>
+                  )}
+                  <Link to={survey.to} className="pk-btn-primary" style={{ marginTop: "auto", alignSelf: "center" }}>
+                    Take the Survey
+                  </Link>
                 </div>
               </Reveal>
-            )}
-            {form.id === "vendor-survey-part-1" && (
-              <Reveal>
-                <p style={{ margin: "0 0 32px", fontSize: 14, textAlign: "center", color: "rgba(0,0,0,0.55)" }}>
-                  Vendors: after submitting Part 1, you&apos;ll be taken straight to Part 2.
-                </p>
-              </Reveal>
-            )}
-            <Reveal>
-              <div className="pk-section-header">
-                <h2 className="pk-section-title">
-                  <a href={`#${form.id}`} style={{ color: "inherit", textDecoration: "none" }}>{form.title}</a>
-                </h2>
-                <p className="pk-body" style={{ fontSize: 15, maxWidth: 640, margin: "0 auto" }}>
-                  {form.desc}
-                </p>
-              </div>
-            </Reveal>
-            <Reveal>
-              <iframe
-                data-tally-src={form.src}
-                loading="lazy"
-                width="100%"
-                height={form.height}
-                frameBorder="0"
-                marginHeight={0}
-                marginWidth={0}
-                title={form.title}
-                style={{ borderRadius: 16 }}
-              />
-            </Reveal>
+            ))}
           </div>
-        </section>
-      ))}
+        </div>
+      </section>
 
       {/* ── Share With Others ── */}
-      <section id="share-with-others" className="pk-section" aria-label="Share with others">
+      <section className="pk-section" aria-label="Share with others">
         <div className="pk-page-wrap">
           <Reveal>
             <div className="pk-section-header">
@@ -382,13 +242,6 @@ export default function Download() {
                 Know a food business owner or someone who regularly orders food? After completing your survey, help us reach more people by sharing this page with your friends, family, and network. The more perspectives we gather, the better we can build Plokitch for everyone.
               </p>
             </div>
-            {(vendor2Done || consumerDone) && (
-              <div style={{ maxWidth: 640, margin: "0 auto 32px" }}>
-                <p style={{ background: "rgba(255,139,61,0.12)", border: "1px solid var(--pk-orange)", color: "var(--pk-dark)", borderRadius: 12, padding: "12px 16px", fontSize: 15, fontWeight: 600, margin: 0, textAlign: "center" }}>
-                  Thank you! Your survey response has been received.
-                </p>
-              </div>
-            )}
             <div className="pk-form-panel" style={{ maxWidth: 640, margin: "0 auto" }}>
               <ShareNote />
               <div style={{ textAlign: "center", marginTop: 28 }}>

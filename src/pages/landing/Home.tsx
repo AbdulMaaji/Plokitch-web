@@ -1,11 +1,11 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { Link } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import ProductCard from "@/components/landing/ProductCard";
 import { useLandingBody } from "@/components/landing/useLandingBody";
-import { API_URL, VENDORS } from "@/components/landing/constants";
+import { VENDORS } from "@/components/landing/constants";
 import VendorCard from "@/components/landing/VendorCard";
 import HeroCoverflow from "@/components/landing/HeroCoverflow";
 import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
@@ -19,6 +19,7 @@ import {
   GALLERY_IMAGES,
   ORDER_SECTION,
   BLOG_SECTION,
+  HOW_SECTION,
 } from "@/components/landing/plokitchHomeSpec";
 
 function WaveTop() {
@@ -92,42 +93,8 @@ function CategoryCarousel() {
   );
 }
 
-type OrderStatus = "idle" | "submitting" | "success" | "error";
-
 export default function Home() {
   useLandingBody();
-
-  const [orderForm, setOrderForm] = useState({ name: "", phone: "", email: "", message: "" });
-  const [orderStatus, setOrderStatus] = useState<OrderStatus>("idle");
-  const [orderError, setOrderError] = useState("");
-
-  async function handleOrderSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!orderForm.name.trim() || !orderForm.email.trim()) return;
-
-    setOrderStatus("submitting");
-    setOrderError("");
-    try {
-      const res = await fetch(`${API_URL}/api/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: orderForm.name,
-          email: orderForm.email,
-          subject: "Order Request",
-          message: `Phone: ${orderForm.phone || "N/A"}\n\n${orderForm.message}`,
-        }),
-      });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Something went wrong. Please try again.");
-      }
-      setOrderStatus("success");
-    } catch (err: unknown) {
-      setOrderError(err instanceof Error ? err.message : "Something went wrong.");
-      setOrderStatus("error");
-    }
-  }
 
   return (
     <LandingShell>
@@ -154,9 +121,35 @@ export default function Home() {
           >
             {HERO.title}
           </TextEffect>
-          <Link to={HERO.ctaHref} className="pk-hero-cta">
-            {HERO.cta}
-          </Link>
+          <p className="pk-hero-subline">{HERO.subline}</p>
+          <div className="pk-hero-cta-row">
+            <Link to={HERO.primaryCtaHref} className="pk-hero-cta">
+              {HERO.primaryCta}
+            </Link>
+            <Link to={HERO.secondaryCtaHref} className="pk-hero-cta pk-hero-cta-secondary">
+              {HERO.secondaryCta}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION — HOW IT WORKS */}
+      <section className="pk-section" aria-label="How Plokitch Works">
+        <div className="pk-section-header">
+          <SectionTag label={HOW_SECTION.badge} rotation={HOW_SECTION.badgeRotation} />
+          <h2 className="pk-section-title">{HOW_SECTION.title}</h2>
+        </div>
+
+        <div className="pk-page-wrap-full pk-page-stack">
+          <ol className="pk-order-steps">
+            {HOW_SECTION.steps.map((step) => (
+              <li key={step.n} className="pk-order-step">
+                <span className="pk-order-step-num">{step.n}</span>
+                <h3 className="pk-order-step-title">{step.title}</h3>
+                <p className="pk-order-step-body">{step.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -207,7 +200,7 @@ export default function Home() {
         </div>
 
         <p className="pk-vendors-all">
-          <Link to="/vendors">All Vendors &gt;</Link>
+          <Link to="/vendors">All Kitchens &gt;</Link>
         </p>
       </section>
 
@@ -234,53 +227,28 @@ export default function Home() {
         </div>
 
         <div className="pk-order-grid">
-          {orderStatus === "success" ? (
-            <div className="pk-order-form-card">
-              <p className="pk-form-success">Order request received. We&apos;ll be in touch shortly.</p>
-            </div>
-          ) : (
-            <form className="pk-order-form-card" onSubmit={handleOrderSubmit}>
-              <h3 className="pk-order-form-title">{ORDER_SECTION.formTitle}</h3>
-              <input
-                type="text"
-                required
-                placeholder={ORDER_SECTION.fields.name}
-                className="pk-field"
-                value={orderForm.name}
-                onChange={(e) => setOrderForm((f) => ({ ...f, name: e.target.value }))}
-              />
-              <input
-                type="tel"
-                placeholder={ORDER_SECTION.fields.phone}
-                className="pk-field"
-                value={orderForm.phone}
-                onChange={(e) => setOrderForm((f) => ({ ...f, phone: e.target.value }))}
-              />
-              <input
-                type="email"
-                required
-                placeholder={ORDER_SECTION.fields.email}
-                className="pk-field"
-                value={orderForm.email}
-                onChange={(e) => setOrderForm((f) => ({ ...f, email: e.target.value }))}
-              />
-              <textarea
-                placeholder={ORDER_SECTION.fields.message}
-                className="pk-field"
-                rows={4}
-                value={orderForm.message}
-                onChange={(e) => setOrderForm((f) => ({ ...f, message: e.target.value }))}
-              />
-              {orderStatus === "error" && (
-                <p className="pk-footer-text" style={{ color: "#ff9b04" }}>
-                  {orderError}
-                </p>
-              )}
-              <button type="submit" className="pk-order-submit" disabled={orderStatus === "submitting"}>
-                {orderStatus === "submitting" ? "Sending…" : ORDER_SECTION.submitLabel}
-              </button>
-            </form>
-          )}
+          <div className="pk-order-form-card">
+            <h3 className="pk-order-form-title">{ORDER_SECTION.formTitle}</h3>
+            <p className="pk-order-info-lines" style={{ margin: "0 0 12px", fontWeight: 600 }}>
+              {ORDER_SECTION.formNote}
+            </p>
+            <p className="pk-order-info-lines">
+              {ORDER_SECTION.formSteps.map((step) => (
+                <span key={step}>
+                  {step}
+                  <br />
+                </span>
+              ))}
+            </p>
+            <button
+              type="button"
+              disabled
+              className="pk-order-submit"
+              style={{ opacity: 0.6, cursor: "not-allowed" }}
+            >
+              {ORDER_SECTION.submitLabel}
+            </button>
+          </div>
 
           <div className="pk-order-info-card">
             <img src={ORDER_SECTION.infoImage} alt="" className="pk-order-info-photo" loading="lazy" />

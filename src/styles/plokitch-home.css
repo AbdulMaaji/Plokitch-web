@@ -559,6 +559,34 @@ html.plokitch-landing-active body {
   filter: brightness(0.92);
 }
 
+.pk-hero-subline {
+  font-family: var(--pk-font-body);
+  font-size: clamp(16px, 2.2vw, 22px);
+  color: rgba(255, 246, 217, 0.85);
+  line-height: 1.5;
+  max-width: 560px;
+  margin: -24px 0 36px;
+}
+
+.pk-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.pk-hero-cta-secondary {
+  background: transparent;
+  color: var(--pk-cream);
+  border: 1.5px solid var(--pk-cream);
+}
+
+.pk-hero-cta-secondary:hover {
+  background: rgba(255, 246, 217, 0.12);
+  filter: none;
+}
+
 /* ── SECTION SHARED ── */
 .pk-section {
   background: var(--pk-cream);
@@ -2275,9 +2303,17 @@ a.pk-dark-listing-card:hover,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 20px;
   padding-top: 0;
+}
+
+.pk-vendor-listing-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .pk-dark-listing-card-cta {
@@ -2732,6 +2768,57 @@ a.pk-dark-listing-card-cta:hover,
   color: var(--pk-cream);
   margin: 0 0 14px;
   line-height: 1.2;
+}
+
+/* ── ORDER STEPS (WhatsApp-first explainer) ── */
+.pk-order-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.pk-order-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #443935;
+  border: 1px solid rgba(255, 246, 217, 0.1);
+  border-radius: 16px;
+  padding: 18px 20px;
+  height: 100%;
+}
+
+.pk-order-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--pk-orange);
+  color: var(--pk-dark);
+  font-family: var(--pk-font-headline);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.pk-order-step-title {
+  font-family: var(--pk-font-headline);
+  font-size: 15px;
+  color: var(--pk-cream);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.pk-order-step-body {
+  font-family: var(--pk-font-body);
+  font-size: 13px;
+  color: rgba(255, 246, 217, 0.7);
+  margin: 0;
+  line-height: 1.5;
 }
 
 .pk-vendor-chips {

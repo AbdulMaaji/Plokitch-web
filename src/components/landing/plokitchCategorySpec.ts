@@ -65,7 +65,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     rating: "4.9",
     reviewCount: 186,
     description:
-      "Seasoned rice with grilled chicken and a fresh salad side — packed in meal boxes and ready for delivery across Gombe.",
+      "Seasoned rice with grilled chicken and a fresh salad side — packed in meal boxes, ready for pickup or delivery arranged with your vendor.",
     ingredients: ["Rice", "Grilled chicken", "Salad", "Sauce", "Seasoning"],
   },
   {
