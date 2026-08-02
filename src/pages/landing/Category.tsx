@@ -44,6 +44,9 @@ export default function Category() {
       <section className="pk-section pk-category-listing" aria-label="Category">
         <div className="pk-section-header">
           <h1 className="pk-section-title">{CATEGORY_PAGE.title}</h1>
+          <p className="pk-body-muted" style={{ fontSize: 15 }}>
+            Explore Gombe&apos;s dishes — tap any dish to order seamlessly on WhatsApp.
+          </p>
         </div>
 
         <div className="pk-shop-filters" role="tablist" aria-label="Filter by category">

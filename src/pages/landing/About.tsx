@@ -3,6 +3,8 @@ import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import PageHero from "@/components/landing/PageHero";
 import { Reveal } from "@/components/landing/Reveal";
+import WhatsAppOrderButton from "@/components/landing/WhatsAppOrderButton";
+import { PLOKITCH_WHATSAPP } from "@/components/landing/constants";
 import {
   SOCIAL_ICONS,
   SOCIAL_LABELS,
@@ -13,7 +15,7 @@ const VALUES = [
   {
     icon: Users,
     title: "Community First",
-    body: "Every kitchen matters and every rider counts. We grow by lifting the people who cook, ride, and order with us.",
+    body: "Every kitchen matters and every customer counts. We grow by lifting the people who cook, order, and serve with us.",
   },
   {
     icon: ShieldCheck,
@@ -89,7 +91,7 @@ const TEAM: TeamMember[] = [
 const STATS = [
   { value: "1 City", label: "Gombe State" },
   { value: "Launching 2026", label: "Our first season" },
-  { value: "One App", label: "Customers · Vendors · Riders" },
+  { value: "One Platform", label: "Customers · Vendors · WhatsApp" },
 ];
 
 export default function About() {
@@ -97,7 +99,7 @@ export default function About() {
     <LandingShell title="About">
       <PageHero
         title="We're Building the Food Future of Northern Nigeria"
-        description="Plokitch started in Gombe with a simple frustration: some of the best food in town comes from home kitchens nobody can find. We set out to connect those home chefs and local restaurants to hungry customers — and to remove the barriers that keep small food entrepreneurs from reaching the people who'd happily pay for their cooking."
+        description="Plokitch started in Gombe with a simple frustration: some of the best food in town comes from home kitchens nobody can find. We set out to connect those home chefs and local restaurants to hungry customers — and to remove the barriers that keep small food entrepreneurs from reaching the people who'd happily pay for their cooking. Today, you discover those kitchens right here on Plokitch and order directly on WhatsApp — no app to install."
       />
 
       <section className="pk-page-inner">
@@ -176,6 +178,25 @@ export default function About() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="pk-page-inner">
+        <div className="pk-page-wrap-full pk-page-stack">
+          <Reveal>
+            <h2 className="pk-section-title text-center">Ready to eat?</h2>
+            <p className="pk-body text-center mt-3 mx-auto" style={{ maxWidth: 560 }}>
+              Discover Gombe&apos;s kitchens and order straight on WhatsApp — no app to install.
+            </p>
+            <div className="flex justify-center mt-7">
+              <WhatsAppOrderButton
+                phone={PLOKITCH_WHATSAPP}
+                label="Order on WhatsApp"
+                size="lg"
+                comingSoon
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 

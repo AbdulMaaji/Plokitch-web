@@ -3,8 +3,9 @@ import { Star } from "lucide-react";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import { getProductCardTheme } from "@/components/landing/ProductCard";
+import WhatsAppOrderButton from "@/components/landing/WhatsAppOrderButton";
 import { useLandingBody } from "@/components/landing/useLandingBody";
-import { ROUTES } from "@/lib/routes";
+import { PLOKITCH_WHATSAPP } from "@/components/landing/constants";
 import { SHOP_PRODUCTS, getProductById } from "@/components/landing/plokitchCategorySpec";
 
 export default function CategoryProduct() {
@@ -70,9 +71,19 @@ export default function CategoryProduct() {
 
               <p className="pk-product-detail-price">{product.price}</p>
 
-              <Link to={ROUTES.download} className="pk-product-cta pk-product-detail-order">
-                Order in App
-              </Link>
+              <div className="flex flex-col gap-2">
+                <WhatsAppOrderButton
+                  phone={PLOKITCH_WHATSAPP}
+                  text={`Hello Plokitch! I'd like to order: ${product.name}. Can you help me find a kitchen?`}
+                  label="Order on WhatsApp"
+                  size="lg"
+                  className="pk-product-detail-order"
+                  comingSoon
+                />
+                <p className="pk-body-muted" style={{ fontSize: "13px" }}>
+                  Order via Plokitch WhatsApp — no app to install.
+                </p>
+              </div>
             </div>
           </div>
         </div>

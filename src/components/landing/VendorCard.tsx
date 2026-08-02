@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Check, Package, Star } from "lucide-react";
-import { ROUTES, type VendorProfile } from "./constants";
+import { orderPrefill } from "@/lib/whatsapp";
+import WhatsAppOrderButton from "./WhatsAppOrderButton";
+import { PLOKITCH_WHATSAPP, ROUTES, type VendorProfile } from "./constants";
 
 type VendorCardProps = {
   vendor: VendorProfile;
@@ -56,9 +58,18 @@ export default function VendorCard({ vendor }: VendorCardProps) {
             <span>{vendor.rating.toFixed(1)}</span>
           </span>
         </div>
-        <Link to={profileUrl} className="pk-dark-listing-card-cta">
-          View profile +
-        </Link>
+        <div className="pk-vendor-listing-card-actions">
+          <WhatsAppOrderButton
+            phone={PLOKITCH_WHATSAPP}
+            text={orderPrefill(vendor.name)}
+            size="sm"
+            label="Order on WhatsApp"
+            comingSoon
+          />
+          <Link to={profileUrl} className="pk-dark-listing-card-cta">
+            Explore kitchen +
+          </Link>
+        </div>
       </div>
     </article>
   );

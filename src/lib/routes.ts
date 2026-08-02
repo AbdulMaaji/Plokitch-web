@@ -3,6 +3,9 @@
 export const ROUTES = {
   home: "/",
   download: "/surveys",
+  surveyVendor1: "/surveys/vendor-part-1",
+  surveyVendor2: "/surveys/vendor-part-2",
+  surveyConsumer: "/surveys/consumer",
   join: "/join",
   contact: "/contact",
   about: "/about",

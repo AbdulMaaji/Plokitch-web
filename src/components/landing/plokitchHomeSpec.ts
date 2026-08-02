@@ -16,21 +16,23 @@ export const NAV_LINKS = [
   { label: "Category", to: "/category" },
   { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
-  { label: "Vendors", to: "/vendors" },
+  { label: "Kitchens", to: "/vendors" },
   { label: "About", to: "/about" },
 ] as const;
 
 export const SITE_TAGLINE = "Where Flavour Finds You" as const;
 
 /** Shown until real menu / delivery prices are published */
-export const PRICE_PLACEHOLDER = "Prices coming soon in app" as const;
-export const PRICE_RANGE_PLACEHOLDER = "Prices coming soon in app" as const;
-export const DELIVERY_FEE_PLACEHOLDER = "Prices coming soon in app" as const;
+export const PRICE_PLACEHOLDER = "Prices coming soon" as const;
+export const PRICE_RANGE_PLACEHOLDER = "Prices coming soon" as const;
 
 export const HERO = {
   title: "Where Flavour Finds You",
-  cta: "Take a Quick Survey",
-  ctaHref: "/surveys",
+  subline: "Explore hidden kitchens in Gombe and order seamlessly on WhatsApp.",
+  primaryCta: "Start Exploring",
+  primaryCtaHref: "/vendors",
+  secondaryCta: "Take a Quick Survey",
+  secondaryCtaHref: "/surveys",
   // Coverflow center = index 3. Face: new rice meal; sides: puff-puff + grilled wraps.
   images: [
     PLOKITCH_IMAGES.cupcakes,
@@ -88,14 +90,14 @@ export const TESTIMONIAL_SECTION = {
   items: [
     {
       quote:
-        "The food arrived hot and fresh — I could not believe how fast it got to my door in Gombe!",
+        "I found Mama Halima's tuwo on Plokitch and ordered it on WhatsApp the same day. It was ready exactly when I arrived!",
       name: "Aisha M.",
       role: "Student, GSTu",
       image: PLOKITCH_IMAGES.portraitAisha,
     },
     {
       quote:
-        "Plokitch is the reason I order in now instead of cooking when I am too tired after work.",
+        "Plokitch is the reason I order in now instead of cooking when I am too tired after work. One message to the vendor and it's sorted.",
       name: "Ibrahim S.",
       role: "Civil Servant",
       image: PLOKITCH_IMAGES.portraitIbrahim,
@@ -194,26 +196,39 @@ export const GALLERY_IMAGES = [
   },
 ] as const;
 
+export const HOW_SECTION = {
+  badge: "HOW IT WORKS",
+  badgeRotation: -4,
+  title: "How Plokitch Works",
+  steps: [
+    { n: 1, title: "Discover", body: "Explore local kitchens in Gombe and find what you're craving." },
+    { n: 2, title: "Message Plokitch on WhatsApp", body: "Tap the button — your order message is pre-filled to Plokitch's WhatsApp." },
+    { n: 3, title: "Confirm & pay", body: "Plokitch confirms your order and you pay securely." },
+    { n: 4, title: "Kitchen prepares", body: "Plokitch sends your order to the vendor for preparation, then pickup or delivery." },
+  ],
+} as const;
+
 export const ORDER_SECTION = {
   badge: "ORDER",
   badgeRotation: -4,
   title: "Ready to Order?",
-  formTitle: "Send a Request",
-  submitLabel: "Submit",
-  fields: {
-    name: "Your Name",
-    phone: "Phone Number",
-    email: "Email Address",
-    message: "What would you like / delivery notes",
-  },
-  infoTitle: "Delivery Zones",
-  infoLines: [
-    `Central — ${DELIVERY_FEE_PLACEHOLDER}`,
-    `Inner Areas — ${DELIVERY_FEE_PLACEHOLDER}`,
-    `Outer Areas — ${DELIVERY_FEE_PLACEHOLDER}`,
-    `University Zone — ${DELIVERY_FEE_PLACEHOLDER}`,
+  formTitle: "Ordering is Coming Soon",
+  formNote: "WhatsApp ordering is launching soon in Gombe. Here's how it will work:",
+  formSteps: [
+    "Message Plokitch on WhatsApp — your order message is pre-filled for you.",
+    "Plokitch confirms your order and you pay securely.",
+    "Plokitch sends your order to the kitchen for preparation.",
+    "Pick up your food or agree delivery with the vendor.",
   ],
-  hours: "Orders in the app · Support Mon – Fri, 9:00 AM – 5:00 PM WAT",
+  submitLabel: "Coming Soon",
+  infoTitle: "Why WhatsApp?",
+  infoLines: [
+    "Chat with Plokitch on WhatsApp — no app to install.",
+    "Plokitch confirms your order and you pay securely.",
+    "We send your order to the kitchen for preparation.",
+    "Pick up your food or agree delivery with the vendor.",
+  ],
+  hours: "Ordering launches soon in Gombe. Support Mon – Fri, 9:00 AM – 5:00 PM WAT",
   infoImage: PLOKITCH_IMAGES.kitchenScene,
 } as const;
 

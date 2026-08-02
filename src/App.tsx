@@ -8,6 +8,8 @@ import About from "./pages/landing/About.tsx";
 import Contact from "./pages/landing/Contact.tsx";
 import JoinUs from "./pages/landing/JoinUs.tsx";
 import Download from "./pages/landing/Download.tsx";
+import SurveyPage from "./pages/landing/SurveyPage.tsx";
+import { SURVEYS } from "./components/landing/surveysSpec.ts";
 import Category from "./pages/landing/Category.tsx";
 import CategoryProduct from "./pages/landing/CategoryProduct.tsx";
 import Menu from "./pages/landing/Menu.tsx";
@@ -39,6 +41,9 @@ const App = () => (
           <Route path={ROUTES.contact} element={<Contact />} />
           <Route path={ROUTES.join} element={<JoinUs />} />
           <Route path={ROUTES.download} element={<Download />} />
+          {SURVEYS.map((survey) => (
+            <Route key={survey.id} path={survey.to} element={<SurveyPage survey={survey} />} />
+          ))}
           <Route path={ROUTES.category} element={<Category />} />
           <Route path="/category/:productId" element={<CategoryProduct />} />
           <Route path="/menu" element={<Menu />} />

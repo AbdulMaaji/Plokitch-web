@@ -4,7 +4,9 @@ import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import PageHero from "@/components/landing/PageHero";
 import { Reveal } from "@/components/landing/Reveal";
-import { API_URL, CONTACT_INFO, CONTACT_SUBJECTS } from "@/components/landing/constants";
+import WhatsAppOrderButton from "@/components/landing/WhatsAppOrderButton";
+import { conciergePrefill } from "@/lib/whatsapp";
+import { API_URL, CONTACT_INFO, CONTACT_SUBJECTS, PLOKITCH_WHATSAPP } from "@/components/landing/constants";
 
 const DETAILS = [
   { icon: Mail, label: "Email", value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
@@ -73,6 +75,19 @@ export default function Contact() {
               <p className="pk-body mt-4">
                 Reach us directly, or send a message and we&apos;ll get back to you.
               </p>
+
+              <div className="mt-7">
+                <WhatsAppOrderButton
+                  phone={PLOKITCH_WHATSAPP}
+                  text={conciergePrefill()}
+                  label="Chat with us on WhatsApp"
+                  variant="primary"
+                  size="md"
+                />
+                <p className="pk-body-muted mt-3" style={{ fontSize: "14px" }}>
+                  Fastest way to get in touch with the Plokitch team.
+                </p>
+              </div>
 
               <div className="flex flex-col gap-6 mt-9">
                 {DETAILS.map((d) => {
