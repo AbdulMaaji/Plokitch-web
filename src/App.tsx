@@ -23,6 +23,7 @@ import NotFound from "./pages/NotFound.tsx";
 import AcceptInvite from "./pages/auth/AcceptInvite.tsx";
 import RedirectToDownload from "./components/routing/RedirectToDownload.tsx";
 import ScrollToTop from "./components/routing/ScrollToTop.tsx";
+import { AiChatWidget } from "./components/ai/AiChatWidget.tsx";
 import { ROUTES } from "./lib/routes.ts";
 
 const queryClient = new QueryClient();
@@ -34,7 +35,9 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <AiChatWidget />
         <Routes>
+
           {/* Marketing site */}
           <Route path={ROUTES.home} element={<Home />} />
           <Route path={ROUTES.about} element={<About />} />
