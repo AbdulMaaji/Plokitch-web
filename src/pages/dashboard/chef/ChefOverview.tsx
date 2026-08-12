@@ -28,7 +28,7 @@ export default function ChefOverview() {
   ).length;
 
   return (
-    <DashboardLayout title="My Kitchen" nav={NAV} backLink={{ to: "/discover", label: "Back to Explore" }}>
+    <DashboardLayout title={vendor?.businessName || "My Kitchen"} nav={NAV} backLink={{ to: "/discover", label: "Back to Explore" }}>
       {vendorLoading && <p className="animate-pulse pk-muted">Loading your kitchen…</p>}
 
       {!vendorLoading && !hasVendor && (

@@ -10,6 +10,7 @@ const FILTERS = ["All", "Home-cooked", "Grill", "Traditional", "Pastries", "Vege
 
 export default function Discover() {
   const [filter, setFilter] = useState<string>("All");
+  const [search, setSearch] = useState<string>("");
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["vendors", filter],
     queryFn: () => api.listVendors({ limit: 50 }),
@@ -20,9 +21,10 @@ export default function Discover() {
   }, [filter]);
 
   const vendors = data || [];
+  const searched = search.trim() ? vendors.filter((v) => (v.businessName || "").toLowerCase().includes(search.toLowerCase()) || (v.cuisineType || "").toLowerCase().includes(search.toLowerCase()) || (v.specialty || "").toLowerCase().includes(search.toLowerCase())) : vendors;
   const filtered =
     filter === "All"
-      ? vendors
+      ? searched
       : vendors.filter(
           (v) =>
             (v.cuisineType || "").toLowerCase().includes(filter.toLowerCase()) ||
@@ -45,6 +47,16 @@ export default function Discover() {
         Browse verified home kitchens and chefs near you. When you're ready,
         order and track your delivery all in one place.
       </p>
+
+      <div className="mb-4">
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search kitchens, cuisine, or specialty"
+          className="pk-input w-full max-w-md"
+        />
+      </div>
 
       <div className="mb-6 flex flex-wrap gap-2">
         {FILTERS.map((f) => (

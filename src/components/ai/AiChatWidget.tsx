@@ -144,7 +144,7 @@ export const AiChatWidget: React.FC = () => {
    };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans">
+    <div className="fixed bottom-24 right-4 z-60 md:bottom-6 md:right-6 font-sans">
       {/* Floating Trigger Button (Closed State) */}
       {!isOpen && (
         <button

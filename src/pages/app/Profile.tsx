@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, roleLabel } from "@/lib/api";
 import { signOut } from "@/lib/auth";
@@ -20,6 +20,13 @@ export default function Profile() {
   });
 
   const [tab, setTab] = useState<Tab>("profile");
+  const location = useLocation();
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const q = params.get("tab") as Tab | null;
+    if (q) setTab(q);
+  }, [location.search]);
   const [form, setForm] = useState({ name: "", phone: "", email: "" });
   useEffect(() => {
     if (user) setForm({ name: user.name || "", phone: user.phone || "", email: user.email || "" });
