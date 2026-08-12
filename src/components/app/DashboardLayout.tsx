@@ -100,11 +100,12 @@ export function DashboardLayout({
           </div>
         </header>
 
-        <nav className="flex gap-2 overflow-x-auto border-b border-pk-divider bg-pk-cream px-4 py-2 lg:hidden">
+        <nav className="hidden md:flex gap-2 overflow-x-auto border-b border-pk-divider bg-pk-cream px-4 py-2 lg:hidden">
           {nav.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
+              end={n.to === "/chef"}
               className={({ isActive }) =>
                 cn(
                   "whitespace-nowrap rounded-full px-4 py-1.5 text-sm capitalize",
@@ -119,7 +120,29 @@ export function DashboardLayout({
           ))}
         </nav>
 
-        <main className="flex-1 px-4 py-6 sm:px-6">{children}</main>
+        <main className="flex-1 px-4 py-6 sm:px-6 mobile-safe-bottom">{children}</main>
+
+        {/* Mobile floating bottom nav (chef dashboard) */}
+        <nav className="fixed inset-x-0 bottom-4 z-50 px-3 md:hidden">
+          <div className="mx-auto flex max-w-[360px] items-center justify-between gap-1 rounded-full border border-pk-divider/80 bg-[#150702]/90 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.28)] backdrop-blur-xl">
+            {nav.map((n) => (
+              <NavLink
+                key={n.to}
+                to={n.to}
+                end={n.to === "/chef"}
+                className={({ isActive }) =>
+                  cn(
+                    "flex min-h-[50px] flex-1 flex-col items-center justify-center gap-1 rounded-full px-1 py-1 text-[9px] font-medium transition-all",
+                    isActive ? "bg-pk-orange text-pk-dark" : "text-pk-cream/75 hover:bg-white/5 hover:text-pk-cream"
+                  )
+                }
+              >
+                <span className="inline-flex h-4 w-4 items-center justify-center">{n.icon}</span>
+                <span>{n.label}</span>
+              </NavLink>
+            ))}
+          </div>
+        </nav>
       </div>
     </div>
   );

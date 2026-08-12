@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { LayoutDashboard, ClipboardList, Utensils, Wallet, Settings, Plus, Trash2 } from "lucide-react";
+import { LayoutDashboard, ClipboardList, Utensils, Wallet, Settings, Plus, Trash2, Share2 } from "lucide-react";
 import { api } from "@/lib/api";
 import { DashboardLayout } from "@/components/app/DashboardLayout";
 import { useMyVendor } from "@/hooks/useMyVendor";
@@ -201,6 +201,62 @@ export default function ChefMenu() {
                   </button>
                   <button onClick={() => deleteItem.mutate(item.id)} className="text-sm text-red-500 hover:underline">
                     <Trash2 size={15} className="inline" /> Remove
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const url = window.location.origin + `/kitchen/${vendor?.slug}?dish=${item.id}`;
+                      const shareText = `Check out ${item.name} from ${vendor?.businessName} on Plokitch.`;
+                      try {
+                        if (navigator.share) {
+                          await navigator.share({ title: item.name, text: shareText, url });
+                          toast.success("Shared");
+                          return;
+                        }
+                        if (navigator.clipboard) {
+                          await navigator.clipboard.writeText(`${shareText} ${url}`);
+                          toast.success("Link copied to clipboard");
+                          return;
+                        }
+                        const ta = document.createElement("textarea");
+                        ta.value = `${shareText} ${url}`;
+                        ta.style.position = "fixed";
+                        ta.style.opacity = "0";
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(ta);
+                        toast.success("Link copied to clipboard");
+                      } catch (e) {
+                        toast.error("Could not share link");
+                      }
+                    }}
+                    className="text-sm pk-link flex items-center gap-2"
+                  >
+                    <Share2 size={14} /> Share
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const url = window.location.origin + `/kitchen/${vendor?.slug}?dish=${item.id}`;
+                      try {
+                        await navigator.clipboard.writeText(url);
+                        toast.success("Link copied to clipboard");
+                      } catch (e) {
+                        const ta = document.createElement("textarea");
+                        ta.value = url;
+                        ta.style.position = "fixed";
+                        ta.style.opacity = "0";
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(ta);
+                        toast.success("Link copied to clipboard");
+                      }
+                    }}
+                    className="text-sm pk-link"
+                  >
+                    Copy link
                   </button>
                 </div>
               </div>

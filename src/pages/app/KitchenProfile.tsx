@@ -30,9 +30,9 @@ export default function KitchenProfile() {
   });
 
   const { data: reviews = [], isLoading: reviewsLoading } = useQuery({
-    queryKey: ["vendor-reviews", slug],
-    queryFn: () => api.getVendorReviews(slug!),
-    enabled: !!slug,
+    queryKey: ["vendor-reviews", vendor?.id || slug],
+    queryFn: () => api.getVendorReviews(vendor?.id || slug!),
+    enabled: !!vendor || !!slug,
   });
 
   const reviewList: VendorReview[] = Array.isArray(reviews) ? reviews : [];

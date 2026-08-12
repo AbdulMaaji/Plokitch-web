@@ -151,6 +151,64 @@ export default function ChefSettings() {
                 Customers can find you at{" "}
                 <span className="font-medium text-orange-600">/kitchen/{vendor?.slug}</span>
               </p>
+              <div className="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const url = window.location.origin + `/kitchen/${vendor?.slug}`;
+                    const shareText = `Meet my kitchen on Plokitch: ${vendor?.businessName || vendor?.slug}`;
+                    try {
+                      if (navigator.share) {
+                        await navigator.share({ title: vendor?.businessName || "My kitchen", text: shareText, url });
+                        toast.success("Shared");
+                        return;
+                      }
+                      if (navigator.clipboard) {
+                        await navigator.clipboard.writeText(`${shareText} ${url}`);
+                        toast.success("Link copied to clipboard");
+                        return;
+                      }
+                      const ta = document.createElement("textarea");
+                      ta.value = `${shareText} ${url}`;
+                      ta.style.position = "fixed";
+                      ta.style.opacity = "0";
+                      document.body.appendChild(ta);
+                      ta.select();
+                      document.execCommand("copy");
+                      document.body.removeChild(ta);
+                      toast.success("Link copied to clipboard");
+                    } catch (e) {
+                      toast.error("Could not share link");
+                    }
+                  }}
+                  className="pk-btn pk-btn-outline px-3 py-2 text-sm"
+                >
+                  Share link
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const url = window.location.origin + `/kitchen/${vendor?.slug}`;
+                    try {
+                      await navigator.clipboard.writeText(url);
+                      toast.success("Link copied to clipboard");
+                    } catch (e) {
+                      const ta = document.createElement("textarea");
+                      ta.value = url;
+                      ta.style.position = "fixed";
+                      ta.style.opacity = "0";
+                      document.body.appendChild(ta);
+                      ta.select();
+                      document.execCommand("copy");
+                      document.body.removeChild(ta);
+                      toast.success("Link copied to clipboard");
+                    }
+                  }}
+                  className="pk-btn px-3 py-2 text-sm"
+                >
+                  Copy link
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -168,7 +226,7 @@ function SettingInput({
   required,
 }: {
   label: string;
-  value: string;
+  value?: string | null;
   onChange: (v: string) => void;
   placeholder?: string;
   type?: string;
@@ -177,7 +235,7 @@ function SettingInput({
   return (
     <div>
       <label className="pk-label">{label}</label>
-      <input className="pk-input" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} type={type} required={required} />
+      <input className="pk-input" value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} type={type} required={required} />
     </div>
   );
 }

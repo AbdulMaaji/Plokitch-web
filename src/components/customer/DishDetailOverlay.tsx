@@ -74,6 +74,33 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
              <Button 
               size="icon" 
               className="h-10 w-10 rounded-full bg-dark-surface/50 border border-white/20 backdrop-blur-md text-white hover:bg-gold hover:text-background transition-all"
+              onClick={async () => {
+                const shareText = `Check out ${dish.name} on Plokitch.`;
+                const url = window.location.origin + `/kitchen/${dish.vendorSlug || dish.vendorId}`;
+                try {
+                  if (navigator.share) {
+                    await navigator.share({ title: dish.name, text: shareText, url });
+                    toast.success("Shared");
+                    return;
+                  }
+                  if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(`${shareText} ${url}`);
+                    toast.success("Link copied to clipboard");
+                    return;
+                  }
+                  const ta = document.createElement("textarea");
+                  ta.value = `${shareText} ${url}`;
+                  ta.style.position = "fixed";
+                  ta.style.opacity = "0";
+                  document.body.appendChild(ta);
+                  ta.select();
+                  document.execCommand("copy");
+                  document.body.removeChild(ta);
+                  toast.success("Link copied to clipboard");
+                } catch (e) {
+                  toast.error("Could not share link");
+                }
+              }}
             >
               <Share2 size={18} />
             </Button>
