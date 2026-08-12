@@ -1,8 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
-import { useSession } from "@/lib/auth-client";
-import { toast } from "sonner";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+import { useSession } from "@/lib/auth";
+import { api } from "@/lib/api";
 
 export const useChefData = () => {
   const { data: session } = useSession();
@@ -12,57 +10,40 @@ export const useChefData = () => {
   const [menuItems, setMenuItems] = useState<any[]>([]);
 
   const fetchChefData = useCallback(async () => {
-    if (!session?.user) return;
+    if (!session?.user) {
+      setMyVendor(null);
+      setMenuItems([]);
+      setActiveOrders([]);
+      setLoading(false);
+      return;
+    }
 
     try {
       setLoading(true);
-      
-      // 1. Fetch Vendor Profile (My Kitchen)
-      const vendorRes = await fetch(`${API_URL}/api/vendors/me`, {
-        headers: {
-          "Authorization": `Bearer ${session.session.token}`
-        }
-      });
-      
-      if (vendorRes.ok) {
-        const vendorData = await vendorRes.json();
-        if (vendorData.success) {
-          setMyVendor(vendorData.data);
-          
-          // 2. Fetch Menu Items ONLY if vendor exists
-          const menuRes = await fetch(`${API_URL}/api/vendors/${vendorData.data.id}/menu`);
-          const menuData = await menuRes.json();
-          if (menuData.success) {
-            setMenuItems(menuData.data);
-          }
-        }
-      } else if (vendorRes.status === 404) {
-        // Safe state for new chefs
-        setMyVendor(null);
-        setMenuItems([]);
-      }
-      
-      // 3. Fetch Orders (Generic)
-      const ordersRes = await fetch(`${API_URL}/api/orders`, {
-        headers: {
-          "Authorization": `Bearer ${session.session.token}`
-        }
-      });
-      const ordersData = await ordersRes.json();
-      if (ordersData.success) {
-        setActiveOrders(ordersData.data);
+
+      let vendor = null;
+      try {
+        vendor = await api.getMyVendor();
+      } catch (error: any) {
+        if (error?.status !== 404) throw error;
       }
 
-    } catch (error) {
-      // Quietly handle network failures (e.g. server down during dev)
-      if (error instanceof TypeError && error.message === "Failed to fetch") {
-        return;
+      setMyVendor(vendor);
+      if (vendor?.id) {
+        const items = await api.getMenu(vendor.id);
+        setMenuItems(items || []);
+      } else {
+        setMenuItems([]);
       }
+
+      const orders = await api.listOrders({ limit: 50 });
+      setActiveOrders(orders || []);
+    } catch (error) {
       console.error("Chef data sync error:", error);
     } finally {
       setLoading(false);
     }
-  }, [session]);
+  }, [session?.user?.id]);
 
   useEffect(() => {
     fetchChefData();
@@ -74,6 +55,6 @@ export const useChefData = () => {
     activeOrders,
     menuItems,
     refreshData: fetchChefData,
-    session
+    session,
   };
 };

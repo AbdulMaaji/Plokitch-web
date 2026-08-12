@@ -2,8 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useMemo } from "
 import L from "leaflet";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+import { api } from "@/lib/api";
 
 export type BreakpointType = "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -107,17 +106,14 @@ export const DiscoverProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [mapZoom, setMapZoom] = useState<number>(13);
   const [mapBounds, setMapBounds] = useState<L.LatLngBounds | null>(null);
 
-  // Fetch Marketplace data from local server
+  // Fetch marketplace data from the backend using the authenticated API client.
   const fetchMarketplace = async () => {
     try {
-      const res = await fetch(`${API_URL}/api/vendors`);
-      const data = await res.json();
-      if (data.success) {
-        setKitchens(data.data);
-      }
+      const vendors = await api.listVendors({ limit: 100 });
+      setKitchens(vendors || []);
     } catch (error) {
       console.error("Failed to fetch discover marketplace:", error);
-      toast.error("Failed to connect to local kitchens server");
+      toast.error("Failed to connect to the kitchen directory");
     } finally {
       setLoading(false);
     }

@@ -1,60 +1,50 @@
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Mail, Phone, User, Hash, Users } from "lucide-react";
-import FleetLayout from "@/components/layouts/FleetLayout";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { authClient } from "@/lib/auth-client";
-import { fleetApi } from "@/lib/fleet";
+import { LayoutDashboard, Package, Users, Settings } from "lucide-react";
+import { api } from "@/lib/api";
+import { DashboardLayout } from "@/components/app/DashboardLayout";
+import { WalletPanel } from "@/components/app/WalletPanel";
 
-const FleetSettings = () => {
-  const { data: session } = authClient.useSession();
-  const token = session?.session?.token;
+const NAV = [
+  { to: "/fleet", label: "Overview", icon: <LayoutDashboard size={18} /> },
+  { to: "/fleet/deliveries", label: "Deliveries", icon: <Package size={18} /> },
+  { to: "/fleet/riders", label: "Riders", icon: <Users size={18} /> },
+  { to: "/fleet/settings", label: "Settings", icon: <Settings size={18} /> },
+];
 
-  const { data: me, isLoading } = useQuery({
-    queryKey: ["fleet-me"],
-    queryFn: () => fleetApi.getMe(token!),
-    enabled: !!token,
-  });
-
-  const rows = [
-    { icon: Building2, label: "Company name", value: me?.companyName },
-    { icon: User, label: "Contact name", value: me?.contactName },
-    { icon: Mail, label: "Contact email", value: me?.contactEmail },
-    { icon: Phone, label: "Contact phone", value: me?.contactPhone },
-    { icon: Hash, label: "RC number", value: me?.rcNumber || "—" },
-    { icon: Users, label: "Declared fleet size", value: me?.fleetSize?.toString() ?? "0" },
-  ];
+export default function FleetSettings() {
+  const { data: company } = useQuery({ queryKey: ["fleet-company"], queryFn: () => api.getMyCompany() });
 
   return (
-    <FleetLayout companyName={me?.companyName}>
-      <div className="space-y-6 max-w-2xl">
-        <PageHeader title="Company" subtitle="Your fleet's registered details on Plokitch." />
+    <DashboardLayout title="Settings" nav={NAV} backLink={{ to: "/discover", label: "Back to Explore" }}>
+      <h1 className="pk-section-title mb-6">Fleet Settings</h1>
 
-        <div className="bg-dark-surface border border-gold/10 rounded-2xl divide-y divide-gold/5">
-          {isLoading ? (
-            <div className="py-16 text-center text-sm text-muted-foreground animate-pulse">Loading…</div>
-          ) : (
-            rows.map((row) => (
-              <div key={row.label} className="flex items-center gap-4 p-4">
-                <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center shrink-0">
-                  <row.icon size={18} className="text-gold" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
-                    {row.label}
-                  </p>
-                  <p className="text-sm font-medium text-white truncate">{row.value || "—"}</p>
-                </div>
+      <div className="mb-6 pk-card">
+        <h2 className="mb-4 pk-panel-title">Company</h2>
+        {company ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              ["Company name", company.companyName],
+              ["Contact", company.contactName],
+              ["Email", company.contactEmail],
+              ["Phone", company.contactPhone],
+              ["RC number", company.rcNumber || "—"],
+              ["Fleet size", String(company.fleetSize ?? 0)],
+            ].map(([k, v]) => (
+              <div key={String(k)}>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#642714]">{k}</p>
+                <p className="mt-1 text-[#150702]">{v || "—"}</p>
               </div>
-            ))
-          )}
-        </div>
-
-        <p className="text-xs text-muted-foreground">
-          Need to update these details? Contact the Plokitch team — company records are managed centrally.
-        </p>
+            ))}
+          </div>
+        ) : (
+          <p className="pk-muted text-sm">Company details unavailable.</p>
+        )}
       </div>
-    </FleetLayout>
-  );
-};
 
-export default FleetSettings;
+      <div className="pk-card">
+        <h2 className="mb-4 pk-panel-title">Fleet wallet</h2>
+        <WalletPanel />
+      </div>
+    </DashboardLayout>
+  );
+}

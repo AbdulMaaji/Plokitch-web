@@ -1,133 +1,36 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Users, Wifi, Package, CheckCircle2, ArrowRight, Bike } from "lucide-react";
-import FleetLayout from "@/components/layouts/FleetLayout";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { authClient } from "@/lib/auth-client";
-import { fleetApi } from "@/lib/fleet";
+import { LayoutDashboard, Package, Users, Settings } from "lucide-react";
+import { api } from "@/lib/api";
+import { DashboardLayout, StatCard } from "@/components/app/DashboardLayout";
 
-const FleetOverview = () => {
-  const { data: session } = authClient.useSession();
-  const token = session?.session?.token;
+const NAV = [
+  { to: "/fleet", label: "Overview", icon: <LayoutDashboard size={18} /> },
+  { to: "/fleet/deliveries", label: "Deliveries", icon: <Package size={18} /> },
+  { to: "/fleet/riders", label: "Riders", icon: <Users size={18} /> },
+  { to: "/fleet/settings", label: "Settings", icon: <Settings size={18} /> },
+];
 
-  const { data: me } = useQuery({
-    queryKey: ["fleet-me"],
-    queryFn: () => fleetApi.getMe(token!),
-    enabled: !!token,
-  });
-
-  const { data: stats, isLoading } = useQuery({
-    queryKey: ["fleet-stats"],
-    queryFn: () => fleetApi.getStats(token!),
-    enabled: !!token,
-    refetchInterval: 15000,
-  });
-
-  const { data: riders } = useQuery({
-    queryKey: ["fleet-riders"],
-    queryFn: () => fleetApi.getRiders(token!),
-    enabled: !!token,
-    refetchInterval: 15000,
-  });
-
-  const onlineRiders = (riders?.riders ?? []).filter((r) => r.isOnline);
-
-  const cards = [
-    { icon: Users, label: "Total Riders", value: stats?.totalRiders ?? 0, color: "text-gold" },
-    { icon: Wifi, label: "Online Now", value: stats?.onlineRiders ?? 0, color: "text-green-400" },
-    { icon: Package, label: "Active Deliveries", value: stats?.activeDeliveries ?? 0, color: "text-blue-400" },
-    { icon: CheckCircle2, label: "Completed Today", value: stats?.completedToday ?? 0, color: "text-teal" },
-  ];
+export default function FleetOverview() {
+  const { data: stats, isLoading } = useQuery({ queryKey: ["fleet-stats"], queryFn: () => api.getFleetStats() });
+  const { data: company } = useQuery({ queryKey: ["fleet-company"], queryFn: () => api.getMyCompany() });
 
   return (
-    <FleetLayout companyName={me?.companyName}>
-      <div className="space-y-8">
-        <PageHeader
-          title={`Welcome, ${me?.companyName ?? "Fleet"}`}
-          subtitle="Manage your riders, dispatch deliveries, and track performance."
-        />
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {cards.map((card, i) => (
-            <motion.div
-              key={card.label}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: i * 0.05 }}
-              className="bg-dark-surface border border-gold/10 rounded-2xl p-5"
-            >
-              <card.icon size={22} className={card.color} />
-              <p className="text-3xl font-black text-white mt-4">{isLoading ? "—" : card.value}</p>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mt-1">
-                {card.label}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-dark-surface border border-gold/10 rounded-2xl p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-heading text-lg font-bold text-white">Riders online</h2>
-              <Link to="/fleet/riders" className="text-xs font-bold text-gold hover:underline flex items-center gap-1">
-                Manage riders <ArrowRight size={14} />
-              </Link>
-            </div>
-            {onlineRiders.length === 0 ? (
-              <div className="py-10 text-center text-sm text-muted-foreground">
-                No riders are online right now.
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {onlineRiders.map((r) => (
-                  <div
-                    key={r.id}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-dark-deep/40 border border-gold/5"
-                  >
-                    <div className="w-9 h-9 rounded-full bg-gold/10 flex items-center justify-center">
-                      <Bike size={16} className="text-gold" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-white truncate">{r.name ?? "Rider"}</p>
-                      <p className="text-[11px] text-muted-foreground truncate">{r.vehicleType ?? "—"}</p>
-                    </div>
-                    <span className="flex items-center gap-1.5 text-[11px] font-bold text-green-400">
-                      <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" /> Online
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="bg-dark-surface border border-gold/10 rounded-2xl p-6 flex flex-col">
-            <h2 className="font-heading text-lg font-bold text-white mb-4">Quick actions</h2>
-            <div className="space-y-3">
-              <Link
-                to="/fleet/riders"
-                className="flex items-center justify-between p-4 rounded-xl bg-dark-deep/40 border border-gold/10 hover:border-gold/30 transition-colors"
-              >
-                <span className="flex items-center gap-3 text-sm font-medium text-white">
-                  <Users size={18} className="text-gold" /> Invite a rider
-                </span>
-                <ArrowRight size={16} className="text-muted-foreground" />
-              </Link>
-              <Link
-                to="/fleet/deliveries"
-                className="flex items-center justify-between p-4 rounded-xl bg-dark-deep/40 border border-gold/10 hover:border-gold/30 transition-colors"
-              >
-                <span className="flex items-center gap-3 text-sm font-medium text-white">
-                  <Package size={18} className="text-gold" /> Assign a delivery
-                </span>
-                <ArrowRight size={16} className="text-muted-foreground" />
-              </Link>
-            </div>
-          </div>
-        </div>
+    <DashboardLayout title="Fleet" nav={NAV} backLink={{ to: "/discover", label: "Back to Explore" }}>
+      <div className="mb-6">
+        <h1 className="pk-section-title">{company?.companyName || "Fleet Dashboard"}</h1>
+        <p className="mt-1 pk-muted text-sm">Manage your delivery fleet and assign orders.</p>
       </div>
-    </FleetLayout>
-  );
-};
 
-export default FleetOverview;
+      {isLoading ? (
+        <p className="animate-pulse pk-muted">Loading…</p>
+      ) : (
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <StatCard label="Total riders" value={stats?.totalRiders ?? 0} />
+          <StatCard label="Online" value={stats?.onlineRiders ?? 0} />
+          <StatCard label="Active deliveries" value={stats?.activeDeliveries ?? 0} />
+          <StatCard label="Completed today" value={stats?.completedToday ?? 0} />
+        </div>
+      )}
+    </DashboardLayout>
+  );
+}

@@ -1,0 +1,136 @@
+import { ReactNode } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { signOut } from "@/lib/auth";
+import { AppLogo } from "./AppLogo";
+import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
+import { useAppBody } from "@/hooks/useAppBody";
+
+export interface NavEntry {
+  to: string;
+  label: string;
+  icon: ReactNode;
+}
+
+export function DashboardLayout({
+  title,
+  nav,
+  children,
+  backLink,
+}: {
+  title: string;
+  nav: NavEntry[];
+  children: ReactNode;
+  backLink?: { to: string; label: string };
+}) {
+  useAppBody();
+  const navigate = useNavigate();
+  const { data: unread } = useQuery({
+    queryKey: ["notif-count"],
+    queryFn: () => api.notifications(1, true),
+    refetchInterval: 30000,
+  });
+
+  const handleLogout = async () => {
+    await signOut();
+    toast.success("Signed out");
+    navigate("/");
+  };
+
+  return (
+    <div className="pk-app flex min-h-screen">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-pk-divider bg-pk-dark p-5 text-pk-cream lg:flex">
+        <AppLogo to="/chef" />
+        <nav className="mt-8 flex flex-1 flex-col gap-1">
+          {nav.map((n) => (
+            <NavLink
+              key={n.to}
+              to={n.to}
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-full px-4 py-2.5 text-sm transition",
+                  isActive
+                    ? "bg-pk-orange text-pk-dark font-heading"
+                    : "text-pk-cream/70 hover:bg-pk-cream/10 hover:text-white"
+                )
+              }
+            >
+              {n.icon}
+              {n.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="mt-auto space-y-2 border-t border-pk-cream/10 pt-4">
+          <Link to="/discover" className="block text-xs text-pk-cream/50 hover:text-white">
+            ← Back to Explore
+          </Link>
+          {backLink && (
+            <Link to={backLink.to} className="block text-xs text-pk-cream/50 hover:text-white">
+              ← {backLink.label}
+            </Link>
+          )}
+          <button onClick={handleLogout} className="text-xs font-medium text-pk-cream/60 hover:text-white">
+            Sign out
+          </button>
+        </div>
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="pk-app-nav lg:hidden">
+          <div className="pk-app-nav-inner">
+            <h1 className="font-heading text-lg uppercase text-pk-cream">{title}</h1>
+            <div className="flex items-center gap-3">
+              {unread && Number(unread.unreadCount) > 0 && (
+                <Link to="/profile" className="relative flex h-9 w-9 items-center justify-center rounded-full bg-pk-orange text-pk-dark" title="Notifications">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M13.7 21a2 2 0 0 1-3.4 0" strokeLinecap="round" />
+                  </svg>
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+                    {unread.unreadCount}
+                  </span>
+                </Link>
+              )}
+              <button onClick={handleLogout} className="pk-btn-outline border-pk-cream px-3 py-2 text-sm text-pk-cream hover:bg-white/10">
+                Sign out
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <nav className="flex gap-2 overflow-x-auto border-b border-pk-divider bg-pk-cream px-4 py-2 lg:hidden">
+          {nav.map((n) => (
+            <NavLink
+              key={n.to}
+              to={n.to}
+              className={({ isActive }) =>
+                cn(
+                  "whitespace-nowrap rounded-full px-4 py-1.5 text-sm capitalize",
+                  isActive
+                    ? "bg-pk-dark font-heading text-pk-cream"
+                    : "pk-muted"
+                )
+              }
+            >
+              {n.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <main className="flex-1 px-4 py-6 sm:px-6">{children}</main>
+      </div>
+    </div>
+  );
+}
+
+export function StatCard({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
+  return (
+    <div className="pk-card">
+      <p className="pk-sr-label text-[10px]">{label}</p>
+      <p className="mt-2 font-heading text-3xl uppercase text-pk-dark">{value}</p>
+      {sub && <p className="mt-1 text-xs text-pk-dark/50">{sub}</p>}
+    </div>
+  );
+}

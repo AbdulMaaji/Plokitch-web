@@ -20,66 +20,139 @@ import BlogPost from "./pages/landing/BlogPost.tsx";
 import Terms from "./pages/landing/Terms.tsx";
 import Privacy from "./pages/landing/Privacy.tsx";
 import NotFound from "./pages/NotFound.tsx";
-import AcceptInvite from "./pages/auth/AcceptInvite.tsx";
 import RedirectToDownload from "./components/routing/RedirectToDownload.tsx";
 import ScrollToTop from "./components/routing/ScrollToTop.tsx";
 import { AiChatWidget } from "./components/ai/AiChatWidget.tsx";
 import { ROUTES } from "./lib/routes.ts";
 
+import { CartProvider } from "./context/CartContext";
+
+// App (web) pages
+import Login from "./pages/app/Login.tsx";
+import Register from "./pages/app/Register.tsx";
+import ForgotPassword from "./pages/app/ForgotPassword.tsx";
+import AcceptInvite from "./pages/app/AcceptInvite.tsx";
+
+import ProtectedRoute from "./components/app/ProtectedRoute.tsx";
+import Discover from "./pages/app/Discover.tsx";
+import KitchenProfile from "./pages/app/KitchenProfile.tsx";
+import Cart from "./pages/app/Cart.tsx";
+import Checkout from "./pages/app/Checkout.tsx";
+import MyOrders from "./pages/app/MyOrders.tsx";
+import OrderDetail from "./pages/app/OrderDetail.tsx";
+import Favorites from "./pages/app/Favorites.tsx";
+import Profile from "./pages/app/Profile.tsx";
+
+// Chef dashboard
+import ChefOverview from "./pages/dashboard/chef/ChefOverview.tsx";
+import ChefOrders from "./pages/dashboard/chef/ChefOrders.tsx";
+import ChefMenu from "./pages/dashboard/chef/ChefMenu.tsx";
+import ChefEarnings from "./pages/dashboard/chef/ChefEarnings.tsx";
+import ChefSettings from "./pages/dashboard/chef/ChefSettings.tsx";
+
+// Rider dashboard
+import RiderOverview from "./pages/dashboard/rider/RiderOverview.tsx";
+import RiderEarnings from "./pages/dashboard/rider/RiderEarnings.tsx";
+import RiderSettings from "./pages/dashboard/rider/RiderSettings.tsx";
+
+// Fleet dashboard
+import FleetOverview from "./pages/dashboard/fleet/FleetOverview.tsx";
+import FleetDeliveries from "./pages/dashboard/fleet/FleetDeliveries.tsx";
+import FleetRiders from "./pages/dashboard/fleet/FleetRiders.tsx";
+import FleetSettings from "./pages/dashboard/fleet/FleetSettings.tsx";
+
 const queryClient = new QueryClient();
+
+function AdminRedirect() {
+  const url = import.meta.env.VITE_ADMIN_URL || "http://localhost:3001";
+  window.location.href = url;
+  return null;
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <AiChatWidget />
-        <Routes>
+      <CartProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <ScrollToTop />
+          <AiChatWidget />
+          <Routes>
+            {/* Marketing site */}
+            <Route path={ROUTES.home} element={<Home />} />
+            <Route path={ROUTES.about} element={<About />} />
+            <Route path={ROUTES.contact} element={<Contact />} />
+            <Route path={ROUTES.join} element={<JoinUs />} />
+            <Route path={ROUTES.download} element={<Download />} />
+            {SURVEYS.map((survey) => (
+              <Route key={survey.id} path={survey.to} element={<SurveyPage survey={survey} />} />
+            ))}
+            <Route path={ROUTES.category} element={<Category />} />
+            <Route path="/category/:productId" element={<CategoryProduct />} />
+            <Route path="/menu" element={<Menu />} />
+            <Route path={ROUTES.vendors} element={<Vendors />} />
+            <Route path="/vendors/:slug" element={<VendorProfile />} />
+            <Route path={ROUTES.blog} element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path={ROUTES.terms} element={<Terms />} />
+            <Route path={ROUTES.privacy} element={<Privacy />} />
 
-          {/* Marketing site */}
-          <Route path={ROUTES.home} element={<Home />} />
-          <Route path={ROUTES.about} element={<About />} />
-          <Route path={ROUTES.contact} element={<Contact />} />
-          <Route path={ROUTES.join} element={<JoinUs />} />
-          <Route path={ROUTES.download} element={<Download />} />
-          {SURVEYS.map((survey) => (
-            <Route key={survey.id} path={survey.to} element={<SurveyPage survey={survey} />} />
-          ))}
-          <Route path={ROUTES.category} element={<Category />} />
-          <Route path="/category/:productId" element={<CategoryProduct />} />
-          <Route path="/menu" element={<Menu />} />
-          <Route path={ROUTES.vendors} element={<Vendors />} />
-          <Route path="/vendors/:slug" element={<VendorProfile />} />
-          <Route path={ROUTES.blog} element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path={ROUTES.terms} element={<Terms />} />
-          <Route path={ROUTES.privacy} element={<Privacy />} />
+            {/* Auth */}
+            <Route path="/auth/login" element={<Login />} />
+            <Route path="/auth/register" element={<Register />} />
+            <Route path="/auth/forgot-password" element={<ForgotPassword />} />
+            <Route path={ROUTES.acceptInvite} element={<AcceptInvite />} />
 
-          {/* Operator onboarding — credentials setup, then download app */}
-          <Route path={ROUTES.acceptInvite} element={<AcceptInvite />} />
+            {/* Customer marketplace */}
+            <Route path="/discover" element={<Discover />} />
+            <Route path="/kitchen/:slug" element={<KitchenProfile />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<ProtectedRoute roles={["customer"]}><Checkout /></ProtectedRoute>} />
+            <Route path="/orders" element={<ProtectedRoute roles={["customer"]}><MyOrders /></ProtectedRoute>} />
+            <Route path="/orders/:id" element={<ProtectedRoute roles={["customer"]}><OrderDetail /></ProtectedRoute>} />
+            <Route path="/favorites" element={<ProtectedRoute roles={["customer"]}><Favorites /></ProtectedRoute>} />
+            <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
 
-          {/* Legacy web apps → Android download */}
-          <Route path="/signup" element={<Navigate to={ROUTES.download} replace />} />
-          <Route path="/auth/*" element={<RedirectToDownload />} />
-          <Route path="/discover/*" element={<RedirectToDownload />} />
-          <Route path="/customer/*" element={<RedirectToDownload />} />
-          <Route path="/explore" element={<RedirectToDownload />} />
-          <Route path="/dishes" element={<RedirectToDownload />} />
-          <Route path="/restaurants" element={<RedirectToDownload />} />
-          <Route path="/chef/*" element={<RedirectToDownload />} />
-          <Route path="/rider/*" element={<RedirectToDownload />} />
-          <Route path="/fleet/*" element={<RedirectToDownload />} />
-          <Route path="/admin/*" element={<RedirectToDownload />} />
-          <Route path="/dashboard/*" element={<Navigate to={ROUTES.home} replace />} />
+            {/* Chef dashboard */}
+            <Route path="/chef" element={<ProtectedRoute roles={["chef"]}><ChefOverview /></ProtectedRoute>} />
+            <Route path="/chef/orders" element={<ProtectedRoute roles={["chef"]}><ChefOrders /></ProtectedRoute>} />
+            <Route path="/chef/menu" element={<ProtectedRoute roles={["chef"]}><ChefMenu /></ProtectedRoute>} />
+            <Route path="/chef/earnings" element={<ProtectedRoute roles={["chef"]}><ChefEarnings /></ProtectedRoute>} />
+            <Route path="/chef/settings" element={<ProtectedRoute roles={["chef"]}><ChefSettings /></ProtectedRoute>} />
 
-          {/* Legacy top-level slugs (e.g. kitchen vanity URLs) */}
-          <Route path="/:slug" element={<RedirectToDownload />} />
+            {/* Rider dashboard */}
+            <Route path="/rider" element={<ProtectedRoute roles={["rider"]}><RiderOverview /></ProtectedRoute>} />
+            <Route path="/rider/earnings" element={<ProtectedRoute roles={["rider"]}><RiderEarnings /></ProtectedRoute>} />
+            <Route path="/rider/settings" element={<ProtectedRoute roles={["rider"]}><RiderSettings /></ProtectedRoute>} />
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+            {/* Fleet dashboard */}
+            <Route path="/fleet" element={<ProtectedRoute roles={["company_rider"]}><FleetOverview /></ProtectedRoute>} />
+            <Route path="/fleet/deliveries" element={<ProtectedRoute roles={["company_rider"]}><FleetDeliveries /></ProtectedRoute>} />
+            <Route path="/fleet/riders" element={<ProtectedRoute roles={["company_rider"]}><FleetRiders /></ProtectedRoute>} />
+            <Route path="/fleet/settings" element={<ProtectedRoute roles={["company_rider"]}><FleetSettings /></ProtectedRoute>} />
+
+            {/* Admin — external dashboard */}
+            <Route path="/admin" element={<AdminRedirect />} />
+            <Route path="/admin/*" element={<AdminRedirect />} />
+
+            {/* Legacy app paths → Android download (kept for non-routed legacy slugs) */}
+            <Route path="/signup" element={<Navigate to={ROUTES.download} replace />} />
+            <Route path="/explore" element={<Navigate to="/discover" replace />} />
+            <Route path="/dishes" element={<Navigate to="/discover" replace />} />
+            <Route path="/restaurants" element={<Navigate to="/discover" replace />} />
+            <Route path="/dashboard" element={<Navigate to={ROUTES.home} replace />} />
+            <Route path="/dashboard/*" element={<Navigate to={ROUTES.home} replace />} />
+            <Route path="/customer/*" element={<Navigate to="/discover" replace />} />
+            <Route path="/discover/orders" element={<Navigate to="/orders" replace />} />
+
+            {/* Legacy top-level slugs (e.g. kitchen vanity URLs) → app kitchen page */}
+            <Route path="/:slug" element={<RedirectToDownload />} />
+
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </CartProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

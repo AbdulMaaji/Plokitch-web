@@ -1,5 +1,54 @@
 /** Central route paths for the landing-only Plokitch web site. */
 
+export type AppRole = "customer" | "chef" | "vendor" | "rider" | "company_rider" | "admin" | "home_chef";
+
+export function normalizeUserRole(role?: string | null): AppRole {
+  switch (role) {
+    case "chef":
+    case "vendor":
+    case "home_chef":
+    case "kitchen_owner":
+      return "chef";
+    case "rider":
+      return "rider";
+    case "company_rider":
+    case "fleet":
+      return "company_rider";
+    case "admin":
+      return "admin";
+    case "customer":
+    default:
+      return "customer";
+  }
+}
+
+export function resolveUserRole(role?: string | null, fallbackPath?: string): AppRole {
+  const normalized = normalizeUserRole(role);
+  if (normalized !== "customer" || !fallbackPath) return normalized;
+
+  if (fallbackPath.startsWith("/chef")) return "chef";
+  if (fallbackPath.startsWith("/rider")) return "rider";
+  if (fallbackPath.startsWith("/fleet")) return "company_rider";
+  if (fallbackPath.startsWith("/admin")) return "admin";
+
+  return "customer";
+}
+
+export function getDashboardPath(role?: string | null, fallbackPath?: string): string {
+  switch (resolveUserRole(role, fallbackPath)) {
+    case "chef":
+      return "/chef";
+    case "rider":
+      return "/rider";
+    case "company_rider":
+      return "/fleet";
+    case "admin":
+      return "/admin";
+    default:
+      return "/discover";
+  }
+}
+
 export const ROUTES = {
   home: "/",
   download: "/surveys",
@@ -15,21 +64,17 @@ export const ROUTES = {
   terms: "/terms",
   privacy: "/privacy",
   acceptInvite: "/accept-invite",
+  login: "/auth/login",
+  register: "/auth/register",
 } as const;
 
 /** Legacy web-app paths — redirect visitors to the Android app download page. */
 export const OFFLINE_APP_PATH_PREFIXES = [
-  "/auth",
   "/signup",
-  "/discover",
   "/customer",
   "/explore",
   "/dishes",
   "/restaurants",
-  "/chef",
-  "/rider",
-  "/fleet",
-  "/admin",
   "/dashboard",
 ] as const;
 

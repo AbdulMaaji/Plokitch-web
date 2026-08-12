@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['"Playfair Display"', 'Georgia', 'serif'],
-        body: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        heading: ['"Lilita One"', 'cursive'],
+        body: ['"Inter"', 'system-ui', 'sans-serif'],
         lilita: ['"Lilita One"', 'cursive'],
         inter: ['"Inter"', 'system-ui', 'sans-serif'],
       },

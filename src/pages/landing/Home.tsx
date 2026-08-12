@@ -1,6 +1,8 @@
 import { useCallback } from "react";
 import { Link } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
+import { useSession } from "@/lib/auth";
+import { getDashboardPath, normalizeUserRole } from "@/lib/routes";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import ProductCard from "@/components/landing/ProductCard";
@@ -95,6 +97,9 @@ function CategoryCarousel() {
 
 export default function Home() {
   useLandingBody();
+  const { data: session } = useSession();
+  const isLoggedIn = !!session?.user;
+  const accountPath = isLoggedIn ? getDashboardPath(normalizeUserRole((session.user as { role?: string } | undefined)?.role ?? "customer")) : HERO.primaryCtaHref;
 
   return (
     <LandingShell>
@@ -123,12 +128,20 @@ export default function Home() {
           </TextEffect>
           <p className="pk-hero-subline">{HERO.subline}</p>
           <div className="pk-hero-cta-row">
-            <Link to={HERO.primaryCtaHref} className="pk-hero-cta">
-              {HERO.primaryCta}
-            </Link>
-            <Link to={HERO.secondaryCtaHref} className="pk-hero-cta pk-hero-cta-secondary">
-              {HERO.secondaryCta}
-            </Link>
+            {isLoggedIn ? (
+              <Link to={accountPath} className="pk-hero-cta">
+                Account
+              </Link>
+            ) : (
+              <>
+                <Link to={HERO.primaryCtaHref} className="pk-hero-cta">
+                  {HERO.primaryCta}
+                </Link>
+                <Link to={HERO.secondaryCtaHref} className="pk-hero-cta pk-hero-cta-secondary">
+                  {HERO.secondaryCta}
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </section>

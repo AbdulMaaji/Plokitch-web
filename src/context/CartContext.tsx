@@ -1,153 +1,81 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { toast } from "sonner";
+import { createContext, useContext, useMemo, useState, ReactNode } from "react";
+import { MenuItem } from "@/lib/api";
 
-export interface CartItem {
-  id: string | number;
-  name: string;
-  price: string; // "₦45,000"
-  numericPrice: number; // 45000
-  image: string;
-  chef: string;
-  vendorId: string; // Added to support DB relations
+export interface CartLine {
+  item: MenuItem;
   quantity: number;
 }
 
-interface CartContextType {
-  items: CartItem[];
-  addItem: (item: any) => void;
-  removeItem: (id: string | number) => void;
-  updateQuantity: (id: string | number, delta: number) => void;
-  clearCart: () => void;
-  totalAmount: number;
-  itemCount: number;
-  isPriority: boolean;
-  setIsPriority: (priority: boolean) => void;
+interface CartContextValue {
+  lines: CartLine[];
+  vendorId: string | null;
+  vendorName: string | null;
+  count: number;
+  subtotal: number;
+  add: (item: MenuItem, kitchenName?: string) => void;
+  remove: (itemId: string) => void;
+  setQuantity: (itemId: string, qty: number) => void;
+  clear: () => void;
 }
 
-const CartContext = createContext<CartContextType | undefined>(undefined);
+const CartContext = createContext<CartContextValue | null>(null);
 
-export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [isPriority, setIsPriority] = useState(false);
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [lines, setLines] = useState<CartLine[]>([]);
+  const [vendorName, setVendorName] = useState<string | null>(null);
 
-  // Load cart from localStorage on mount
-  useEffect(() => {
-    const savedCart = localStorage.getItem("plotkitch_cart");
-    if (savedCart) {
-      try {
-        setItems(JSON.parse(savedCart));
-      } catch (e) {
-        console.error("Failed to parse cart", e);
+  const vendorId = lines.length ? lines[0].item.vendorId : null;
+
+  const add = (item: MenuItem, kitchenName?: string) => {
+    if (kitchenName) setVendorName(kitchenName);
+    setLines((prev) => {
+      // Only allow items from one vendor at a time
+      if (prev.length && prev[0].item.vendorId !== item.vendorId) {
+        if (kitchenName) setVendorName(kitchenName);
+        return [{ item, quantity: 1 }];
       }
-    }
-  }, []);
-
-  // Save cart to localStorage on change
-  useEffect(() => {
-    localStorage.setItem("plotkitch_cart", JSON.stringify(items));
-  }, [items]);
-
-  const addItem = (dish: any) => {
-    const numericPrice = parseInt(dish.price.replace(/[^\d]/g, ""));
-    
-    setItems((prev) => {
-      // Single-chef validation: reset the basket if the cart contains items from a different chef
-      if (prev.length > 0 && prev[0].vendorId !== dish.vendorId) {
-        toast.info("Basket Cleared", {
-          description: `Starting a new signature collection from ${dish.chef || 'Artisan'}.`,
-        });
-        return [
-          {
-            id: dish.id,
-            name: dish.name,
-            price: dish.price,
-            numericPrice,
-            image: dish.image,
-            chef: dish.chef,
-            vendorId: dish.vendorId,
-            quantity: 1,
-          }
-        ];
-      }
-
-      const existing = prev.find((item) => item.id === dish.id);
+      const existing = prev.find((l) => l.item.id === item.id);
       if (existing) {
-        toast.success(`Increased ${dish.name} quantity`, {
-          description: "Your basket has been updated.",
-        });
-        return prev.map((item) =>
-          item.id === dish.id ? { ...item, quantity: item.quantity + 1 } : item
-        );
+        return prev.map((l) => (l.item.id === item.id ? { ...l, quantity: l.quantity + 1 } : l));
       }
-      
-      toast.success("Added to Basket!", {
-        description: `${dish.name} from ${dish.chef} has been added.`,
-      });
-      
-      return [
-        ...prev,
-        {
-          id: dish.id,
-          name: dish.name,
-          price: dish.price,
-          numericPrice,
-          image: dish.image,
-          chef: dish.chef,
-          vendorId: dish.vendorId,
-          quantity: 1,
-        },
-      ];
+      return [...prev, { item, quantity: 1 }];
     });
   };
 
-  const removeItem = (id: string | number) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
-    toast.info("Item removed from basket");
+  const remove = (itemId: string) => {
+    setLines((prev) => prev.filter((l) => l.item.id !== itemId));
   };
 
-  const updateQuantity = (id: string | number, delta: number) => {
-    setItems((prev) =>
-      prev.map((item) => {
-        if (item.id === id) {
-          const newQty = Math.max(1, item.quantity + delta);
-          return { ...item, quantity: newQty };
-        }
-        return item;
-      })
+  const setQuantity = (itemId: string, qty: number) => {
+    setLines((prev) =>
+      qty <= 0
+        ? prev.filter((l) => l.item.id !== itemId)
+        : prev.map((l) => (l.item.id === itemId ? { ...l, quantity: qty } : l))
     );
   };
 
-  const clearCart = () => {
-    setItems([]);
-    localStorage.removeItem("plotkitch_cart");
+  const clear = () => {
+    setLines([]);
+    setVendorName(null);
   };
 
-  const totalAmount = items.reduce((acc, item) => acc + item.numericPrice * item.quantity, 0);
-  const itemCount = items.reduce((acc, item) => acc + item.quantity, 0);
+  const count = useMemo(() => lines.reduce((n, l) => n + l.quantity, 0), [lines]);
+  const subtotal = useMemo(
+    () => lines.reduce((sum, l) => sum + Number(l.item.price) * l.quantity, 0),
+    [lines]
+  );
 
   return (
     <CartContext.Provider
-      value={{
-        items,
-        addItem,
-        removeItem,
-        updateQuantity,
-        clearCart,
-        totalAmount,
-        itemCount,
-        isPriority,
-        setIsPriority,
-      }}
+      value={{ lines, vendorId, vendorName, count, subtotal, add, remove, setQuantity, clear }}
     >
       {children}
     </CartContext.Provider>
   );
-};
+}
 
-export const useCart = () => {
-  const context = useContext(CartContext);
-  if (context === undefined) {
-    throw new Error("useCart must be used within a CartProvider");
-  }
-  return context;
-};
+export function useCart() {
+  const ctx = useContext(CartContext);
+  if (!ctx) throw new Error("useCart must be used within CartProvider");
+  return ctx;
+}

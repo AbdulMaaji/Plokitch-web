@@ -1,609 +1,217 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import DashboardLayout from "@/components/layouts/DashboardLayout";
-import { useChefData } from "@/hooks/useChefData";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { Card, CardContent } from "@/components/ui/card";
-import { Plus, Search, Edit2, Trash2, SlidersHorizontal, Image as ImageIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogTrigger,
-  DialogFooter
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { LayoutDashboard, ClipboardList, Utensils, Wallet, Settings, Plus, Trash2 } from "lucide-react";
+import { api } from "@/lib/api";
+import { DashboardLayout } from "@/components/app/DashboardLayout";
+import { useMyVendor } from "@/hooks/useMyVendor";
+import { Spinner } from "@/components/app/AppUI";
 import { toast } from "sonner";
-import { uploadImage } from "@/lib/upload";
-import { Loader2 } from "lucide-react";
-import { DISH_CATEGORIES } from "@/constants/categories";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+const NAV = [
+  { to: "/chef", label: "Overview", icon: <LayoutDashboard size={18} /> },
+  { to: "/chef/orders", label: "Orders", icon: <ClipboardList size={18} /> },
+  { to: "/chef/menu", label: "Menu", icon: <Utensils size={18} /> },
+  { to: "/chef/earnings", label: "Earnings", icon: <Wallet size={18} /> },
+  { to: "/chef/settings", label: "Settings", icon: <Settings size={18} /> },
+];
 
-interface Dish {
-  id: number;
-  name: string;
-  category: string;
-  price: string;
-  stock: number;
-  active: boolean;
-  description?: string;
-  imageUrl?: string;
-}
+const CATEGORIES = ["mains", "sides", "desserts", "drinks", "starters", "specials"];
 
-const ChefMenu = () => {
-  const { myVendor, menuItems, loading, refreshData, session } = useChefData();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
-  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [editingDish, setEditingDish] = useState<any>(null);
-  const [isUploading, setIsUploading] = useState(false);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
+const empty = {
+  name: "",
+  description: "",
+  price: "",
+  category: "mains",
+  prepTime: "",
+  tag: "",
+  imageUrl: "",
+};
 
-  // Form State
-  const [formData, setFormData] = useState<Partial<Dish>>({
-    name: "",
-    category: "Mains",
-    price: "",
-    stock: 0,
-    active: true,
-    imageUrl: "",
+export default function ChefMenu() {
+  const { vendor, hasVendor, isLoading: vLoading } = useMyVendor();
+  const qc = useQueryClient();
+
+  const [form, setForm] = useState<Record<string, string>>(empty);
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  const { data: items, isLoading } = useQuery({
+    queryKey: ["my-menu", vendor?.id],
+    queryFn: () => api.getMenu(vendor!.id),
+    enabled: !!vendor?.id,
   });
 
-  const categories = ["All", ...DISH_CATEGORIES];
-
-  const filteredItems = menuItems.filter(item => {
-    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
-    const itemCategory = item.category?.toLowerCase() || "mains";
-    const selectedCatLower = selectedCategory.toLowerCase();
-    
-    const matchesCategory = selectedCategory === "All" || itemCategory === selectedCatLower;
-    return matchesSearch && matchesCategory;
+  const saveItem = useMutation({
+    mutationFn: (payload: Record<string, unknown>) =>
+      editingId
+        ? api.updateMenuItem(vendor!.id, editingId, payload)
+        : api.createMenuItem(vendor!.id, {
+            ...payload,
+            price: String(payload.price),
+            isAvailable: true,
+          }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["my-menu"] });
+      qc.invalidateQueries({ queryKey: ["my-vendor"] });
+      toast.success(editingId ? "Dish updated" : "Dish added");
+      setForm(empty);
+      setEditingId(null);
+    },
+    onError: (e: Error) => toast.error(e.message || "Could not save dish"),
   });
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSelectedFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
+  const toggleAvailable = useMutation({
+    mutationFn: ({ id, isAvailable }: { id: string; isAvailable: boolean }) =>
+      api.updateMenuItem(vendor!.id, id, { isAvailable }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["my-menu"] });
+      toast.success("Availability updated");
+    },
+  });
 
-  const handleAddDish = async () => {
-    if (!myVendor) {
-      toast.error("Set up your Kitchen Profile in Settings first", {
-        description: "You need an active kitchen identity to add dishes."
-      });
+  const deleteItem = useMutation({
+    mutationFn: (id: string) => api.deleteMenuItem(vendor!.id, id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["my-menu"] });
+      toast.success("Dish removed");
+    },
+    onError: (e: Error) => toast.error(e.message || "Could not remove dish"),
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name || !form.price) {
+      toast.error("Name and price are required.");
       return;
     }
-
-    if (!formData.name || !formData.price) {
-      toast.error("Required fields missing", {
-        description: "Please provide both a name and a price for your dish."
-      });
-      return;
-    }
-
-    setIsUploading(true);
-    let finalImageUrl = formData.imageUrl;
-
-    try {
-      if (selectedFile) {
-        finalImageUrl = await uploadImage(selectedFile);
-      }
-
-      const res = await fetch(`${API_URL}/api/vendors/${myVendor.id}/menu`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${session?.session?.token}`
-        },
-        body: JSON.stringify({
-          ...formData,
-          imageUrl: finalImageUrl,
-          category: formData.category?.toLowerCase(),
-          price: formData.price.toString()
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        toast.success("Dish added to menu");
-        refreshData();
-        setIsAddDialogOpen(false);
-        resetForm();
-      }
-    } catch (error) {
-      toast.error("Failed to add dish");
-    } finally {
-      setIsUploading(false);
-    }
-  };
-
-  const handleUpdateDish = async () => {
-    if (!editingDish || !formData.name || !formData.price || !myVendor) return;
-
-    setIsUploading(true);
-    let finalImageUrl = formData.imageUrl;
-
-    try {
-      if (selectedFile) {
-        finalImageUrl = await uploadImage(selectedFile);
-      }
-
-      const res = await fetch(`${API_URL}/api/vendors/${myVendor.id}/menu/${editingDish.id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${session?.session?.token}`
-        },
-        body: JSON.stringify({
-          ...formData,
-          imageUrl: finalImageUrl,
-          category: formData.category?.toLowerCase()
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        toast.success("Dish updated");
-        refreshData();
-        setIsEditDialogOpen(false);
-        setEditingDish(null);
-        resetForm();
-      }
-    } catch (error) {
-      toast.error("Failed to update dish");
-    } finally {
-      setIsUploading(false);
-    }
-  };
-
-  const handleDeleteDish = async (id: string) => {
-    if (!myVendor) return;
-    try {
-      const res = await fetch(`${API_URL}/api/vendors/${myVendor.id}/menu/${id}`, {
-        method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${session?.session?.token}`
-        }
-      });
-      const data = await res.json();
-      if (data.success) {
-        toast.success("Dish removed");
-        refreshData();
-      }
-    } catch (error) {
-      toast.error("Failed to delete dish");
-    }
-  };
-
-  const toggleStatus = async (id: string, currentStatus: boolean) => {
-    if (!myVendor) return;
-    try {
-      const res = await fetch(`${API_URL}/api/vendors/${myVendor.id}/menu/${id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${session?.session?.token}`
-        },
-        body: JSON.stringify({ isAvailable: !currentStatus })
-      });
-      const data = await res.json();
-      if (data.success) {
-        toast.success(currentStatus ? "Dish hidden" : "Dish is now live");
-        refreshData();
-      }
-    } catch (error) {
-      toast.error("Failed to toggle status");
-    }
-  };
-
-  const openEditDialog = (dish: any) => {
-    setEditingDish(dish);
-    setFormData({
-      name: dish.name || "",
-      category: dish.category || "mains",
-      price: dish.price || "",
-      stock: dish.stock ?? 0,
-      active: dish.isAvailable ?? true,
-      description: dish.description || "",
-      imageUrl: dish.imageUrl || "",
+    saveItem.mutate({
+      name: form.name,
+      description: form.description || undefined,
+      price: Number(form.price),
+      category: form.category,
+      prepTime: form.prepTime || undefined,
+      tag: form.tag || undefined,
+      imageUrl: form.imageUrl || undefined,
     });
-    setImagePreview(dish.imageUrl || null);
-    setIsEditDialogOpen(true);
   };
 
-  const resetForm = () => {
-    setFormData({
-      name: "",
-      category: "Mains",
-      price: "",
-      stock: 0,
-      active: true,
-      imageUrl: "",
+  const startEdit = (item: import("@/lib/api").MenuItem) => {
+    setEditingId(item.id);
+    setForm({
+      name: item.name,
+      description: item.description || "",
+      price: item.price,
+      category: item.category,
+      prepTime: item.prepTime || "",
+      tag: item.tag || "",
+      imageUrl: item.imageUrl || "",
     });
-    setSelectedFile(null);
-    setImagePreview(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <DashboardLayout role="chef">
-      <div className="space-y-8">
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-2">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between w-full">
-            <PageHeader
-              title="Menu Management"
-              subtitle={`${menuItems.length} ${menuItems.length === 1 ? "item" : "items"} in your catalog`}
-            />
-            <div className="flex items-center gap-4 bg-dark-surface/50 p-4 rounded-2xl border border-gold/10 backdrop-blur-md">
-              <div className="text-right">
-                <p className="text-[10px] font-black text-gold uppercase tracking-widest">Priority Listing</p>
-                <p className="text-[8px] text-muted-foreground uppercase tracking-widest">Boost visibility in discovery</p>
-              </div>
-              <Switch 
-                checked={myVendor?.isPriority || false}
-                onCheckedChange={async (val) => {
-                  if (!myVendor) return;
-                  try {
-                    const res = await fetch(`${API_URL}/api/vendors/${myVendor.id}`, {
-                      method: 'PATCH',
-                      headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${session?.session?.token}`
-                      },
-                      body: JSON.stringify({ isPriority: val })
-                    });
-                    if (res.ok) {
-                      toast.success(val ? "Priority listing enabled" : "Priority listing disabled");
-                      refreshData();
-                    }
-                  } catch (e) {
-                    toast.error("Failed to update priority status");
-                  }
-                }}
-                className="data-[state=checked]:bg-gold"
-              />
-            </div>
-          </div>
-          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-            <DialogTrigger asChild>
-              <Button onClick={resetForm} variant="teal" className="font-black tracking-widest px-8 h-12 shadow-lg shadow-teal/20">
-                <Plus size={18} className="mr-2" />
-                CREATE NEW DISH
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="bg-dark-surface border-gold/10 text-white sm:max-w-[500px]">
-              <DialogHeader>
-                <DialogTitle className="text-2xl font-black uppercase tracking-wider text-gold">Add New Product</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-6 py-4">
-                <div className="space-y-2">
-                  <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Product Image (High Res)</Label>
-                  <input 
-                    type="file" 
-                    id="dish-upload" 
-                    className="hidden" 
-                    accept="image/*"
-                    onChange={handleFileChange}
-                  />
-                  <div 
-                    onClick={() => document.getElementById('dish-upload')?.click()}
-                    className="w-full h-40 rounded-xl border border-dashed border-gold/20 bg-dark-deep flex flex-col items-center justify-center text-muted-foreground gap-2 cursor-pointer hover:bg-gold/5 transition-all overflow-hidden relative group"
-                  >
-                    {imagePreview ? (
-                      <>
-                        <img src={imagePreview} className="w-full h-full object-cover" alt="Preview" />
-                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                          <span className="text-[10px] font-black text-white uppercase tracking-widest">Change Photo</span>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <ImageIcon size={24} />
-                        <span className="text-[10px] font-bold">UPLOAD HIGH-RES PREVIEW</span>
-                      </>
-                    )}
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="col-span-2 space-y-2">
-                    <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Dish Name</Label>
-                    <Input 
-                      value={formData.name} 
-                      onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      placeholder="e.g. Truffle Infused Risotto" 
-                      className="bg-dark-deep border-gold/10 focus:border-gold h-11" 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Category</Label>
-                    <Select 
-                      value={formData.category} 
-                      onValueChange={(val) => setFormData({...formData, category: val})}
-                    >
-                      <SelectTrigger className="bg-dark-deep border-gold/10 focus:border-gold h-11">
-                        <SelectValue placeholder="Select category" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-dark-surface border-gold/10 text-white">
-                        {categories.filter(c => c !== "All").map(cat => (
-                          <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Price (₦)</Label>
-                    <Input 
-                      value={formData.price} 
-                      onChange={(e) => setFormData({...formData, price: e.target.value})}
-                      placeholder="0.00" 
-                      className="bg-dark-deep border-gold/10 focus:border-gold h-11" 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Current Stock</Label>
-                    <Input 
-                      type="number"
-                      value={formData.stock} 
-                      onChange={(e) => setFormData({...formData, stock: Number(e.target.value)})}
-                      className="bg-dark-deep border-gold/10 focus:border-gold h-11" 
-                    />
-                  </div>
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-dark-deep border border-gold/5">
-                    <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Product Visibility</Label>
-                    <Switch 
-                      checked={formData.active} 
-                      onCheckedChange={(val) => setFormData({...formData, active: val})}
-                      className="data-[state=checked]:bg-gold" 
-                    />
-                  </div>
-                </div>
-              </div>
-              <DialogFooter>
-                <Button 
-                  disabled={isUploading}
-                  onClick={handleAddDish} 
-                  className="w-full bg-gold hover:bg-gold-light text-background font-black uppercase tracking-widest h-12"
-                >
-                  {isUploading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      PREPARING ASSETS...
-                    </>
-                  ) : (
-                    "CONFIRM ADDITION"
-                  )}
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-        </header>
+    <DashboardLayout title="Menu" nav={NAV} backLink={{ to: "/discover", label: "Back to Explore" }}>
+      <h1 className="pk-section-title mb-6">Menu Management</h1>
 
-        <div className="flex flex-col md:flex-row md:items-center gap-6">
-          <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
-            <Input 
-              placeholder="Search catalog by name..." 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-12 bg-dark-surface border-gold/10 focus:border-gold h-14 rounded-2xl shadow-xl" 
-            />
-          </div>
-          <div className="flex items-center gap-2 bg-dark-surface/50 p-1 rounded-2xl border border-gold/5 backdrop-blur-md overflow-x-auto">
-            {categories.map((cat) => (
-              <Button 
-                key={cat} 
-                onClick={() => setSelectedCategory(cat)}
-                variant={selectedCategory === cat ? "secondary" : "ghost"} 
-                className={`shrink-0 text-[10px] font-black uppercase tracking-wider h-11 px-6 rounded-xl transition-all ${
-                  selectedCategory === cat ? 'bg-gold text-background hover:bg-gold' : 'text-muted-foreground hover:text-gold'
-                }`}
-              >
-                {cat}
-              </Button>
+      {vLoading && <Spinner />}
+
+      {!vLoading && !hasVendor && (
+        <p className="pk-card p-8 pk-muted text-sm">
+          Set up your kitchen profile first in Settings to manage your menu.
+        </p>
+      )}
+
+      {hasVendor && (
+        <>
+          <form onSubmit={handleSubmit} className="mb-8 pk-card">
+            <h2 className="mb-4 flex items-center gap-2 pk-panel-title">
+              <Plus size={18} className="text-orange-500" />
+              {editingId ? "Edit dish" : "Add a new dish"}
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="pk-label">Dish name *</label>
+                <input className="pk-input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+              </div>
+              <div>
+                <label className="pk-label">Price (₦) *</label>
+                <input type="number" min="0" className="pk-input" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required />
+              </div>
+              <div>
+                <label className="pk-label">Category</label>
+                <select className="pk-input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+                  {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="pk-label">Prep time</label>
+                <input className="pk-input" value={form.prepTime} onChange={(e) => setForm({ ...form, prepTime: e.target.value })} placeholder="e.g. 15 min" />
+              </div>
+              <div>
+                <label className="pk-label">Tag</label>
+                <input className="pk-input" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })} placeholder="e.g. Spicy, Special" />
+              </div>
+              <div>
+                <label className="pk-label">Image URL (optional)</label>
+                <input className="pk-input" value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} placeholder="https://…" />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="pk-label">Description</label>
+                <textarea rows={2} className="pk-input resize-none" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+              </div>
+            </div>
+            <div className="mt-4 flex gap-3">
+              <button type="submit" disabled={saveItem.isPending} className="pk-btn pk-btn-primary">
+                {saveItem.isPending ? "Saving…" : editingId ? "Save changes" : "Add dish"}
+              </button>
+              {editingId && (
+                <button type="button" onClick={() => { setEditingId(null); setForm(empty); }} className="pk-btn pk-btn-outline">
+                  Cancel
+                </button>
+              )}
+            </div>
+          </form>
+
+          {isLoading && <Spinner label="Loading menu…" />}
+
+          {!isLoading && (!items || items.length === 0) && (
+            <p className="pk-card p-8 text-center pk-muted text-sm">
+              No dishes yet. Add your first dish above.
+            </p>
+          )}
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            {items?.map((item) => (
+              <div key={item.id} className={`rounded-2xl border p-4 ${item.isAvailable ? "border-amber-200/70 bg-white/80" : "border-amber-200/40 bg-white/40 opacity-70"}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="pk-panel-title text-base">{item.name}</h3>
+                    <p className="pk-muted text-sm">{fmt(item.price)}</p>
+                    {item.tag && <span className="mt-1 inline-block pk-chip border-amber-200 bg-amber-50 text-[#642714]">{item.tag}</span>}
+                  </div>
+                  <button onClick={() => startEdit(item)} className="text-sm pk-link">
+                    Edit
+                  </button>
+                </div>
+                <div className="mt-3 flex items-center gap-3">
+                  <button
+                    onClick={() => toggleAvailable.mutate({ id: item.id, isAvailable: !item.isAvailable })}
+                    className="pk-chip border-amber-200 bg-white text-[#150702]/70 hover:border-orange-300"
+                  >
+                    {item.isAvailable ? "Available" : "Unavailable"}
+                  </button>
+                  <button onClick={() => deleteItem.mutate(item.id)} className="text-sm text-red-500 hover:underline">
+                    <Trash2 size={15} className="inline" /> Remove
+                  </button>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredItems.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: idx * 0.05 }}
-            >
-            <Card className="card-surface bg-dark-surface hover:border-teal/40 transition-all duration-200 group overflow-hidden rounded-[2rem] shadow-2xl relative">
-              <div className="h-48 bg-dark-deep relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent z-10" />
-                <div className="absolute top-4 right-4 z-20">
-                  <Badge className={`uppercase text-[10px] font-black tracking-widest px-3 py-1 border-none shadow-xl ${item.isAvailable ? 'bg-teal text-teal-foreground' : 'bg-white/10 text-muted-foreground'}`}>
-                    {item.isAvailable ? 'AVAILABLE' : 'HIDDEN'}
-                  </Badge>
-                </div>
-                {item.imageUrl ? (
-                  <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center opacity-10 group-hover:opacity-20 transition-opacity">
-                    <SlidersHorizontal size={80} className="text-gold" />
-                  </div>
-                )}
-              </div>
-              <CardContent className="p-8">
-                <div className="flex justify-between items-start mb-6">
-                  <div>
-                    <h3 className="text-2xl font-bold text-white group-hover:text-gold transition-colors leading-tight">{item.name}</h3>
-                    <p className="text-[10px] text-gold/60 uppercase tracking-[0.3em] font-black mt-2">{item.category}</p>
-                  </div>
-                  <p className="text-xl font-black text-gold">₦{Number(item.price).toLocaleString()}</p>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-gold/5 pt-6 mt-2">
-                  <div className="space-y-1">
-                    <p className="text-[9px] text-muted-foreground uppercase font-black tracking-widest">Pricing</p>
-                    <p className="text-sm font-bold text-gold">
-                      ₦{Number(item.price).toLocaleString()}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button 
-                      onClick={() => openEditDialog(item)}
-                      variant="outline" 
-                      size="icon" 
-                      className="h-10 w-10 border-gold/20 text-gold hover:bg-gold/5 rounded-xl"
-                    >
-                      <Edit2 size={16} />
-                    </Button>
-                    <Button 
-                      onClick={() => handleDeleteDish(item.id)}
-                      variant="outline" 
-                      size="icon" 
-                      className="h-10 w-10 border-red-500/20 text-red-500 hover:bg-red-500/5 rounded-xl"
-                    >
-                      <Trash2 size={16} />
-                    </Button>
-                    <div className="ml-2 pl-4 border-l border-gold/10">
-                      <Switch 
-                        checked={item.isAvailable} 
-                        onCheckedChange={() => toggleStatus(item.id, item.isAvailable)}
-                        className="data-[state=checked]:bg-teal" 
-                      />
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            </motion.div>
-          ))}
-        </div>
-
-        {filteredItems.length === 0 && (
-          <div className="py-20 text-center space-y-4">
-             <div className="w-16 h-16 rounded-full bg-gold/5 border border-gold/10 flex items-center justify-center text-gold/20 mx-auto mb-6">
-                <Search size={32} />
-             </div>
-             <h3 className="text-2xl font-black text-white uppercase tracking-widest">No Dishes Found</h3>
-             <p className="text-muted-foreground">Adjust your search or filter to find what you're looking for.</p>
-          </div>
-        )}
-
-        {/* Edit Dialog */}
-        <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-          <DialogContent className="bg-dark-surface border-gold/10 text-white sm:max-w-[500px]">
-            <DialogHeader>
-              <DialogTitle className="text-2xl font-black uppercase tracking-wider text-gold">Edit Culinary Item</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-6 py-4">
-              <div className="space-y-2">
-                <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Update Photo</Label>
-                <input 
-                  type="file" 
-                  id="dish-upload-edit" 
-                  className="hidden" 
-                  accept="image/*"
-                  onChange={handleFileChange}
-                />
-                <div 
-                  onClick={() => document.getElementById('dish-upload-edit')?.click()}
-                  className="w-full h-40 rounded-xl border border-dashed border-gold/20 bg-dark-deep flex flex-col items-center justify-center text-muted-foreground gap-2 cursor-pointer hover:bg-gold/5 transition-all overflow-hidden relative group"
-                >
-                  {imagePreview ? (
-                    <>
-                      <img src={imagePreview} className="w-full h-full object-cover" alt="Preview" />
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                         <span className="text-[10px] font-black text-white uppercase tracking-widest">Change Photo</span>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <ImageIcon size={24} />
-                      <span className="text-[10px] font-bold">REPLACE PHOTO</span>
-                    </>
-                  )}
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="col-span-2 space-y-2">
-                  <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Dish Name</Label>
-                  <Input 
-                    value={formData.name} 
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="bg-dark-deep border-gold/10 focus:border-gold h-11" 
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Category</Label>
-                  <Select 
-                    value={formData.category} 
-                    onValueChange={(val) => setFormData({...formData, category: val})}
-                  >
-                    <SelectTrigger className="bg-dark-deep border-gold/10 focus:border-gold h-11">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent className="bg-dark-surface border-gold/10 text-white">
-                      {categories.filter(c => c !== "All").map(cat => (
-                        <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Price (₦)</Label>
-                  <Input 
-                    value={formData.price} 
-                    onChange={(e) => setFormData({...formData, price: e.target.value})}
-                    className="bg-dark-deep border-gold/10 focus:border-gold h-11" 
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-[10px] uppercase font-black tracking-widest text-gold/60">Current Stock</Label>
-                  <Input 
-                    type="number"
-                    value={formData.stock} 
-                    onChange={(e) => setFormData({...formData, stock: Number(e.target.value)})}
-                    className="bg-dark-deep border-gold/10 focus:border-gold h-11" 
-                  />
-                </div>
-              </div>
-            </div>
-            <DialogFooter>
-              <Button 
-                disabled={isUploading}
-                onClick={handleUpdateDish} 
-                className="w-full bg-gold hover:bg-gold-light text-background font-black uppercase tracking-widest h-12"
-              >
-                {isUploading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      OPTIMIZING...
-                    </>
-                  ) : (
-                    "UPDATE ITEM DETAILS"
-                  )}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      </div>
+        </>
+      )}
     </DashboardLayout>
   );
-};
+}
 
-export default ChefMenu;
+function fmt(v: string) {
+  return `₦${Number(v).toLocaleString()}`;
+}

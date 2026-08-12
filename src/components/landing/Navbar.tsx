@@ -2,13 +2,21 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/components/landing/plokitchHomeSpec";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, getDashboardPath, normalizeUserRole } from "@/lib/routes";
 import { useLandingBody } from "@/components/landing/useLandingBody";
+import { useSession, signOut } from "@/lib/auth";
+import { toast } from "sonner";
 
 export function Navbar() {
   useLandingBody();
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { data: session } = useSession();
+
+  const user = session?.user;
+  const userRole = normalizeUserRole((user as { role?: string } | undefined)?.role ?? "customer");
+  const accountPath = user ? getDashboardPath(userRole) : ROUTES.login;
+  const isLoggedIn = !!user;
 
   const isActive = (to: string) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
 
@@ -32,7 +40,7 @@ export function Navbar() {
         left: 0,
         right: 0,
         zIndex: 9999,
-        background: "#150702",
+        background: "var(--pk-dark)",
       }}
     >
       <div className="pk-nav-inner">
@@ -60,12 +68,35 @@ export function Navbar() {
         </ul>
 
         <div className="pk-nav-actions">
-          <Link to="/join" className="pk-btn-join">
-            Join Us
-          </Link>
-          <Link to={ROUTES.download} className="pk-btn-signin">
-            Surveys
-          </Link>
+          {isLoggedIn ? (
+            <>
+              <Link to={accountPath} className="pk-btn-signin">
+                Account
+              </Link>
+              <button
+                type="button"
+                onClick={async () => {
+                  await signOut();
+                  toast.success("Signed out");
+                }}
+                className="pk-btn-primary"
+              >
+                Log out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to={ROUTES.login} className="pk-btn-signin">
+                Sign in
+              </Link>
+              <Link to={ROUTES.join} className="pk-btn-join">
+                Join Us
+              </Link>
+              <Link to={ROUTES.download} className="pk-btn-signin">
+                Surveys
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -82,15 +113,34 @@ export function Navbar() {
         <div className="pk-mobile-drawer" onClick={() => setMobileOpen(false)} role="presentation">
           <div className="pk-mobile-panel" onClick={(e) => e.stopPropagation()}>
             <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu">
-              <X size={22} color="#fff6d9" />
+              <X size={22} color="var(--pk-cream)" />
             </button>
             {NAV_LINKS.map((link) => (
               <Link key={link.to} to={link.to}>
                 {link.label}
               </Link>
             ))}
-            <Link to="/join">Join Us</Link>
-            <Link to={ROUTES.download}>Surveys</Link>
+            {isLoggedIn ? (
+              <>
+                <Link to={accountPath}>Account</Link>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await signOut();
+                    toast.success("Signed out");
+                  }}
+                  className="text-left"
+                >
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to={ROUTES.login}>Sign in</Link>
+                <Link to={ROUTES.join}>Join Us</Link>
+                <Link to={ROUTES.download}>Surveys</Link>
+              </>
+            )}
           </div>
         </div>
       )}
