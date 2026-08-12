@@ -175,7 +175,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
       </header>
 
-      <main className="pk-app-max pb-24 pt-8 md:pb-10 md:pt-10">{children}</main>
+      <main className="pk-app-max mobile-safe-bottom pt-8 md:pb-10 md:pt-10">{children}</main>
 
       <nav className="fixed inset-x-0 bottom-4 z-50 px-3 md:hidden">
         <div className="mx-auto flex max-w-[360px] items-center justify-between gap-1 rounded-full border border-pk-divider/80 bg-[#150702]/90 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.28)] backdrop-blur-xl">
