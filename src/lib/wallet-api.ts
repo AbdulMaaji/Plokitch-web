@@ -2,7 +2,7 @@
  * Wallet / earnings API client (rider, chef, fleet). Bearer-authenticated.
  */
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+const API_URL = import.meta.env.VITE_API_URL || "https://plokitch-api-c9b4d209a399.herokuapp.com";
 
 export interface WalletSummary {
   balance: number;

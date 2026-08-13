@@ -595,4 +595,4 @@ export const CONTACT_INFO = {
   hours: "Support: Monday – Friday, 9:00 AM – 5:00 PM WAT",
 } as const;
 
-export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+export const API_URL = import.meta.env.VITE_API_URL || "https://plokitch-api-c9b4d209a399.herokuapp.com";

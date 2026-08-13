@@ -21,7 +21,7 @@ export interface OrderLocationData {
 }
 
 export function useOrderLocation(orderId?: string | null) {
-  const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:4000";
+  const baseUrl = import.meta.env.VITE_API_URL || "https://plokitch-api-c9b4d209a399.herokuapp.com";
   const { data: session } = authClient.useSession();
 
   return useQuery({

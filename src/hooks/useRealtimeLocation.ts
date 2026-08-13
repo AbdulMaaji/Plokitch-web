@@ -65,7 +65,7 @@ export function useBroadcastLocation({
 }: UseBroadcastLocationOptions) {
   const channelRef = useRef<RealtimeChannel | null>(null);
   const lastDbSyncRef = useRef<number>(0);
-  const baseUrl = apiBaseUrl || import.meta.env.VITE_API_URL || "http://localhost:4000";
+  const baseUrl = apiBaseUrl || import.meta.env.VITE_API_URL || "https://plokitch-api-c9b4d209a399.herokuapp.com";
 
   // Set up the broadcast channel
   useEffect(() => {

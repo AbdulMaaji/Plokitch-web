@@ -3,7 +3,7 @@ import { useSession } from "@/lib/auth-client";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+const API_URL = import.meta.env.VITE_API_URL || "https://plokitch-api-c9b4d209a399.herokuapp.com";
 
 export interface Notification {
   id: string;

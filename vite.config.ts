@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => ({
     },
     proxy: {
       "/api": {
-        target: "http://localhost:4000",
+        target: "https://plokitch-api-c9b4d209a399.herokuapp.com",
         changeOrigin: true,
         secure: false,
       },
@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => ({
   preview: {
     proxy: {
       "/api": {
-        target: "http://localhost:4000",
+        target: "https://plokitch-api-c9b4d209a399.herokuapp.com",
         changeOrigin: true,
         secure: false,
       },
