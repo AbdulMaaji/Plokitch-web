@@ -6,6 +6,7 @@ import { DashboardLayout } from "@/components/app/DashboardLayout";
 import { useMyVendor } from "@/hooks/useMyVendor";
 import { Spinner } from "@/components/app/AppUI";
 import { toast } from "sonner";
+import { slugify } from "@/lib/utils";
 
 const NAV = [
   { to: "/chef", label: "Overview", icon: <LayoutDashboard size={18} /> },
@@ -204,9 +205,9 @@ export default function ChefMenu() {
                   </button>
                   <button
                     type="button"
-                    onClick={async () => {
-                      const url = window.location.origin + `/kitchen/${vendor?.slug}?dish=${item.id}`;
-                      const shareText = `Check out ${item.name} from ${vendor?.businessName} on Plokitch.`;
+                      onClick={async () => {
+                        const url = window.location.origin + `/kitchen/${vendor?.slug || vendor?.id}/${slugify(item.name)}`;
+                        const shareText = `Check out ${item.name} from ${vendor?.businessName} on Plokitch.`;
                       try {
                         if (navigator.share) {
                           await navigator.share({ title: item.name, text: shareText, url });
@@ -238,7 +239,7 @@ export default function ChefMenu() {
                   <button
                     type="button"
                     onClick={async () => {
-                      const url = window.location.origin + `/kitchen/${vendor?.slug}?dish=${item.id}`;
+                      const url = window.location.origin + `/kitchen/${vendor?.slug || vendor?.id}/${slugify(item.name)}`;
                       try {
                         await navigator.clipboard.writeText(url);
                         toast.success("Link copied to clipboard");

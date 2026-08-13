@@ -9,7 +9,10 @@ import { useLandingBody } from "@/components/landing/useLandingBody";
 import { PLOKITCH_WHATSAPP } from "@/components/landing/constants";
 import { SHOP_PRODUCTS, getProductById } from "@/components/landing/plokitchCategorySpec";
 
+import { slugify } from "@/lib/utils";
+
 export async function shareProductLink(productName: string, productUrl = window.location.href) {
+  const url = productUrl || window.location.origin + `/kitchen/${slugify(productName)}`;
   const shareText = `Check out ${productName} on Plokitch.`;
 
   try {
@@ -19,12 +22,12 @@ export async function shareProductLink(productName: string, productUrl = window.
     }
 
     if (navigator.clipboard) {
-      await navigator.clipboard.writeText(`${shareText} ${productUrl}`);
+      await navigator.clipboard.writeText(`${shareText} ${url}`);
       return "copied";
     }
 
     const textarea = document.createElement("textarea");
-    textarea.value = `${shareText} ${productUrl}`;
+    textarea.value = `${shareText} ${url}`;
     textarea.style.position = "fixed";
     textarea.style.opacity = "0";
     document.body.appendChild(textarea);
@@ -38,7 +41,7 @@ export async function shareProductLink(productName: string, productUrl = window.
     }
 
     const textarea = document.createElement("textarea");
-    textarea.value = `${shareText} ${productUrl}`;
+    textarea.value = `${shareText} ${url}`;
     textarea.style.position = "fixed";
     textarea.style.opacity = "0";
     document.body.appendChild(textarea);

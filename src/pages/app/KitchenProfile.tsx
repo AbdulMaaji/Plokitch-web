@@ -19,20 +19,20 @@ const CATEGORY_LABEL: Record<string, string> = {
 };
 
 export default function KitchenProfile() {
-  const { slug } = useParams<{ slug: string }>();
+  const { vendorSlug, productSlug } = useParams<{ vendorSlug: string; productSlug?: string }>();
   const { add } = useCart();
   const [activeCat, setActiveCat] = useState("all");
 
   const { data: vendor, isLoading, isError } = useQuery({
-    queryKey: ["vendor", slug],
-    queryFn: () => api.getVendor(slug!),
-    enabled: !!slug,
+    queryKey: ["vendor", vendorSlug],
+    queryFn: () => api.getVendor(vendorSlug!),
+    enabled: !!vendorSlug,
   });
 
   const { data: reviews = [], isLoading: reviewsLoading } = useQuery({
-    queryKey: ["vendor-reviews", vendor?.id || slug],
-    queryFn: () => api.getVendorReviews(vendor?.id || slug!),
-    enabled: !!vendor || !!slug,
+    queryKey: ["vendor-reviews", vendor?.id || vendorSlug],
+    queryFn: () => api.getVendorReviews(vendor?.id || vendorSlug!),
+    enabled: !!vendor || !!vendorSlug,
   });
 
   const reviewList: VendorReview[] = Array.isArray(reviews) ? reviews : [];

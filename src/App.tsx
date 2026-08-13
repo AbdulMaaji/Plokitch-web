@@ -106,7 +106,7 @@ const App = () => (
 
             {/* Customer marketplace */}
             <Route path="/discover" element={<Discover />} />
-            <Route path="/kitchen/:slug" element={<KitchenProfile />} />
+            <Route path="/kitchen/:vendorSlug/:productSlug?" element={<KitchenProfile />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<ProtectedRoute roles={["customer"]}><Checkout /></ProtectedRoute>} />
             <Route path="/orders" element={<ProtectedRoute roles={["customer"]}><MyOrders /></ProtectedRoute>} />

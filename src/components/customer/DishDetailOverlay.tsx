@@ -16,6 +16,7 @@ import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { createPortal } from "react-dom";
+import { slugify } from "@/lib/utils";
 
 interface DishDetailOverlayProps {
   dish: any;
@@ -76,7 +77,8 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
               className="h-10 w-10 rounded-full bg-dark-surface/50 border border-white/20 backdrop-blur-md text-white hover:bg-gold hover:text-background transition-all"
               onClick={async () => {
                 const shareText = `Check out ${dish.name} on Plokitch.`;
-                const url = window.location.origin + `/kitchen/${dish.vendorSlug || dish.vendorId}`;
+                const vendorPart = dish.vendorSlug || dish.vendorId || "";
+                const url = window.location.origin + `/kitchen/${vendorPart}/${slugify(dish.name)}`;
                 try {
                   if (navigator.share) {
                     await navigator.share({ title: dish.name, text: shareText, url });
