@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { MessageSquare, X, Send, Sparkles, RefreshCw } from "lucide-react";
+import { MessageSquare, X, Send, RefreshCw } from "lucide-react";
 
 interface ChatMessage {
   id: string;
@@ -149,20 +149,19 @@ export const AiChatWidget: React.FC = () => {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-[#150702]/10 bg-[#fff6d9]/90 text-[#150702] shadow-lg hover:scale-105 hover:shadow-[#150702]/10 transition-all duration-300 focus:outline-none"
+          className="group relative flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none drop-shadow-xl"
           aria-label="Open Plokitch AI Chat"
         >
           <div className="relative">
-            <img src="/favicon.svg" alt="Plokitch" className="w-7 h-7 sm:w-8 sm:h-8 transition-transform group-hover:rotate-12 duration-300" />
-            <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+            <img src="/favicon.svg" alt="Plokitch" className="w-12 h-12 sm:w-14 sm:h-14 transition-transform group-hover:rotate-12 duration-300" />
+            <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#642714] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#150702] border-2 border-[#fff6d9]"></span>
             </span>
           </div>
 
           {/* Hover Tooltip Badge */}
-          <div className="absolute right-full mr-3 hidden sm:flex items-center px-3 py-1.5 bg-[#150702]/90 backdrop-blur-md text-[#fff6d9] text-xs font-semibold rounded-xl border border-[#150702]/20 shadow-lg whitespace-nowrap pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <Sparkles className="w-3.5 h-3.5 text-[#fff6d9] mr-1.5" />
+          <div className="absolute right-full mr-3 hidden sm:flex items-center px-3.5 py-1.5 bg-[#150702]/90 backdrop-blur-md text-[#fff6d9] text-xs font-semibold rounded-xl border border-[#150702]/20 shadow-lg whitespace-nowrap pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             Chat with Plokitch AI
           </div>
         </button>
@@ -215,7 +214,7 @@ export const AiChatWidget: React.FC = () => {
                 className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"} items-end space-x-2`}
               >
                 {msg.sender === "ai" && (
-                  <div className="w-7 h-7 rounded-full bg-orange-600/30 border border-orange-500/40 flex items-center justify-center shrink-0 mb-1">
+                  <div className="w-7 h-7 rounded-full bg-orange-600/30 flex items-center justify-center shrink-0 mb-1">
                     <img src="/favicon.svg" alt="Plokitch" className="w-4 h-4" />
                   </div>
                 )}
@@ -244,7 +243,7 @@ export const AiChatWidget: React.FC = () => {
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex justify-start items-end space-x-2">
-                <div className="w-7 h-7 rounded-full bg-[#150702]/10 border border-[#150702]/10 flex items-center justify-center shrink-0 mb-1">
+                <div className="w-7 h-7 rounded-full bg-[#150702]/10 flex items-center justify-center shrink-0 mb-1">
                   <img src="/favicon.svg" alt="Plokitch" className="w-4 h-4" />
                 </div>
                 <div className="bg-[#f3e9d9] border border-[#150702]/10 text-[#150702] rounded-2xl rounded-tl-xs px-4 py-3 shadow-md flex items-center space-x-1.5">
