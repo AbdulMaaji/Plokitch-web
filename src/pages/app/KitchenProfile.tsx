@@ -89,19 +89,19 @@ export default function KitchenProfile() {
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-pk-dark/70 to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-pk-cream">
-            <div>
-              <h1 className="pk-hero-banner-title">{vendor.businessName}</h1>
-              <p className="mt-1 text-sm text-pk-cream/85">
-              {vendor.cuisineType} · {vendor.location?.city || "Local"} · {vendor.deliveryTime}
-            </p>
-          </div>
-          {Number(vendor.rating) > 0 && (
-            <span className="flex items-center gap-1 rounded-full bg-pk-cream px-3 py-1 text-sm font-semibold text-pk-dark">
-              <Star size={14} className="fill-pk-orange text-pk-orange" />
-              {Number(vendor.rating).toFixed(1)}
-            </span>
-          )}
+        <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-pk-cream">
+            <div className="min-w-0">
+              <h1 className="pk-hero-banner-title truncate">{vendor.businessName}</h1>
+              <p className="mt-1 pk-muted text-sm truncate">
+                {vendor.cuisineType} · {vendor.location?.city || "Local"} · {vendor.deliveryTime}
+              </p>
+            </div>
+            {Number(vendor.rating) > 0 && (
+              <span className="flex items-center gap-1 rounded-full bg-pk-cream px-3 py-1 text-sm font-semibold text-pk-dark">
+                <Star size={14} className="fill-pk-orange text-pk-orange" />
+                {Number(vendor.rating).toFixed(1)}
+              </span>
+            )}
         </div>
       </div>
 

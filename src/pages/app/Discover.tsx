@@ -21,7 +21,17 @@ export default function Discover() {
   }, [filter]);
 
   const vendors = data || [];
-  const searched = search.trim() ? vendors.filter((v) => (v.businessName || "").toLowerCase().includes(search.toLowerCase()) || (v.cuisineType || "").toLowerCase().includes(search.toLowerCase()) || (v.specialty || "").toLowerCase().includes(search.toLowerCase())) : vendors;
+  const searched = search.trim()
+    ? vendors.filter((v) => {
+        const q = search.toLowerCase();
+        if ((v.businessName || "").toLowerCase().includes(q)) return true;
+        if ((v.cuisineType || "").toLowerCase().includes(q)) return true;
+        if ((v.specialty || "").toLowerCase().includes(q)) return true;
+        // also search menu item names
+        if (Array.isArray(v.menuItems) && v.menuItems.some((m: any) => (m.name || "").toLowerCase().includes(q))) return true;
+        return false;
+      })
+    : vendors;
   const filtered =
     filter === "All"
       ? searched
