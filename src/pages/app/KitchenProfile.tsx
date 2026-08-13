@@ -27,6 +27,8 @@ export default function KitchenProfile() {
 
   const [vendor, setVendor] = useState<Vendor | null>(null);
   const [menu, setMenu] = useState<MenuItem[]>([]);
+  const [reviews, setReviews] = useState<VendorReview[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -40,6 +42,16 @@ export default function KitchenProfile() {
         setVendor(v);
         const items = Array.isArray(v.menuItems) && v.menuItems.length > 0 ? v.menuItems : [];
         setMenu(items);
+        // fetch reviews for vendor
+        setReviewsLoading(true);
+        try {
+          const rev = await api.getVendorReviews(v.id);
+          if (mounted) setReviews(Array.isArray(rev) ? rev : []);
+        } catch (e) {
+          if (mounted) setReviews([]);
+        } finally {
+          if (mounted) setReviewsLoading(false);
+        }
         // auto-open if productSlug provided
         if (productSlug && items.length > 0) {
           const found = items.find((m) => slugify(m.name) === productSlug || m.id === productSlug);
@@ -55,8 +67,7 @@ export default function KitchenProfile() {
     return () => { mounted = false; };
   }, [vendorSlug, productSlug]);
 
-  const reviewList: VendorReview[] = [];
-  const reviewsLoading = false;
+  const reviewList: VendorReview[] = reviews || [];
 
   if (loading) {
     return (
