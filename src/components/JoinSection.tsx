@@ -4,7 +4,7 @@ import { ChefHat, Bike, Send, CheckCircle, Loader2, User, Mail, Phone, MapPin, M
 import { toast } from "sonner";
 import SectionDivider from "./SectionDivider";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+const API_URL = import.meta.env.VITE_API_URL || "https://plokitch-api-c9b4d209a399.herokuapp.com";
 
 type RoleType = "chef" | "rider";
 
