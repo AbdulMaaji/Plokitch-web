@@ -227,7 +227,7 @@ html.plokitch-landing-active body {
   height: 260px;
   perspective: 1100px;
   perspective-origin: 50% 40%;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
   overflow: visible;
 }
@@ -400,7 +400,7 @@ html.plokitch-landing-active body {
 
   .pk-hero-content {
     justify-content: flex-start;
-    padding: 220px 20px 72px;
+    padding: 290px 20px 72px;
   }
 
   .pk-hero-title {
@@ -518,7 +518,7 @@ html.plokitch-landing-active body {
 
 .pk-hero-content {
   position: relative;
-  z-index: 60;
+  z-index: 2;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -528,18 +528,18 @@ html.plokitch-landing-active body {
   text-align: center;
   width: 100%;
   max-width: 800px;
-  transform: translateZ(0);
 }
 
 .pk-hero-title {
   font-family: var(--pk-font-headline);
   font-size: clamp(42px, 8vw, 96px);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.08;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--pk-cream);
   margin: 0 0 40px;
+  display: inline-block;
 }
 
 .pk-hero-cta {
@@ -566,7 +566,7 @@ html.plokitch-landing-active body {
   color: rgba(255, 246, 217, 0.85);
   line-height: 1.5;
   max-width: 560px;
-  margin: -24px 0 36px;
+  margin: 12px 0 36px;
 }
 
 .pk-hero-cta-row {
