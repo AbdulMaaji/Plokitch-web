@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "start": "node server.js",
     "dev": "vite --port 3000",
     "build": "vite build",
     "build:dev": "vite build --mode development",
@@ -54,6 +55,7 @@
     "cmdk": "^1.1.1",
     "date-fns": "^3.6.0",
     "embla-carousel-react": "^8.6.0",
+    "express": "^5.2.1",
     "framer-motion": "^12.38.0",
     "input-otp": "^1.4.2",
     "leaflet": "^1.9.4",
@@ -79,6 +81,7 @@
     "@tailwindcss/typography": "^0.5.16",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",
+    "@types/express": "^5.0.6",
     "@types/leaflet": "^1.9.21",
     "@types/node": "^22.16.5",
     "@types/react": "^18.3.23",
