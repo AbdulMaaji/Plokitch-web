@@ -42,8 +42,6 @@ export function getDashboardPath(role?: string | null, fallbackPath?: string): s
       return "/rider";
     case "company_rider":
       return "/fleet";
-    case "admin":
-      return "/admin";
     default:
       return "/discover";
   }
