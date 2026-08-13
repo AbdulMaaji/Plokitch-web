@@ -101,7 +101,7 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
               <Button
                 onClick={onClose}
                 size="icon"
-                className="h-10 w-10 rounded-full bg-dark-surface/50 border border-white/20 backdrop-blur-md text-white hover:bg-gold hover:text-background transition-all"
+                className="h-10 w-10 rounded-full bg-dark-surface/50 border border-white/20 backdrop-blur-md text-gold hover:bg-gold hover:text-background transition-all"
               >
                 <ChevronLeft size={20} />
               </Button>
@@ -110,7 +110,7 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
             <div className="absolute top-6 right-6 flex gap-3">
               <Button
                 size="icon"
-                className="h-10 w-10 rounded-full bg-dark-surface/50 border border-white/20 backdrop-blur-md text-white hover:bg-gold hover:text-background transition-all"
+                className="h-10 w-10 rounded-full bg-dark-surface/50 border border-white/20 backdrop-blur-md text-gold hover:bg-gold hover:text-background transition-all"
                 onClick={async () => {
                   const shareText = `Check out ${dish.name} on Plokitch.`;
                   const vendorPart = dish.vendorSlug || dish.vendorId || "";
@@ -165,7 +165,7 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
 
             <div className="absolute bottom-8 left-8 right-8 text-left">
               <Badge className="mb-4 bg-gold text-background border-none px-3 py-1 font-black text-[10px] tracking-widest uppercase">{dish.tag}</Badge>
-              <h2 className="text-4xl md:text-5xl font-heading font-black text-white leading-tight">{dish.name}</h2>
+              <h2 className="text-4xl md:text-5xl font-heading font-black text-gold leading-tight">{dish.name}</h2>
             </div>
           </div>
 
@@ -178,9 +178,9 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
                 </div>
                 <div>
                   <p className="text-sm font-black text-gold uppercase tracking-widest font-heading">₦{Number(dish.price).toLocaleString()}</p>
-                  <div className="flex items-center gap-1 text-white/60 text-sm mt-1">
+                  <div className="flex items-center gap-1 text-gold/60 text-sm mt-1">
                     <Star size={14} className="fill-gold text-gold" />
-                    <span className="font-bold text-white">{dish.rating}</span>
+                    <span className="font-bold text-gold">{dish.rating}</span>
                     <span className="mx-1 opacity-40">•</span>
                     <Clock size={14} className="text-gold/60" />
                     <span className="font-medium">{dish.prepTime}</span>
@@ -208,12 +208,12 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
 
             <div className="space-y-4">
               <h3 className="text-sm font-black text-gold uppercase tracking-[0.2em]">The Experience</h3>
-              <p className="text-white/80 leading-relaxed font-body text-lg">{dish.description}</p>
+              <p className="text-gold/80 leading-relaxed font-body text-lg">{dish.description}</p>
             </div>
 
             <div className="space-y-4">
               <h3 className="text-sm font-black text-gold uppercase tracking-[0.2em]">Core Ingredients</h3>
-              <div className="flex flex-wrap gap-2 text-white">
+              <div className="flex flex-wrap gap-2 text-gold">
                 {dish.ingredients.map((ing: string) => (
                   <div key={ing} className="bg-dark-deep border border-gold/10 rounded-full px-5 py-2 text-xs font-bold hover:border-gold transition-colors">
                     {ing}
@@ -229,9 +229,9 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
                   <img src={vendorDetails?.imageUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${vendorDetails?.businessName || dish.vendorId}`} alt={vendorDetails?.businessName || dish.vendorId} />
                 </div>
                 <div className="space-y-3">
-                  <h4 className="text-2xl font-black text-white">{vendorDetails?.businessName || dish.chef}</h4>
-                  <p className="text-white/60 leading-relaxed font-body">{vendorDetails?.description || vendorDetails?.story?.[0] || dish.chefBio}</p>
-                  <p className="text-sm text-white/70">{vendorDetails?.location?.city ? `${vendorDetails.location.city}${vendorDetails.location.state ? ', ' + vendorDetails.location.state : ''}` : ''}</p>
+                  <h4 className="text-2xl font-black text-gold">{vendorDetails?.businessName || dish.chef}</h4>
+                  <p className="text-gold/60 leading-relaxed font-body">{vendorDetails?.description || vendorDetails?.story?.[0] || dish.chefBio}</p>
+                  <p className="text-sm text-gold/70">{vendorDetails?.location?.city ? `${vendorDetails.location.city}${vendorDetails.location.state ? ', ' + vendorDetails.location.state : ''}` : ''}</p>
                   <Button
                     variant="link"
                     className="p-0 h-auto text-gold text-xs font-black uppercase tracking-widest flex gap-2 items-center"
