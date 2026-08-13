@@ -1,6 +1,7 @@
 # Plokitch
 
-**Live Deployment**: [https://plokitch-web-2c6026e9f26a.herokuapp.com/](https://plokitch-web-2c6026e9f26a.herokuapp.com/)
+**Live Domain**: [https://plokitch.app](https://plokitch.app) (or [https://www.plokitch.app](https://www.plokitch.app))  
+**Heroku App**: [https://plokitch-web-2c6026e9f26a.herokuapp.com/](https://plokitch-web-2c6026e9f26a.herokuapp.com/)
 
 A three-sided marketplace connecting home food vendors, couriers, and customers in Gombe, Nigeria. We're on a mission to help local home vendors increase their daily sales through demand generation and delivery coordination.
 
