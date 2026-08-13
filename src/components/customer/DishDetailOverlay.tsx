@@ -30,6 +30,8 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
 
   if (!dish) return null;
 
+  const imageSrc = dish.image || dish.imageUrl || (Array.isArray(dish.imageUrls) ? dish.imageUrls[0] : undefined) || "";
+
   const handleAddToCart = () => {
     addItem(dish);
     onClose();
@@ -58,7 +60,7 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
       >
         {/* Header Image */}
         <div className="relative h-[25rem] lg:h-[35rem]">
-          <img src={dish.image} alt={dish.name} className="w-full h-full object-cover" />
+          <img src={imageSrc} alt={dish.name} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent" />
           
           <div className="absolute top-6 left-6 flex gap-3">

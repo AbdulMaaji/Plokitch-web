@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import { api, type MenuItem, type VendorReview } from "@/lib/api";
+import { api, type MenuItem, type VendorReview, type Vendor } from "@/lib/api";
+import { slugify } from "@/lib/utils";
+import DishDetailOverlay from "@/components/customer/DishDetailOverlay";
 import { useCart } from "@/context/CartContext";
 import { AppLayout } from "@/components/app/AppLayout";
 import { Spinner, EmptyState, PriceTag } from "@/components/app/AppUI";
@@ -22,22 +23,42 @@ export default function KitchenProfile() {
   const { vendorSlug, productSlug } = useParams<{ vendorSlug: string; productSlug?: string }>();
   const { add } = useCart();
   const [activeCat, setActiveCat] = useState("all");
+  const [selected, setSelected] = useState<MenuItem | null>(null);
 
-  const { data: vendor, isLoading, isError } = useQuery({
-    queryKey: ["vendor", vendorSlug],
-    queryFn: () => api.getVendor(vendorSlug!),
-    enabled: !!vendorSlug,
-  });
+  const [vendor, setVendor] = useState<Vendor | null>(null);
+  const [menu, setMenu] = useState<MenuItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const { data: reviews = [], isLoading: reviewsLoading } = useQuery({
-    queryKey: ["vendor-reviews", vendor?.id || vendorSlug],
-    queryFn: () => api.getVendorReviews(vendor?.id || vendorSlug!),
-    enabled: !!vendor || !!vendorSlug,
-  });
+  useEffect(() => {
+    let mounted = true;
+    async function load() {
+      setLoading(true);
+      try {
+        const v = await api.getVendor(vendorSlug!);
+        if (!mounted) return;
+        setVendor(v);
+        const items = Array.isArray(v.menuItems) && v.menuItems.length > 0 ? v.menuItems : [];
+        setMenu(items);
+        // auto-open if productSlug provided
+        if (productSlug && items.length > 0) {
+          const found = items.find((m) => slugify(m.name) === productSlug || m.id === productSlug);
+          if (found) setSelected(found);
+        }
+      } catch (err: any) {
+        setError(err?.message || "Could not load kitchen");
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    }
+    load();
+    return () => { mounted = false; };
+  }, [vendorSlug, productSlug]);
 
-  const reviewList: VendorReview[] = Array.isArray(reviews) ? reviews : [];
+  const reviewList: VendorReview[] = [];
+  const reviewsLoading = false;
 
-  if (isLoading) {
+  if (loading) {
     return (
       <AppLayout>
         <Spinner label="Loading kitchen…" />
@@ -45,12 +66,12 @@ export default function KitchenProfile() {
     );
   }
 
-  if (isError || !vendor) {
+  if (error || !vendor) {
     return (
       <AppLayout>
         <EmptyState
           title="Kitchen not found"
-          description="This kitchen may have gone offline or the link is incorrect."
+          description={error || "This kitchen may have gone offline or the link is incorrect."}
           action={
             <Link to="/discover" className="pk-btn pk-btn-primary">
               Back to Explore
@@ -61,7 +82,6 @@ export default function KitchenProfile() {
     );
   }
 
-  const menu = vendor.menuItems || [];
   const categories = ["all", ...Array.from(new Set(menu.map((m) => m.category)))];
   const shown = activeCat === "all" ? menu : menu.filter((m) => m.category === activeCat);
 
@@ -71,7 +91,8 @@ export default function KitchenProfile() {
   };
 
   return (
-    <AppLayout>
+    <>
+      <AppLayout>
       <Link to="/discover" className="pk-back-link">
         ← Back to Explore
       </Link>
@@ -128,13 +149,16 @@ export default function KitchenProfile() {
       <div className="mt-6 space-y-3">
         {shown.map((item) => (
           <div key={item.id} className="pk-list-row">
-            {item.imageUrl ? (
-              <img src={item.imageUrl} alt={item.name} className="h-20 w-20 shrink-0 rounded-xl object-cover" />
-          ) : (
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-pk-amber/40 text-pk-brown/50">
-                <UtensilsCrossed size={28} strokeWidth={1.5} />
-              </div>
-            )}
+            {(() => {
+              const img = item.imageUrl || (Array.isArray(item.imageUrls) && item.imageUrls[0]) || undefined;
+              return img ? (
+                <img src={img} alt={item.name} className="h-20 w-20 shrink-0 rounded-xl object-cover" />
+              ) : (
+                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-pk-amber/40 text-pk-brown/50">
+                  <UtensilsCrossed size={28} strokeWidth={1.5} />
+                </div>
+              );
+            })()}
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="pk-panel-title text-lg">{item.name}</h3>
@@ -145,14 +169,23 @@ export default function KitchenProfile() {
               )}
               {item.prepTime && <p className="pk-muted mt-1 text-xs">~{item.prepTime}</p>}
             </div>
-            <button
-              type="button"
-              onClick={() => handleAdd(item)}
-              disabled={!item.isAvailable}
-              className="pk-btn pk-btn-primary shrink-0 px-4 py-2 text-sm"
-            >
-              {item.isAvailable ? "Add" : "Sold out"}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSelected(item)}
+                className="pk-btn pk-btn-outline text-sm"
+              >
+                View
+              </button>
+              <button
+                type="button"
+                onClick={() => handleAdd(item)}
+                disabled={!item.isAvailable}
+                className="pk-btn pk-btn-primary shrink-0 px-4 py-2 text-sm"
+              >
+                {item.isAvailable ? "Add" : "Sold out"}
+              </button>
+            </div>
           </div>
         ))}
       </div>
@@ -207,6 +240,8 @@ export default function KitchenProfile() {
           </div>
         )}
       </div>
-    </AppLayout>
+      </AppLayout>
+      {selected && <DishDetailOverlay dish={selected} onClose={() => setSelected(null)} />}
+    </>
   );
 }
