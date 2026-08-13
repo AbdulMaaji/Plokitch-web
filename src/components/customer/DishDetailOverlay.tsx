@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
+import { useRef } from "react";
 import { 
   X, 
   Star, 
@@ -31,6 +32,8 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
   const { data: session } = authClient.useSession();
   const [vendorDetails, setVendorDetails] = useState<Vendor | null>(null);
   const [imageIndex, setImageIndex] = useState(0);
+  const [titleColor, setTitleColor] = useState<string>("var(--pk-dark)");
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   if (!dish) return null;
 
@@ -64,6 +67,48 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
   }, [dish?.vendorId, dish?.vendorSlug]);
 
   const imageSrc = images.length > 0 ? images[imageIndex] : "";
+
+  useEffect(() => {
+    setTitleColor("var(--pk-dark)");
+    if (!imageSrc) return;
+    let mounted = true;
+    const img = new Image();
+    img.crossOrigin = "Anonymous";
+    img.src = imageSrc;
+    img.onload = () => {
+      try {
+        const w = 40;
+        const h = 40;
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, w, h);
+        const data = ctx.getImageData(0, 0, w, h).data;
+        let tot = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          // luminance
+          const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          tot += lum;
+        }
+        const avg = tot / (w * h);
+        // choose brand colors: dark for bright images, cream for dark images
+        const color = avg > 150 ? "var(--pk-dark)" : "var(--pk-cream)";
+        if (mounted) setTitleColor(color);
+      } catch (e) {
+        // canvas may be tainted; fallback
+        if (mounted) setTitleColor("var(--pk-dark)");
+      }
+    };
+    img.onerror = () => {
+      if (mounted) setTitleColor("var(--pk-dark)");
+    };
+    return () => { mounted = false; };
+  }, [imageSrc]);
 
   const handleAddToCart = () => {
     addItem(dish);
@@ -164,7 +209,7 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
 
             <div className="absolute bottom-8 left-8 right-8 text-left">
               <Badge className="mb-4 bg-gold text-background border-none px-3 py-1 font-black text-[10px] tracking-widest uppercase">{dish.tag}</Badge>
-              <h2 className="text-4xl md:text-5xl font-heading font-black text-gold leading-tight">{dish.name}</h2>
+              <h2 className="text-4xl md:text-5xl font-heading font-black leading-tight" style={{ color: titleColor }}>{dish.name}</h2>
             </div>
           </div>
 
