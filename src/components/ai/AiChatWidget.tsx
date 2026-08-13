@@ -144,7 +144,7 @@ export const AiChatWidget: React.FC = () => {
    };
 
   return (
-    <div className="fixed bottom-24 right-4 z-60 md:bottom-6 md:right-6 font-sans">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[9999] font-sans">
       {/* Floating Trigger Button (Closed State) */}
       {!isOpen && (
         <button
@@ -170,7 +170,7 @@ export const AiChatWidget: React.FC = () => {
 
       {/* Opened Chat Modal Window */}
       {isOpen && (
-        <div className="flex flex-col w-[92vw] sm:w-[410px] h-[540px] max-h-[82vh] bg-[#fff6d9]/95 backdrop-blur-xl border border-[#150702]/10 rounded-3xl shadow-2xl overflow-hidden transition-all duration-300 animate-in fade-in slide-in-from-bottom-5">
+        <div className="flex flex-col w-[calc(100vw-2rem)] sm:w-[410px] h-[540px] max-h-[calc(100vh-5rem)] sm:max-h-[580px] bg-[#fff6d9]/95 backdrop-blur-xl border border-[#150702]/10 rounded-3xl shadow-2xl overflow-hidden transition-all duration-300 animate-in fade-in slide-in-from-bottom-5">
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 bg-[#150702] border-b border-[#150702]/10">
             <div className="flex items-center space-x-3">
