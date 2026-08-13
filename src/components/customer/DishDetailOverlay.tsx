@@ -95,7 +95,6 @@ const DishDetailOverlay = ({ dish, onClose }: DishDetailOverlayProps) => {
           {/* Header Image */}
           <div className="relative h-[25rem] lg:h-[35rem] rounded-t-2xl overflow-hidden">
             <img src={imageSrc} alt={dish.name} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent" />
 
             <div className="absolute top-6 left-6 flex gap-3">
               <Button

@@ -120,7 +120,7 @@ export default function KitchenProfile() {
             <UtensilsCrossed size={56} strokeWidth={1.5} />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-pk-dark/70 to-transparent" />
+        
         <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-pk-cream">
             <div className="min-w-0">
               <h1 className="pk-hero-banner-title truncate">{vendor.businessName}</h1>
