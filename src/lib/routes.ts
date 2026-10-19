@@ -62,6 +62,8 @@ export const ROUTES = {
   terms: "/terms",
   privacy: "/privacy",
   acceptInvite: "/accept-invite",
+  verifyReceiptPath: "/verify/:receiptNumber",
+  verifyReceipt: (receiptNumber: string) => `/verify/${receiptNumber}`,
   login: "/auth/login",
   register: "/auth/register",
 } as const;

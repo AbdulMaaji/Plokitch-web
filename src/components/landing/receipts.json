@@ -1,0 +1,35 @@
+{
+  "receipts": [
+    {
+      "number": "PLK-RC-0419",
+      "orderRef": "PLK-88215",
+      "status": "paid",
+      "issuedAt": "2026-10-16T16:37:00+01:00",
+      "channel": "WhatsApp Concierge",
+      "buyer": {
+        "name": "Muhammad Adamu Aliyu"
+      },
+      "kitchen": {
+        "name": "Hajo's Kitchen",
+        "slug": "hajos-kitchen",
+        "accountName": "Hajara Adamu",
+        "accountNumber": "806 ••• 9953",
+        "accountType": "Bank transfer"
+      },
+      "items": [
+        {
+          "name": "Jollof Rice with Egg",
+          "qty": 50,
+          "unitPrice": 860
+        }
+      ],
+      "platformFee": 0,
+      "payment": {
+        "method": "Bank transfer",
+        "settledAt": "2026-10-16T16:37:00+01:00",
+        "settlement": "Paid directly to the kitchen account"
+      },
+      "note": "Fifty takeaways of jollof rice with egg, prepared by Hajo's Kitchen for pickup."
+    }
+  ]
+}

@@ -136,6 +136,8 @@ export const ROUTES = {
   vendorProfile: (slug: string) => `/vendors/${slug}`,
   blog: "/blog",
   blogPost: (slug: string) => `/blog/${slug}`,
+  verifyReceiptPath: "/verify/:receiptNumber",
+  verifyReceipt: (receiptNumber: string) => `/verify/${receiptNumber}`,
   categoryFilter: (slug: string) => `/category?category=${encodeURIComponent(slug)}`,
   /** @deprecated use categoryFilter */
   menuCategory: (category: string) => `/category?category=${encodeURIComponent(category)}`,
@@ -479,6 +481,27 @@ export const VENDORS: VendorProfile[] = [
       { quote: "Shawarma wrap was stuffed properly — not half empty like most places.", name: "Daniel E.", location: "Gombe", rating: 5 },
       { quote: "Grilled steak plate for date night at home. Surprisingly good.", name: "Sarah N.", location: "Jekadafari", rating: 4 },
     ],
+  },
+  {
+    slug: "hajos-kitchen",
+    id: "v9",
+    whatsapp: PLOKITCH_WHATSAPP,
+    name: "Hajo's Kitchen",
+    cuisine: "Nigerian",
+    cuisineTypes: ["Nigerian", "Rice Dishes", "Home Chef"],
+    category: "Nigerian",
+    rating: 5,
+    ordersCompleted: 1,
+    dishes: ["Jollof Rice with Egg", "Fried Rice & Chicken", "White Rice & Stew", "Jollof & Moi Moi Combo"],
+    story: [
+      "Hajo's Kitchen is a home kitchen in Gombe cooking jollof the way it is meant to travel — smoky rice, a boiled egg on every plate, and portions packed for takeaway rather than for a photo.",
+      "Hajara takes bulk orders for offices, events, and family gatherings. Fifty plates is a normal afternoon for her, provided the order comes in early enough for the rice to cook properly.",
+      "She is one of the kitchens taking orders through the Plokitch concierge on WhatsApp, with each order confirmed before the pots go on the fire.",
+    ],
+    image: PLOKITCH_IMAGES.jollofRice,
+    location: "Gombe",
+    priceRange: PRICE_RANGE_PLACEHOLDER,
+    testimonials: [],
   },
 ];
 

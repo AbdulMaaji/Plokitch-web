@@ -17,6 +17,7 @@ import Vendors from "./pages/landing/Vendors.tsx";
 import VendorProfile from "./pages/landing/VendorProfile.tsx";
 import Blog from "./pages/landing/Blog.tsx";
 import BlogPost from "./pages/landing/BlogPost.tsx";
+import VerifyReceipt from "./pages/landing/VerifyReceipt.tsx";
 import Terms from "./pages/landing/Terms.tsx";
 import Privacy from "./pages/landing/Privacy.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -95,7 +96,7 @@ const App = () => (
             <Route path="/vendors/:slug" element={<VendorProfile />} />
             <Route path={ROUTES.blog} element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path={ROUTES.terms} element={<Terms />} />
+            <Route path={ROUTES.verifyReceiptPath} element={<VerifyReceipt />} />            <Route path={ROUTES.terms} element={<Terms />} />
             <Route path={ROUTES.privacy} element={<Privacy />} />
 
             {/* Auth */}
