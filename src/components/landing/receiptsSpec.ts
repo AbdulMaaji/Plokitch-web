@@ -18,6 +18,7 @@ export type ReceiptKitchen = {
 export type Receipt = {
   number: string;
   orderRef: string;
+  transactionId: string;
   status: "paid" | "pending";
   issuedAt: string;
   channel: string;

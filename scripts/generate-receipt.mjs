@@ -3,15 +3,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import QRCode from "qrcode";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const FONT_DIR = resolve(ROOT, "scripts/fonts");
 const LEDGER = resolve(ROOT, "src/components/landing/receipts.json");
 const OUT_DIR = resolve(ROOT, "receipts");
 const TMP_DIR = "/tmp/opencode/plokitch-receipt";
-
-const VERIFY_BASE_URL = "https://plokitch.app/verify";
 
 const argId = process.argv.find((arg) => arg.startsWith("--id="));
 const receiptId = argId ? argId.split("=")[1] : null;
@@ -106,14 +103,6 @@ const logo = readFileSync(resolve(ROOT, "public/brand/plokitch-logo.svg"), "utf8
 const interLatin = base64(resolve(FONT_DIR, "Inter-latin.woff2"));
 const interLatinExt = base64(resolve(FONT_DIR, "Inter-latin-ext.woff2"));
 const lilita = base64(resolve(FONT_DIR, "LilitaOne-Regular.ttf"));
-
-const verifyUrl = `${VERIFY_BASE_URL}/${receipt.number}`;
-const qrSvg = await QRCode.toString(verifyUrl, {
-  type: "svg",
-  margin: 0,
-  errorCorrectionLevel: "M",
-  color: { dark: BRAND.ink, light: "#ffffff" },
-});
 
 const rows = receipt.items
   .map(
@@ -356,10 +345,6 @@ const html = `<!doctype html>
 
   .payment {
     margin-top: 11mm;
-    display: grid;
-    grid-template-columns: 1fr 30mm;
-    gap: 8mm;
-    align-items: center;
     padding: 8mm 6mm;
     background: ${BRAND.cream};
     border-radius: 3mm;
@@ -371,16 +356,6 @@ const html = `<!doctype html>
   }
   .pay-fields .label { margin-bottom: 1.2mm; }
   .pay-value { font-weight: 600; font-size: 9pt; }
-
-  .qr { text-align: center; }
-  .qr svg { width: 24mm; height: 24mm; display: block; margin: 0 auto; }
-  .qr-caption {
-    margin-top: 1.5mm;
-    font-size: 6pt;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: ${BRAND.muted};
-  }
 
   .notes {
     margin-top: 10mm;
@@ -414,11 +389,12 @@ const html = `<!doctype html>
     display: flex;
     justify-content: space-between;
     gap: 6mm;
-    font-size: 6.8pt;
+    font-size: 7.2pt;
     color: ${BRAND.muted};
     letter-spacing: 0.02em;
   }
   .notice strong { letter-spacing: 0.12em; text-transform: uppercase; color: ${BRAND.clay}; }
+  .notice-id { color: ${BRAND.ink}; font-weight: 600; letter-spacing: 0.04em; }
 </style>
 </head>
 <body>
@@ -517,10 +493,6 @@ const html = `<!doctype html>
             <div class="pay-value">Paid to kitchen</div>
           </div>
         </div>
-        <div class="qr">
-          ${qrSvg}
-          <div class="qr-caption">Scan to verify</div>
-        </div>
       </div>
 
       <div class="notes">
@@ -545,8 +517,8 @@ const html = `<!doctype html>
           </div>
         </div>
         <div class="notice">
-          <strong>Verify</strong>
-          <span>${verifyUrl}</span>
+          <strong>Transaction ID</strong>
+          <span class="notice-id">${receipt.transactionId}</span>
           <span>Page 1 of 1</span>
         </div>
       </div>
@@ -601,5 +573,5 @@ if (!existsSync(pdfPath)) {
 console.log(`Receipt PDF: ${pdfPath}`);
 console.log(`Receipt: ${receipt.number} · order ${receipt.orderRef} · ${receipt.kitchen.name}`);
 console.log(`Total: ${naira.format(total)} (${amountInWords(total)} naira)`);
-console.log(`Verify: ${verifyUrl}`);
+console.log(`Transaction ID: ${receipt.transactionId}`);
 console.log(`HTML preview: ${htmlPath}`);

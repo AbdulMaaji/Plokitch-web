@@ -101,8 +101,8 @@ export default function VerifyReceipt() {
                 </div>
                 <p className="pk-body" style={{ marginBottom: 8 }}>
                   No receipt matches <strong>{receiptNumber}</strong> in our records. Check the
-                  receipt number or the QR code, or contact support with the order reference and we
-                  will trace it for you.
+                  receipt number or contact support with the order reference and we will trace it
+                  for you.
                 </p>
                 <p className="pk-body" style={{ color: "rgba(21, 7, 2, 0.6)" }}>
                   {CONTACT_INFO.email} · {CONTACT_INFO.hours}
@@ -200,6 +200,10 @@ export default function VerifyReceipt() {
                 <div style={row}>
                   <span style={label}>Channel</span>
                   <span style={{ fontWeight: 600 }}>{receipt.channel}</span>
+                </div>
+                <div style={row}>
+                  <span style={label}>Transaction ID</span>
+                  <span style={{ fontWeight: 600 }}>{receipt.transactionId}</span>
                 </div>
               </div>
 
