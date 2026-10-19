@@ -258,7 +258,7 @@ const html = `<!doctype html>
   .kv-key { color: ${BRAND.muted}; }
   .kv-val { font-weight: 600; text-align: right; }
 
-  .items { margin-top: 8mm; }
+  .items { margin-top: 10mm; }
 
   .table-head {
     display: grid;
@@ -279,7 +279,7 @@ const html = `<!doctype html>
     grid-template-columns: 9mm 1fr 14mm 26mm 30mm;
     gap: 4mm;
     align-items: flex-start;
-    padding: 5mm 3mm;
+    padding: 6mm 3mm;
     border-bottom: 0.5pt solid ${BRAND.rule};
     break-inside: avoid;
   }
@@ -293,7 +293,7 @@ const html = `<!doctype html>
   .cur { font-family: "Inter", "Liberation Sans", sans-serif; font-weight: 800; padding-right: 0.02em; }
 
   .summary {
-    margin-top: 7mm;
+    margin-top: 9mm;
     display: grid;
     grid-template-columns: 1fr 74mm;
     gap: 8mm;
@@ -355,12 +355,12 @@ const html = `<!doctype html>
   .totals-grand .cur { font-size: 0.86em; font-weight: 700; letter-spacing: 0.02em; }
 
   .payment {
-    margin-top: 9mm;
+    margin-top: 11mm;
     display: grid;
     grid-template-columns: 1fr 30mm;
     gap: 8mm;
     align-items: center;
-    padding: 7mm 6mm;
+    padding: 8mm 6mm;
     background: ${BRAND.cream};
     border-radius: 3mm;
   }
@@ -383,21 +383,11 @@ const html = `<!doctype html>
   }
 
   .notes {
-    display: grid;
-    grid-template-columns: 1.55fr 1fr;
-    gap: 10mm;
-    margin-top: 9mm;
-    padding-top: 5mm;
+    margin-top: 10mm;
+    padding-top: 6mm;
     border-top: 0.6pt solid ${BRAND.rule};
   }
-  .notes p { margin: 0; font-size: 8.5pt; color: ${BRAND.muted}; line-height: 1.55; }
-  .sig-line {
-    margin-top: 11mm;
-    border-top: 0.6pt solid ${BRAND.ink};
-    padding-top: 1.5mm;
-    font-size: 8pt;
-    font-weight: 600;
-  }
+  .notes p { margin: 0; font-size: 8.5pt; color: ${BRAND.muted}; line-height: 1.55; max-width: 150mm; }
 
   .foot {
     margin-top: auto;
@@ -534,14 +524,8 @@ const html = `<!doctype html>
       </div>
 
       <div class="notes">
-        <div>
-          <div class="label">Order note</div>
-          <p>${receipt.note}</p>
-        </div>
-        <div>
-          <div class="label">Authorised by</div>
-          <div class="sig-line">Plokitch · Digital receipt</div>
-        </div>
+        <div class="label">Order note</div>
+        <p>${receipt.note}</p>
       </div>
 
       <div class="foot">

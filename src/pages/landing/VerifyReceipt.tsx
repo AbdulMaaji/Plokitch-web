@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { BadgeCheck, ShieldAlert, ArrowRight } from "lucide-react";
+import { BadgeCheck, ShieldAlert, ArrowRight, Wrench } from "lucide-react";
 import Footer from "@/components/landing/Footer";
 import LandingShell from "@/components/landing/LandingShell";
 import PageHero from "@/components/landing/PageHero";
@@ -12,6 +12,7 @@ import {
   receiptItemCount,
   receiptSubtotal,
   receiptTotal,
+  VERIFY_UNDER_MAINTENANCE,
 } from "@/components/landing/receiptsSpec";
 import { CONTACT_INFO } from "@/components/landing/constants";
 
@@ -43,6 +44,47 @@ const label: React.CSSProperties = {
 export default function VerifyReceipt() {
   const { receiptNumber } = useParams();
   const receipt = findReceipt(receiptNumber);
+
+  if (VERIFY_UNDER_MAINTENANCE) {
+    return (
+      <LandingShell title="Verify a receipt">
+        <PageHero
+          title="Receipt verification"
+          description="This service is not live yet — we're putting it in place."
+        />
+
+        <section className="pk-page-inner">
+          <div className="pk-page-wrap">
+            <Reveal>
+              <div style={card}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
+                  <Wrench size={28} strokeWidth={2} color="var(--pk-brown)" />
+                  <h2 style={{ fontSize: 26, margin: 0 }}>We&apos;re under maintenance</h2>
+                </div>
+                <p className="pk-body" style={{ marginBottom: 8 }}>
+                  Receipt verification is temporarily unavailable while we finish setting it up.
+                  Please check back shortly.
+                </p>
+                <p className="pk-body" style={{ color: "rgba(21, 7, 2, 0.6)" }}>
+                  Need a receipt confirmed right now? Send us the receipt number or order
+                  reference and we will trace it for you.
+                </p>
+                <p className="pk-body" style={{ color: "rgba(21, 7, 2, 0.6)" }}>
+                  {CONTACT_INFO.email} · {CONTACT_INFO.hours}
+                </p>
+                <Link to="/contact" className="pk-link inline-flex items-center gap-2 mt-4">
+                  Contact support
+                  <ArrowRight size={16} strokeWidth={2} />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <Footer />
+      </LandingShell>
+    );
+  }
 
   if (!receipt) {
     return (

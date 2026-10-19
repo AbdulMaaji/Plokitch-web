@@ -96,7 +96,8 @@ const App = () => (
             <Route path="/vendors/:slug" element={<VendorProfile />} />
             <Route path={ROUTES.blog} element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path={ROUTES.verifyReceiptPath} element={<VerifyReceipt />} />            <Route path={ROUTES.terms} element={<Terms />} />
+            <Route path={ROUTES.verifyReceiptPath} element={<VerifyReceipt />} />
+            <Route path="/verify" element={<VerifyReceipt />} />            <Route path={ROUTES.terms} element={<Terms />} />
             <Route path={ROUTES.privacy} element={<Privacy />} />
 
             {/* Auth */}

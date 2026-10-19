@@ -31,6 +31,8 @@ export type Receipt = {
 
 export const RECEIPTS = ledger.receipts as Receipt[];
 
+export const VERIFY_UNDER_MAINTENANCE = import.meta.env.VITE_VERIFY_MAINTENANCE !== "false";
+
 export const VERIFY_BASE_URL = "https://plokitch.app/verify";
 
 export function verifyUrl(receiptNumber: string): string {
