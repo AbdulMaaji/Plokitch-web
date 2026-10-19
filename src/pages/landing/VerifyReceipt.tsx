@@ -48,10 +48,7 @@ export default function VerifyReceipt() {
   if (VERIFY_UNDER_MAINTENANCE) {
     return (
       <LandingShell title="Verify a receipt">
-        <PageHero
-          title="Receipt verification"
-          description="This service is not live yet — we're putting it in place."
-        />
+        <PageHero title="Receipt verification" />
 
         <section className="pk-page-inner">
           <div className="pk-page-wrap">
@@ -59,15 +56,15 @@ export default function VerifyReceipt() {
               <div style={card}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
                   <Wrench size={28} strokeWidth={2} color="var(--pk-brown)" />
-                  <h2 style={{ fontSize: 26, margin: 0 }}>We&apos;re under maintenance</h2>
+                  <h2 style={{ fontSize: 26, margin: 0 }}>We&apos;ll be right back</h2>
                 </div>
                 <p className="pk-body" style={{ marginBottom: 8 }}>
-                  Receipt verification is temporarily unavailable while we finish setting it up.
-                  Please check back shortly.
+                  Receipt verification is temporarily unavailable while we resolve a technical
+                  issue on our end. We expect to have it back up shortly.
                 </p>
                 <p className="pk-body" style={{ color: "rgba(21, 7, 2, 0.6)" }}>
-                  Need a receipt confirmed right now? Send us the receipt number or order
-                  reference and we will trace it for you.
+                  If you need a receipt confirmed in the meantime, send us the receipt number or
+                  order reference and we will trace it for you.
                 </p>
                 <p className="pk-body" style={{ color: "rgba(21, 7, 2, 0.6)" }}>
                   {CONTACT_INFO.email} · {CONTACT_INFO.hours}
